@@ -67,9 +67,11 @@ function processRequest(req,res) {
             let bodyString = JSON.stringify(body);
 
             // Set the response headers
-            res.writeHead(httpCode, null, {
-                'Content-Type': 'application/json',
-            });
+            res.setHeader('Content-Type', 'application/json');
+            res.writeHead(httpCode);
+            // res.writeHead(httpCode, null, {
+            //     'Content-Type': 'application/json',
+            // });
 
             res.end(bodyString);
         });
