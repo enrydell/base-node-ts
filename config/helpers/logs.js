@@ -14,6 +14,9 @@ const logs = {
         console.log(`Completed with a ${httpCode} at ${date.toDateString()} ${date.toTimeString()}`);
         console.log('\n');
     },
+    error: body => {
+        console.log(`Error raised: ${body.message}`)
+    },
 };
 
 module.exports = logs;
