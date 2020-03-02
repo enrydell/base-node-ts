@@ -2,6 +2,7 @@ const url = require('url');
 let StringDecoder = require('string_decoder').StringDecoder;
 
 const routes = require('../../app/routes');
+const { getRoute, routeExists } = require('./router');
 const logs = require('./logs');
 const prototypes = require('./prototypes');
 
@@ -36,61 +37,51 @@ function processRequest(req, res) {
     let query = parsedUrl.query;
 
     // Get the Payload - Body -, if there's any
-    let bodyDecoder = new StringDecoder('utf-8');
-    let body = '';
+    let paramsDecoder = new StringDecoder('utf-8');
+    let params = '';
 
-    req.on('data', data => {
-        body += bodyDecoder.write(data);
-    });
-
-    // Build the Data object to send to the controller
-    let data = {
-        date,
-        httpMethod,
-        method,
-        origin,
-        headers,
-        path,
-        query,
-        body
-    };
+    for(entry in query) {
+        let newParam = {}
+        newParam[entry] = query[entry]
+        params += paramsDecoder.write(JSON.stringify(newParam));
+    }
 
     // Add some helper functions to the Response object
     for(prototype in prototypes) {
         res[prototype] = require('./prototypes')[prototype];
     };
 
-    // Add the parsed infos of the request to the request
-    req.reqData = data;
-    req.data = function() {
-        return req.reqData;
-    };
+    req.on('data', data => {
+        params += paramsDecoder.write(data);
+    });
 
     req.on('end', async _ => {
-        body += bodyDecoder.end();
+        params += paramsDecoder.end();
+
+        // Build the Data object to send to the controller
+        let data = {
+            date,
+            httpMethod,
+            method,
+            origin,
+            headers,
+            path,
+            params: params != '' ? JSON.parse(params) : ''
+        };
+
+        // Add the parsed infos of the request to the request
+        req.data = data
 
         // Logs the request that is been received
         logs.entryRequest(data);
 
         // Get the controller
-        let controllerExists = typeof(routes[path]) !== 'undefined'
-        let chosenRoute = controllerExists ? routes[path] : routes['notFound'];
-
-        let controllerChosen;
-        await chosenRoute(req,res).then(controller => controllerChosen = controller);
+        let controllerExists = routeExists(path);
+        let chosenRoute = getRoute(path, req);
+        let controllerChosen = `${path.split('/')[0]}Controller.${path.split('/')[1] || 'index'}`;
         await controllerExists ? logs.processingByControler(`${capitalize(controllerChosen)}`) : logs.controllerNotFound();
+        await chosenRoute(req,res);
         await logs.finishedProcessing(res.statusCode);
-
-        // chosenRoute(data, (httpCode = 200, body = {}) => {
-        //     // Stringify the body response
-        //     // let bodyString = JSON.stringify(body);
-            
-        //     // Set the response headers
-        //     // res.setHeader('Content-Type', 'application/json');
-        //     // res.writeHead(httpCode);
-
-        //     // res.end(bodyString);
-        // });
     });
 };
 

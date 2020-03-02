@@ -7,3 +7,4 @@ const helloController = require('../controllers/hello_controller');
 
 // List of Routes
 addRoute('hello', helloController.index);
+addRoute('hello/:id', helloController.helloTo);
