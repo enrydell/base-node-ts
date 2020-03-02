@@ -1,5 +1,6 @@
 const logs = {
     entryRequest: data => {
+        console.log('\n\n');
         console.log(`Received ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin} at ${data.date.toDateString()} ${data.date.toTimeString()}`);
     },
     processingByControler: controller => {
@@ -8,6 +9,10 @@ const logs = {
     controllerNotFound: _ => {
         console.log(`The controller you were requesting was not found`);
     },
+    finishedProcessing: httpCode => {
+        let date = new Date();
+        console.log(`Completed with a ${httpCode} at ${date.toDateString()} ${date.toTimeString()}`);
+    },
 };
 
-module.exports = logs
+module.exports = logs;

@@ -1,3 +1,3 @@
-exports.index = _ => {
-    return;
+exports.index = (req,res) => {
+    res.json();
 }

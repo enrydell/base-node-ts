@@ -1,0 +1,12 @@
+const http = require('http');
+
+const environment = require('./config/environments');
+const processRequest = require('./config/helpers/processRequest');
+
+let server = http.createServer((req,res) => {
+    processRequest(req,res);
+});
+
+server.listen(environment.port, _ => {
+    console.log(`Server is UP on port: ${environment.port}`);
+});
