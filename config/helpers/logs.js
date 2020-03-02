@@ -1,6 +1,6 @@
 const logs = {
     entryRequest: data => {
-        console.log('\n\n');
+        console.log('\n');
         console.log(`Received ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin} at ${data.date.toDateString()} ${data.date.toTimeString()}`);
     },
     processingByControler: controller => {
@@ -12,6 +12,7 @@ const logs = {
     finishedProcessing: httpCode => {
         let date = new Date();
         console.log(`Completed with a ${httpCode} at ${date.toDateString()} ${date.toTimeString()}`);
+        console.log('\n');
     },
 };
 

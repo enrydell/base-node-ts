@@ -1,10 +1,10 @@
 const router = require('../../config/helpers/router');
-const addRoute = router.addRoute
+const { get, post, put, patch, del } = router
 module.exports = router.routes
 
 // List of Controllers
 const helloController = require('../controllers/hello_controller');
 
 // List of Routes
-addRoute('hello', helloController.index);
-addRoute('hello/:id', helloController.helloTo);
+get('hello', helloController.index);
+get('hello/:id', helloController.helloTo);

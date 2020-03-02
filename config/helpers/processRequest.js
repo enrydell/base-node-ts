@@ -78,7 +78,7 @@ function processRequest(req, res) {
         // Get the controller
         let controllerExists = routeExists(path);
         let chosenRoute = getRoute(path, req);
-        let controllerChosen = `${path.split('/')[0]}Controller.${path.split('/')[1] || 'index'}`;
+        let controllerChosen = `${path.split('/')[0]}Controller`;
         await controllerExists ? logs.processingByControler(`${capitalize(controllerChosen)}`) : logs.controllerNotFound();
         await chosenRoute(req,res);
         await logs.finishedProcessing(res.statusCode);

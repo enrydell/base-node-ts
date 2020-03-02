@@ -1,5 +1,46 @@
-function addRoute(endpoint, controller) {
+function get(endpoint, controller) {
     router.routes[endpoint] = (req, res) => {
+        if(req.data.method != 'GET') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        return new Promise( async (resolve,reject) => {
+            await controller(req, res);
+            await resolve();
+        });
+    };
+};
+
+function post(endpoint, controller) {
+    router.routes[endpoint] = (req, res) => {
+        if(req.data.method != 'POST') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        return new Promise( async (resolve,reject) => {
+            await controller(req, res);
+            await resolve();
+        });
+    };
+};
+
+function put(endpoint, controller) {
+    router.routes[endpoint] = (req, res) => {
+        if(req.data.method != 'PUT') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        return new Promise( async (resolve,reject) => {
+            await controller(req, res);
+            await resolve();
+        });
+    };
+};
+
+function patch(endpoint, controller) {
+    router.routes[endpoint] = (req, res) => {
+        if(req.data.method != 'PATCH') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        return new Promise( async (resolve,reject) => {
+            await controller(req, res);
+            await resolve();
+        });
+    };
+};
+
+function del(endpoint, controller) {
+    router.routes[endpoint] = (req, res) => {
+        if(req.data.method != 'DELETE') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
         return new Promise( async (resolve,reject) => {
             await controller(req, res);
             await resolve();
@@ -56,6 +97,7 @@ function routeExists(endpoint) {
 function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
     if (partOfRoute.startsWith(':')) {
         if (req !== null) {
+            needsToParse = false
             if (req.data.params == '') needsToParse = true;
             if (!needsToParse) {
                 req.data.params[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
@@ -74,13 +116,17 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
 };
 
 let router = {
-    addRoute,
+    get,
+    post,
+    put,
+    patch,
+    del,
     getRoute,
     routeExists,
     routes: new Array()
 };
 
-addRoute('notFound', (_, res) => {
+get('notFound', (_, res) => {
     res.status(404);
 });
 
