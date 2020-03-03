@@ -1,9 +1,11 @@
 exports.index = (req, res) => {
-    res.json();
+    res.json(req.data.params);
 }
 
 exports.helloTo = (req, res) => {
-    res.json({
-        id: req.data.params.id
-    });
+    res.json(req.data.params);
+}
+
+exports.edit = (req, res) => {
+    res.json(req.data.params);
 }

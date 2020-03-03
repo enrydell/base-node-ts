@@ -5,6 +5,7 @@ module.exports = router.routes
 // List of Controllers
 const helloController = require('../controllers/hello_controller');
 
-// List of Routes
+// Routing list
 get('hello', helloController.index);
 get('hello/:id', helloController.helloTo);
+post('hello/:id/edit', helloController.edit);

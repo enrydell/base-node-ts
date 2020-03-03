@@ -1,10 +1,12 @@
 const url = require('url');
 let StringDecoder = require('string_decoder').StringDecoder;
 
-const routes = require('../../app/routes');
 const { getRoute, routeExists } = require('./router');
 const logs = require('./logs');
 const prototypes = require('./prototypes');
+const nativePrototypes = require('./nativePrototypes');
+
+module.exports = processRequest;
 
 const capitalize = (s) => {
     if (typeof s !== 'string') return '';
@@ -12,6 +14,9 @@ const capitalize = (s) => {
 };
 
 function processRequest(req, res) {
+    // Load all native prototypes
+    nativePrototypes();
+    
     // Get when the request was recieved
     let date = new Date();
 
@@ -40,23 +45,30 @@ function processRequest(req, res) {
     let paramsDecoder = new StringDecoder('utf-8');
     let params = '';
 
-    for(entry in query) {
-        let newParam = {}
-        newParam[entry] = query[entry]
-        params += paramsDecoder.write(JSON.stringify(newParam));
-    }
-
-    // Add some helper functions to the Response object
-    for(prototype in prototypes) {
-        res[prototype] = require('./prototypes')[prototype];
-    };
-
     req.on('data', data => {
         params += paramsDecoder.write(data);
     });
 
+    // Add some helper functions to the Response object
+    for (prototype in prototypes) {
+        res[prototype] = require('./prototypes')[prototype];
+    };
+
+    // When the request is fully received
     req.on('end', async _ => {
         params += paramsDecoder.end();
+
+        // Convert the params to a JSON
+        if (params != '') {
+            params = JSON.parse(params);
+        } else {
+            params = {};
+        };
+
+        // Attach the query to the params object
+        for (entry in query) {
+            params[entry] = query[entry];
+        };
 
         // Build the Data object to send to the controller
         let data = {
@@ -66,7 +78,7 @@ function processRequest(req, res) {
             origin,
             headers,
             path,
-            params: params != '' ? JSON.parse(params) : ''
+            params
         };
 
         // Add the parsed infos of the request to the request
@@ -75,14 +87,14 @@ function processRequest(req, res) {
         // Logs the request that is been received
         logs.entryRequest(data);
 
-        // Get the controller
+        // Get the right controller
         let controllerExists = routeExists(path);
         let chosenRoute = getRoute(path, req);
         let controllerChosen = `${path.split('/')[0]}Controller`;
+
+        // Logs the processing and run the route
         await controllerExists ? logs.processingByControler(`${capitalize(controllerChosen)}`) : logs.controllerNotFound();
-        await chosenRoute(req,res);
+        await chosenRoute(req,res)
         await logs.finishedProcessing(res.statusCode);
     });
 };
-
-module.exports = processRequest;

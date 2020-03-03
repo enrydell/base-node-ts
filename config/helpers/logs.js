@@ -1,3 +1,7 @@
+/**
+ * Some logging functions to make the system ready to log each part of the process
+ */
+
 const logs = {
     entryRequest: data => {
         console.log('\n');

@@ -1,52 +1,108 @@
-function get(endpoint, controller) {
+let router = {
+    get,
+    post,
+    put,
+    patch,
+    del,
+    getRoute,
+    routeExists,
+    routes: new Array()
+};
+
+module.exports = router;
+
+/**
+ * HTTP Methods accepted
+ */
+
+function get(endpoint, controller, middleware = (req, res) => {}) {
     router.routes[endpoint] = (req, res) => {
-        if(req.data.method != 'GET') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        if(req.data.method != 'GET') {
+            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
+        };
         return new Promise( async (resolve,reject) => {
-            await controller(req, res);
-            await resolve();
+            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+            if(middlewareSucceeded.statusCode == 200) {
+                await controller(req, res);
+                await resolve();
+            } else {
+                reject(middlewareSucceeded);
+            };
         });
     };
 };
 
-function post(endpoint, controller) {
+function post(endpoint, controller, middleware = (req, res) => {}) {
     router.routes[endpoint] = (req, res) => {
-        if(req.data.method != 'POST') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        if(req.data.method != 'POST') {
+            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
+        };
         return new Promise( async (resolve,reject) => {
-            await controller(req, res);
-            await resolve();
+            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+            if(middlewareSucceeded.statusCode == 200) {
+                await controller(req, res);
+                await resolve();
+            } else {
+                reject(middlewareSucceeded);
+            };
         });
     };
 };
 
-function put(endpoint, controller) {
+function put(endpoint, controller, middleware = (req, res) => {}) {
     router.routes[endpoint] = (req, res) => {
-        if(req.data.method != 'PUT') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        if(req.data.method != 'PUT') {
+            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
+        };
         return new Promise( async (resolve,reject) => {
-            await controller(req, res);
-            await resolve();
+            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+            if(middlewareSucceeded.statusCode == 200) {
+                await controller(req, res);
+                await resolve();
+            } else {
+                reject(middlewareSucceeded);
+            };
         });
     };
 };
 
-function patch(endpoint, controller) {
+function patch(endpoint, controller, middleware = (req, res) => {}) {
     router.routes[endpoint] = (req, res) => {
-        if(req.data.method != 'PATCH') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        if(req.data.method != 'PATCH') {
+            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
+        };
         return new Promise( async (resolve,reject) => {
-            await controller(req, res);
-            await resolve();
+            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+            if(middlewareSucceeded.statusCode == 200) {
+                await controller(req, res);
+                await resolve();
+            } else {
+                reject(middlewareSucceeded);
+            };
         });
     };
 };
 
-function del(endpoint, controller) {
+function del(endpoint, controller, middleware = (req, res) => {}) {
     router.routes[endpoint] = (req, res) => {
-        if(req.data.method != 'DELETE') return res.status(400).json({ message: 'This endpoint does not allow this HTTP verb'})
+        if(req.data.method != 'DELETE') {
+            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
+        };
         return new Promise( async (resolve,reject) => {
-            await controller(req, res);
-            await resolve();
+            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+            if(middlewareSucceeded.statusCode == 200) {
+                await controller(req, res);
+                await resolve();
+            } else {
+                reject(middlewareSucceeded);
+            };
         });
     };
 };
+
+/**
+ * Function to retrieve the requested route
+ */
 
 function getRoute(endpoint, req) {
     if (typeof(router.routes[endpoint]) !== 'undefined') {
@@ -70,6 +126,10 @@ function getRoute(endpoint, req) {
         return routeFound ? router.routes[routeFound] : router.routes['notFound'];
     };
 };
+
+/**
+ * Function that checks if the requested route exists
+ */
 
 function routeExists(endpoint) {
     if (typeof(router.routes[endpoint]) !== 'undefined') {
@@ -100,6 +160,7 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
             needsToParse = false
             if (req.data.params == '') needsToParse = true;
             if (!needsToParse) {
+                // Attach the URL param to the params attribute
                 req.data.params[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
             } else {
                 param = {};
@@ -115,19 +176,10 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
     };
 };
 
-let router = {
-    get,
-    post,
-    put,
-    patch,
-    del,
-    getRoute,
-    routeExists,
-    routes: new Array()
-};
+/**
+ * Auto-route if no other is found
+ */
 
 get('notFound', (_, res) => {
-    res.status(404);
+    res.status(404).json();
 });
-
-module.exports = router;

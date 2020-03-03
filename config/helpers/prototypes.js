@@ -1,25 +1,24 @@
 const logs = require('./logs');
 
+module.exports = {
+    status,
+    json
+};
+
+/**
+ * Some functions to extend objects funcionalities
+ */
+
 function status(httpCode) {
     this.statusCode = httpCode;
-    if (httpCode == 404) {
-        this.json({
-            message: "Not Found"
-        });
-    };
     return this;
 };
 
 function json(body = {}) {
-    let bodyString = JSON.stringify(body);
+    let bodyString = JSON.stringify(this.statusCode == 404 ? (body.isEmpty() ? { message: 'Not Found' } : body) : body);
     this.setHeader('Content-Type', 'application/json');
     this.end(bodyString);
-    if (this.statusCode == 400) {
-        logs.error(body);
+    if (this.statusCode >= 400) {
+        logs.error(body.isEmpty() ? { message: 'Not Found' } : body);
     };
-};
-
-module.exports = {
-    status,
-    json
 };
