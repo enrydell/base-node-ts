@@ -1,10 +1,5 @@
 const logs = require('./logs');
 
-module.exports = {
-    status,
-    json
-};
-
 /**
  * Some functions to extend objects funcionalities
  */
@@ -21,4 +16,13 @@ function json(body = {}) {
     if (this.statusCode >= 400) {
         logs.error(body.isEmpty() ? { message: 'Not Found' } : body);
     };
+};
+
+/**
+ * Exporting the data
+ */
+
+module.exports = {
+    status,
+    json
 };

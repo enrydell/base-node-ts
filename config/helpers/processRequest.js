@@ -1,12 +1,11 @@
 const url = require('url');
 let StringDecoder = require('string_decoder').StringDecoder;
 
+const routes = require('../../app/routes');
 const { getRoute, routeExists } = require('./router');
 const logs = require('./logs');
 const prototypes = require('./prototypes');
 const nativePrototypes = require('./nativePrototypes');
-
-module.exports = processRequest;
 
 const capitalize = (s) => {
     if (typeof s !== 'string') return '';
@@ -16,6 +15,9 @@ const capitalize = (s) => {
 function processRequest(req, res) {
     // Load all native prototypes
     nativePrototypes();
+
+    // Load all Routes
+    routes();
     
     // Get when the request was recieved
     let date = new Date();
@@ -98,3 +100,9 @@ function processRequest(req, res) {
         await logs.finishedProcessing(res.statusCode);
     });
 };
+
+/**
+ * Exporting the data
+ */
+
+module.exports = processRequest;

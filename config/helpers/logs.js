@@ -23,4 +23,8 @@ const logs = {
     },
 };
 
+/**
+ * Exporting the data
+ */
+
 module.exports = logs;

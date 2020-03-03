@@ -8,5 +8,5 @@ let server = http.createServer((req,res) => {
 });
 
 server.listen(environment.port, _ => {
-    console.log(`Server is UP on port: ${environment.port}`);
+    console.log(`Server is UP on port: ${environment.port} on ${environment.envType.toUpperCase()} mode`);
 });

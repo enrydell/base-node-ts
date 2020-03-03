@@ -1,22 +1,11 @@
-let router = {
-    get,
-    post,
-    put,
-    patch,
-    del,
-    getRoute,
-    routeExists,
-    routes: new Array()
-};
-
-module.exports = router;
+let routes = new Array()
 
 /**
  * HTTP Methods accepted
  */
 
 function get(endpoint, controller, middleware = (req, res) => {}) {
-    router.routes[endpoint] = (req, res) => {
+    routes[endpoint] = (req, res) => {
         if(req.data.method != 'GET') {
             return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
         };
@@ -33,7 +22,7 @@ function get(endpoint, controller, middleware = (req, res) => {}) {
 };
 
 function post(endpoint, controller, middleware = (req, res) => {}) {
-    router.routes[endpoint] = (req, res) => {
+    routes[endpoint] = (req, res) => {
         if(req.data.method != 'POST') {
             return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
         };
@@ -50,7 +39,7 @@ function post(endpoint, controller, middleware = (req, res) => {}) {
 };
 
 function put(endpoint, controller, middleware = (req, res) => {}) {
-    router.routes[endpoint] = (req, res) => {
+    routes[endpoint] = (req, res) => {
         if(req.data.method != 'PUT') {
             return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
         };
@@ -67,7 +56,7 @@ function put(endpoint, controller, middleware = (req, res) => {}) {
 };
 
 function patch(endpoint, controller, middleware = (req, res) => {}) {
-    router.routes[endpoint] = (req, res) => {
+    routes[endpoint] = (req, res) => {
         if(req.data.method != 'PATCH') {
             return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
         };
@@ -84,7 +73,7 @@ function patch(endpoint, controller, middleware = (req, res) => {}) {
 };
 
 function del(endpoint, controller, middleware = (req, res) => {}) {
-    router.routes[endpoint] = (req, res) => {
+    routes[endpoint] = (req, res) => {
         if(req.data.method != 'DELETE') {
             return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
         };
@@ -105,11 +94,11 @@ function del(endpoint, controller, middleware = (req, res) => {}) {
  */
 
 function getRoute(endpoint, req) {
-    if (typeof(router.routes[endpoint]) !== 'undefined') {
-        return router.routes[endpoint]
+    if (typeof(routes[endpoint]) !== 'undefined') {
+        return routes[endpoint]
     } else {
         let routeFound;
-        for(route in router.routes) {
+        for(route in routes) {
             let routeSplitted = route.split('/');
             let endpointSplitted = endpoint.split('/');
             if (routeSplitted.length == endpointSplitted.length) {
@@ -123,7 +112,7 @@ function getRoute(endpoint, req) {
                 };
             };
         }
-        return routeFound ? router.routes[routeFound] : router.routes['notFound'];
+        return routeFound ? routes[routeFound] : routes['notFound'];
     };
 };
 
@@ -132,11 +121,11 @@ function getRoute(endpoint, req) {
  */
 
 function routeExists(endpoint) {
-    if (typeof(router.routes[endpoint]) !== 'undefined') {
+    if (typeof(routes[endpoint]) !== 'undefined') {
         return true
     } else {
         let routeFound;
-        for(route in router.routes) {
+        for(route in routes) {
             let routeSplitted = route.split('/');
             let endpointSplitted = endpoint.split('/');
             if (routeSplitted.length == endpointSplitted.length) {
@@ -183,3 +172,20 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
 get('notFound', (_, res) => {
     res.status(404).json();
 });
+
+/**
+ * Exporting the data
+ */
+
+module.exports = {
+    get,
+    post,
+    put,
+    patch,
+    del,
+    getRoute,
+    routeExists,
+    routes: () => {
+        return routes;
+    }
+};
