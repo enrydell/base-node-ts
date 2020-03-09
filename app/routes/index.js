@@ -1,4 +1,4 @@
-const router = require('../../config/helpers/router');
+const router = require('../../config/modules/router');
 const { get, post, put, patch, del } = router
 
 // List of Controllers
