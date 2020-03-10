@@ -1,0 +1,2 @@
+Rever as cores das funcoes de log
+Adicionar um log para mostrar os parâmetros que estão sendo recebidos nas reqs
