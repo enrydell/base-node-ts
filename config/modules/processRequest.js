@@ -97,7 +97,7 @@ function processRequest(req, res) {
         // Logs the processing and run the route
         await controllerExists ? logs.processingByControler(`${capitalize(controllerChosen)}`) : logs.controllerNotFound();
         await chosenRoute(req,res)
-        await logs.finishedProcessing(res.statusCode);
+        await logs.finishedProcessing(res.statusCode, data);
     });
 };
 

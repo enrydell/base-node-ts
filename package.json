@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node app",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "console": "nodemon --watch app/models --experimental-repl-await mongooseConsole"
+    "console": "node --experimental-repl-await mongooseConsole"
   },
   "repository": {
     "type": "git",
