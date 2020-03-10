@@ -2,24 +2,52 @@
  * Some logging functions to make the system ready to log each part of the process
  */
 
+const colors = {
+    Reset: "\x1b[0m",
+    Bright: "\x1b[1m",
+    Dim: "\x1b[2m",
+    Underscore: "\x1b[4m",
+    Blink: "\x1b[5m",
+    Reverse: "\x1b[7m",
+    Hidden: "\x1b[8m",
+
+    FgBlack: "\x1b[30m",
+    FgRed: "\x1b[31m",
+    FgGreen: "\x1b[32m",
+    FgYellow: "\x1b[33m",
+    FgBlue: "\x1b[34m",
+    FgMagenta: "\x1b[35m",
+    FgCyan: "\x1b[36m",
+    FgWhite: "\x1b[37m",
+
+    BgBlack: "\x1b[40m",
+    BgRed: "\x1b[41m",
+    BgGreen: "\x1b[42m",
+    BgYellow: "\x1b[43m",
+    BgBlue: "\x1b[44m",
+    BgMagenta: "\x1b[45m",
+    BgCyan: "\x1b[46m",
+    BgWhite: "\x1b[47m"
+}
+
 const logs = {
     entryRequest: data => {
         console.log('\n');
-        console.log(`${data.date.toDateString()} ${data.date.toTimeString()} Router Started: ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin}`);
+        console.log(`${colors.FgRed}[${data.date.toDateString()} ${data.date.toTimeString()}] Router Started:${colors.Reset}${colors.Dim} ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin}`, colors.Reset);
     },
     processingByControler: controller => {
-        console.log(`Processing by ${controller}`);
+        console.log(`${colors.FgCyan}Processing by ${colors.Bright}${controller}`, colors.Reset);
     },
     controllerNotFound: _ => {
-        console.log(`The controller you were requesting was not found`);
+        console.log(`${colors.FgCyan}The controller you were requesting was not found`, colors.Reset);
     },
     finishedProcessing: (httpCode, data) => {
         let date = new Date();
-        console.log(`${date.toDateString()} ${date.toTimeString()} Router Completed: protocol=${data.httpMethod} method=${data.method} host=${data.origin} endpoint="/${data.path}" status=${httpCode}`);
+        console.log(`${colors.FgRed}[${date.toDateString()} ${date.toTimeString()}] Router Completed:${colors.Reset}${colors.Dim} protocol=${colors.Reset}${colors.FgYellow}${data.httpMethod}${colors.Reset} ${colors.Dim}method=${colors.Reset}${colors.FgYellow}${data.method}${colors.Reset} ${colors.Dim}host=${colors.Reset}${colors.FgYellow}${data.origin}${colors.Reset} ${colors.Dim}endpoint=${colors.Reset}${colors.FgGreen}"/${data.path}"${colors.Reset} ${colors.Dim}status=${colors.Reset}${httpCode >= 200 && httpCode < 300 ? colors.FgGreen : (httpCode >= 301 && httpCode < 400 ? colors.FgYellow : colors.FgRed)}${httpCode}${colors.Reset} ${colors.Dim}elapsed=${colors.Reset}${colors.FgGreen}${date.getMilliseconds() - data.date.getMilliseconds()}ms`, colors.Reset);
         console.log('\n');
     },
     error: body => {
-        console.log(`Error raised: ${body.message}`)
+        console.log(`${colors.FgCyan}Error raised: ${body.message}`, colors.Reset)
     },
 };
 
