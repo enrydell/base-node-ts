@@ -33,22 +33,37 @@ const colors = {
 const logs = {
     entryRequest: data => {
         console.log('\n');
-        console.log(`${colors.FgRed}[${data.date.toDateString()} ${data.date.toTimeString()}] Router Started:${colors.Reset}${colors.Dim} ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin}`, colors.Reset);
+        console.log(`${colors.FgYellow}[${data.date.toDateString()} ${data.date.toTimeString()}] Router Started:${colors.Reset}${colors.Dim} ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin}`, colors.Reset);
     },
     processingByControler: controller => {
-        console.log(`${colors.FgCyan}Processing by ${colors.Bright}${controller}`, colors.Reset);
+        console.log(`${colors.FgWhite}Processing by ${colors.Bright}${controller}`, colors.Reset);
+    },
+    displayParameters: data => {
+        console.log(`${colors.FgWhite}Parameters => ${JSON.stringify(filterSensibleValues(data.params))}`, colors.Reset);
     },
     controllerNotFound: _ => {
         console.log(`${colors.FgCyan}The controller you were requesting was not found`, colors.Reset);
     },
     finishedProcessing: (httpCode, data) => {
         let date = new Date();
-        console.log(`${colors.FgRed}[${date.toDateString()} ${date.toTimeString()}] Router Completed:${colors.Reset}${colors.Dim} protocol=${colors.Reset}${colors.FgYellow}${data.httpMethod}${colors.Reset} ${colors.Dim}method=${colors.Reset}${colors.FgYellow}${data.method}${colors.Reset} ${colors.Dim}host=${colors.Reset}${colors.FgYellow}${data.origin}${colors.Reset} ${colors.Dim}endpoint=${colors.Reset}${colors.FgGreen}"/${data.path}"${colors.Reset} ${colors.Dim}status=${colors.Reset}${httpCode >= 200 && httpCode < 300 ? colors.FgGreen : (httpCode >= 301 && httpCode < 400 ? colors.FgYellow : colors.FgRed)}${httpCode}${colors.Reset} ${colors.Dim}elapsed=${colors.Reset}${colors.FgGreen}${date.getMilliseconds() - data.date.getMilliseconds()}ms`, colors.Reset);
+        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Completed:${colors.Reset}${colors.Dim} protocol=${colors.Reset}${colors.FgYellow}${data.httpMethod}${colors.Reset} ${colors.Dim}method=${colors.Reset}${colors.FgYellow}${data.method}${colors.Reset} ${colors.Dim}host=${colors.Reset}${colors.FgYellow}${data.origin}${colors.Reset} ${colors.Dim}endpoint=${colors.Reset}${colors.FgGreen}"/${data.path}"${colors.Reset} ${colors.Dim}status=${colors.Reset}${httpCode >= 200 && httpCode < 300 ? colors.FgGreen : (httpCode >= 301 && httpCode < 400 ? colors.FgYellow : colors.FgRed)}${httpCode}${colors.Reset} ${colors.Dim}elapsed=${colors.Reset}${colors.FgGreen}${date.getMilliseconds() - data.date.getMilliseconds()}ms`, colors.Reset);
         console.log('\n');
     },
     error: body => {
         console.log(`${colors.FgCyan}Error raised: ${body.message}`, colors.Reset)
     },
+};
+
+function filterSensibleValues(json) {
+    let newJson = {};
+    for(key in json) {
+        if (key.toString().includes('password')) {
+            newJson[key] = "[FILTERED]"
+        } else {
+            newJson[key] = json[key]
+        };
+    };
+    return newJson
 };
 
 /**
