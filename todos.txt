@@ -1,0 +1,1 @@
+Pôr um esquema para viewmodel e model

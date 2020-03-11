@@ -53,7 +53,6 @@ function processRequest(req, res) {
     // Get the Payload - Body -, if there's any
     let paramsDecoder = new StringDecoder('utf-8');
     let params = '';
-
     req.on('data', data => {
         if (method != 'GET') params += paramsDecoder.write(data);
     });
@@ -112,7 +111,7 @@ function processRequest(req, res) {
 };
 
 /**
- * Exporting the data
+ * Exporting the function
  */
 
 module.exports = processRequest;
