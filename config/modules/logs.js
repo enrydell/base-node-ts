@@ -36,13 +36,16 @@ const logs = {
         console.log(`${colors.FgYellow}[${data.date.toDateString()} ${data.date.toTimeString()}] Router Started:${colors.Reset}${colors.Dim} ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin}`, colors.Reset);
     },
     processingByControler: controller => {
-        console.log(`${colors.FgWhite}Processing by ${colors.Bright}${controller}`, colors.Reset);
+        let date = new Date();
+        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Processing by ${colors.Bright}${controller}`, colors.Reset);
     },
     displayParameters: data => {
-        console.log(`${colors.FgWhite}Parameters => ${JSON.stringify(filterSensibleValues(data.params))}`, colors.Reset);
+        let date = new Date();
+        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Parameters => ${JSON.stringify(filterSensibleValues(data.params))}`, colors.Reset);
     },
     controllerNotFound: _ => {
-        console.log(`${colors.FgCyan}The controller you were requesting was not found`, colors.Reset);
+        let date = new Date();
+        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}The controller you were requesting was not found`, colors.Reset);
     },
     finishedProcessing: (httpCode, data) => {
         let date = new Date();
@@ -50,7 +53,8 @@ const logs = {
         console.log('\n');
     },
     error: body => {
-        console.log(`${colors.FgCyan}Error raised: ${body.message}`, colors.Reset)
+        let date = new Date();
+        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Error raised: ${body.message}`, colors.Reset)
     },
 };
 

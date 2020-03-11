@@ -1,3 +1,6 @@
+const fs = require('fs');
+const path = require('path');
+
 let routes = new Array()
 
 /**
@@ -5,87 +8,202 @@ let routes = new Array()
  */
 
 function get(endpoint, controller, middleware = (req, res) => {}) {
-    routes[endpoint] = (req, res) => {
-        if(req.data.method != 'GET') {
-            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
-        };
-        return new Promise( async (resolve,reject) => {
-            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
-            if(middlewareSucceeded.statusCode == 200) {
-                await controller(req, res);
-                await resolve();
-            } else {
-                reject(middlewareSucceeded);
-            };
-        });
+    routes[`GET:${endpoint}`] = {
+        method: 'GET',
+        controllerChosen: controller,
+        routingFunction: (req, res) => {
+            return new Promise( async (resolve,reject) => {
+                if (endpoint != 'notFound') {
+                    let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+                    if(middlewareSucceeded.statusCode == 200) {
+                        let requestedController = controller.split('.')[0];
+                        let requestedAction = controller.split('.')[1];
+                        if(fs.existsSync(path.join(__dirname, `../../app/controllers/${requestedController}.js`))) {
+                            let requestedEndpoint = require(`../../app/controllers/${requestedController}`);
+                            if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+                                requestedEndpoint[requestedAction](req, res);
+                                resolve();
+                            } else {
+                                reject({
+                                    statusCode: 404,
+                                    response: {
+                                        message: 'Action  not found'
+                                    }
+                                })
+                            };
+                        } else {
+                            reject({
+                                statusCode: 404,
+                                response: {
+                                    message: 'Controller not found'
+                                }
+                            })
+                        };
+                    } else {
+                        reject(middlewareSucceeded);
+                    };
+                } else {
+                    controller(req, res);
+                    resolve();
+                };
+            });
+        }
     };
 };
 
 function post(endpoint, controller, middleware = (req, res) => {}) {
-    routes[endpoint] = (req, res) => {
-        if(req.data.method != 'POST') {
-            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
-        };
-        return new Promise( async (resolve,reject) => {
-            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
-            if(middlewareSucceeded.statusCode == 200) {
-                await controller(req, res);
-                await resolve();
-            } else {
-                reject(middlewareSucceeded);
-            };
-        });
+    routes[`POST:${endpoint}`] = {
+        method: 'POST',
+        controllerChosen: controller,
+        routingFunction: (req, res) => {
+            return new Promise( async (resolve,reject) => {
+                let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+                if(middlewareSucceeded.statusCode == 200) {
+                    let requestedController = controller.split('.')[0];
+                    let requestedAction = controller.split('.')[1];
+                    if(fs.existsSync(path.join(__dirname, `../../app/controllers/${requestedController}.js`))) {
+                        let requestedEndpoint = require(`../../app/controllers/${requestedController}`);
+                        if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+                            requestedEndpoint[requestedAction](req, res);
+                            resolve();
+                        } else {
+                            reject({
+                                statusCode: 404,
+                                response: {
+                                    message: 'Action  not found'
+                                }
+                            })
+                        };
+                    } else {
+                        reject({
+                            statusCode: 404,
+                            response: {
+                                message: 'Controller not found'
+                            }
+                        })
+                    };
+                } else {
+                    reject(middlewareSucceeded);
+                };
+            });
+        }
     };
 };
 
 function put(endpoint, controller, middleware = (req, res) => {}) {
-    routes[endpoint] = (req, res) => {
-        if(req.data.method != 'PUT') {
-            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
-        };
-        return new Promise( async (resolve,reject) => {
-            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
-            if(middlewareSucceeded.statusCode == 200) {
-                await controller(req, res);
-                await resolve();
-            } else {
-                reject(middlewareSucceeded);
-            };
-        });
+    routes[`PUT:${endpoint}`] = {
+        method: 'PUT',
+        controllerChosen: controller,
+        routingFunction: (req, res) => {
+            return new Promise( async (resolve,reject) => {
+                let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+                if(middlewareSucceeded.statusCode == 200) {
+                    let requestedController = controller.split('.')[0];
+                    let requestedAction = controller.split('.')[1];
+                    if(fs.existsSync(path.join(__dirname, `../../app/controllers/${requestedController}.js`))) {
+                        let requestedEndpoint = require(`../../app/controllers/${requestedController}`);
+                        if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+                            requestedEndpoint[requestedAction](req, res);
+                            resolve();
+                        } else {
+                            reject({
+                                statusCode: 404,
+                                response: {
+                                    message: 'Action  not found'
+                                }
+                            })
+                        };
+                    } else {
+                        reject({
+                            statusCode: 404,
+                            response: {
+                                message: 'Controller not found'
+                            }
+                        })
+                    };
+                } else {
+                    reject(middlewareSucceeded);
+                };
+            });
+        }
     };
 };
 
 function patch(endpoint, controller, middleware = (req, res) => {}) {
-    routes[endpoint] = (req, res) => {
-        if(req.data.method != 'PATCH') {
-            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
-        };
-        return new Promise( async (resolve,reject) => {
-            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
-            if(middlewareSucceeded.statusCode == 200) {
-                await controller(req, res);
-                await resolve();
-            } else {
-                reject(middlewareSucceeded);
-            };
-        });
+    routes[`PATCH:${endpoint}`] = {
+        method: 'PATCH',
+        controllerChosen: controller,
+        routingFunction: (req, res) => {
+            return new Promise( async (resolve,reject) => {
+                let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+                if(middlewareSucceeded.statusCode == 200) {
+                    let requestedController = controller.split('.')[0];
+                    let requestedAction = controller.split('.')[1];
+                    if(fs.existsSync(path.join(__dirname, `../../app/controllers/${requestedController}.js`))) {
+                        let requestedEndpoint = require(`../../app/controllers/${requestedController}`);
+                        if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+                            requestedEndpoint[requestedAction](req, res);
+                            resolve();
+                        } else {
+                            reject({
+                                statusCode: 404,
+                                response: {
+                                    message: 'Action  not found'
+                                }
+                            })
+                        };
+                    } else {
+                        reject({
+                            statusCode: 404,
+                            response: {
+                                message: 'Controller not found'
+                            }
+                        })
+                    };
+                } else {
+                    reject(middlewareSucceeded);
+                };
+            });
+        }
     };
 };
 
 function del(endpoint, controller, middleware = (req, res) => {}) {
-    routes[endpoint] = (req, res) => {
-        if(req.data.method != 'DELETE') {
-            return res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
-        };
-        return new Promise( async (resolve,reject) => {
-            let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
-            if(middlewareSucceeded.statusCode == 200) {
-                await controller(req, res);
-                await resolve();
-            } else {
-                reject(middlewareSucceeded);
-            };
-        });
+    routes[`DELETE:${endpoint}`] = {
+        method: 'DELETE',
+        controllerChosen: controller,
+        routingFunction: (req, res) => {
+            return new Promise( async (resolve,reject) => {
+                let middlewareSucceeded = await middleware(req, res) || { statusCode: 200, response: {} };
+                if(middlewareSucceeded.statusCode == 200) {
+                    let requestedController = controller.split('.')[0];
+                    let requestedAction = controller.split('.')[1];
+                    if(fs.existsSync(path.join(__dirname, `../../app/controllers/${requestedController}.js`))) {
+                        let requestedEndpoint = require(`../../app/controllers/${requestedController}`);
+                        if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+                            requestedEndpoint[requestedAction](req, res);
+                            resolve();
+                        } else {
+                            reject({
+                                statusCode: 404,
+                                response: {
+                                    message: 'Action  not found'
+                                }
+                            })
+                        };
+                    } else {
+                        reject({
+                            statusCode: 404,
+                            response: {
+                                message: 'Controller not found'
+                            }
+                        })
+                    };
+                } else {
+                    reject(middlewareSucceeded);
+                };
+            });
+        }
     };
 };
 
@@ -94,8 +212,8 @@ function del(endpoint, controller, middleware = (req, res) => {}) {
  */
 
 function getRoute(endpoint, req) {
-    if (typeof(routes[endpoint]) !== 'undefined') {
-        return routes[endpoint]
+    if (typeof(routes[endpoint]) !== 'undefined' && routes[endpoint].method == req.data.method) {
+        return routes[endpoint];
     } else {
         let routeFound;
         for(route in routes) {
@@ -111,8 +229,8 @@ function getRoute(endpoint, req) {
                     };
                 };
             };
-        }
-        return routeFound ? routes[routeFound] : routes['notFound'];
+        };
+        return routeFound ? (routes[routeFound].method == req.data.method ? routes[routeFound] : routes['GET:notFound']) : routes['GET:notFound'];
     };
 };
 
@@ -120,9 +238,13 @@ function getRoute(endpoint, req) {
  * Function that checks if the requested route exists
  */
 
-function routeExists(endpoint) {
+function routeExists(endpoint, req) {
     if (typeof(routes[endpoint]) !== 'undefined') {
-        return true
+        if (routes[endpoint].method == req.data.method) {
+            return true;
+        } else {
+            return false;
+        };
     } else {
         let routeFound;
         for(route in routes) {
@@ -138,8 +260,8 @@ function routeExists(endpoint) {
                     };
                 };
             };
-        }
-        return routeFound ? true : false;
+        };
+        return routeFound && routes[routeFound].method == req.data.method ? true : false;
     };
 };
 
@@ -169,8 +291,8 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
  * Auto-route if no other is found
  */
 
-get('notFound', (_, res) => {
-    res.status(404).json();
+get('notFound', (req, res) => {
+    res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
 });
 
 /**
