@@ -1,1 +1,5 @@
 Pôr um esquema para viewmodel e model
+
+Ver um jeito melhor de usar os modulos.
+Talvez um arquivo que centralize onde os outros estao, ai so preciso
+chama-lo e pegar o modulo, ao inves de ter que ficar navegando ate o modulo em si
