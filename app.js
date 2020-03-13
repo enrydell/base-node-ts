@@ -1,9 +1,20 @@
-const http = require('http');
+// This expose through the modules variable all personal modules needed by the application
+const modules = require('./modules');
 
-const environment = require('./config/environments');
-const processRequest = require('./config/modules/processRequest');
+const http = require('http');
+const environment = modules.environment();
+const routes = modules.routes();
+const nativePrototypes = modules.nativePrototypes();
+const processRequest = modules.processRequest();
+
+// Load all native prototypes
+nativePrototypes();
+
+// Load all Routes
+routes();
 
 let server = http.createServer((req,res) => {
+    // Main function that process all requests
     processRequest(req,res);
 });
 

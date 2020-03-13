@@ -1,11 +1,9 @@
 const url = require('url');
 let StringDecoder = require('string_decoder').StringDecoder;
 
-const routes = require('../../app/routes');
 const { getRoute, routeExists } = require('./router');
 const logs = require('./logs');
 const prototypes = require('./prototypes');
-const nativePrototypes = require('./nativePrototypes');
 
 const capitalize = (s) => {
     if (typeof s !== 'string') return '';
@@ -19,13 +17,7 @@ const capitalizeBetweenUnderscore = (s) => {
     return allCapitalized.join('');
 };
 
-function processRequest(req, res) {
-    // Load all native prototypes
-    nativePrototypes();
-
-    // Load all Routes
-    routes();
-    
+function processRequest(req, res) {    
     // Get when the request was recieved
     let date = new Date();
 
@@ -96,8 +88,8 @@ function processRequest(req, res) {
         logs.entryRequest(data);
 
         // Get the right controller
-        let controllerExists = routeExists(`${req.data.method}:${path}`, req);
-        let chosenRoute = getRoute(`${req.data.method}:${path}`, req);
+        let controllerExists = routeExists(`${req.data.method}:/${path}`, req);
+        let chosenRoute = getRoute(`${req.data.method}:/${path}`, req);
         let controllerChosen = chosenRoute.controllerChosen;
 
         // Logs the processing and run the route

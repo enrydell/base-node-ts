@@ -1,8 +1,8 @@
 Pôr um esquema para viewmodel e model
 
-Ver um jeito melhor de usar os modulos.
-Talvez um arquivo que centralize onde os outros estao, ai so preciso
-chama-lo e pegar o modulo, ao inves de ter que ficar navegando ate o modulo em si
-
-Pôr algumas das funções que estão sendo executadas a cada request para serem chamadas
-na hora que crio o servidor/rodo o .listen
+Ver se tem como por no modules.js ou algo assim o caminho
+ou coisa do tipo para os controllers
+para usar no router.js. Nao posso por so o caminho senao o require() dentro do router.js
+nao vai encontra-lo e nem o fs.existsAsync() pq vao usar o folder do router.js como base.
+Provavelmente, terei que dar um require em todos os controller para dentro do router.js so escolher
+qual o certo, ao inves de carregar o arquivo

@@ -12,7 +12,7 @@ exports.edit = (req, res) => {
 
 exports.getHello = async (req, res) => {
     res.status(302)
-    const requests = require('../../config/modules/requests');
+    const requests = require('../../modules').requests();
     await requests.get('http://localhost:3000/hello/henrique').then(response => {
         res.json(response);
     });

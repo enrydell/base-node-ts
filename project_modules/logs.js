@@ -37,7 +37,7 @@ const logs = {
     },
     processingByControler: controller => {
         let date = new Date();
-        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Processing by ${colors.Bright}${controller}`, colors.Reset);
+        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Processing by ${colors.Bright}${controller}()`, colors.Reset);
     },
     displayParameters: data => {
         let date = new Date();
