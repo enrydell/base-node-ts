@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
-const modules = require('../modules');
+// const modules = require('../modules');
+const controllers = modules.loadControllers();
+const loadedControllers = controllers()
 
 let routes = new Array()
 
@@ -19,8 +21,10 @@ function get(endpoint, controller, middleware = (req, res) => {}) {
                     if(middlewareSucceeded.statusCode == 200) {
                         let requestedController = controller.split('.')[0];
                         let requestedAction = controller.split('.')[1];
-                        if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
-                            let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                        // if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
+                            // let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                        if(loadedControllers[requestedController]) {
+                            let requestedEndpoint = require(`${loadedControllers[requestedController]}`);
                             if (requestedEndpoint && requestedEndpoint[requestedAction]) {
                                 requestedEndpoint[requestedAction](req, res);
                                 resolve();
@@ -62,8 +66,10 @@ function post(endpoint, controller, middleware = (req, res) => {}) {
                 if(middlewareSucceeded.statusCode == 200) {
                     let requestedController = controller.split('.')[0];
                     let requestedAction = controller.split('.')[1];
-                    if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
-                        let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                    // if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
+                    //     let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                    if(loadedControllers[requestedController]) {
+                        let requestedEndpoint = require(`${loadedControllers[requestedController]}`);
                         if (requestedEndpoint && requestedEndpoint[requestedAction]) {
                             requestedEndpoint[requestedAction](req, res);
                             resolve();
@@ -101,8 +107,10 @@ function put(endpoint, controller, middleware = (req, res) => {}) {
                 if(middlewareSucceeded.statusCode == 200) {
                     let requestedController = controller.split('.')[0];
                     let requestedAction = controller.split('.')[1];
-                    if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
-                        let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                    // if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
+                    //     let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                    if(loadedControllers[requestedController]) {
+                        let requestedEndpoint = require(`${loadedControllers[requestedController]}`);
                         if (requestedEndpoint && requestedEndpoint[requestedAction]) {
                             requestedEndpoint[requestedAction](req, res);
                             resolve();
@@ -140,8 +148,10 @@ function patch(endpoint, controller, middleware = (req, res) => {}) {
                 if(middlewareSucceeded.statusCode == 200) {
                     let requestedController = controller.split('.')[0];
                     let requestedAction = controller.split('.')[1];
-                    if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
-                        let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                    // if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
+                    //     let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                    if(loadedControllers[requestedController]) {
+                        let requestedEndpoint = require(`${loadedControllers[requestedController]}`);
                         if (requestedEndpoint && requestedEndpoint[requestedAction]) {
                             requestedEndpoint[requestedAction](req, res);
                             resolve();
@@ -179,8 +189,10 @@ function del(endpoint, controller, middleware = (req, res) => {}) {
                 if(middlewareSucceeded.statusCode == 200) {
                     let requestedController = controller.split('.')[0];
                     let requestedAction = controller.split('.')[1];
-                    if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
-                        let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                    // if(fs.existsSync(path.join(__dirname, `../app/controllers/${requestedController}.js`))) {
+                    //     let requestedEndpoint = require(`../app/controllers/${requestedController}`);
+                    if(loadedControllers[requestedController]) {
+                        let requestedEndpoint = require(`${loadedControllers[requestedController]}`);
                         if (requestedEndpoint && requestedEndpoint[requestedAction]) {
                             requestedEndpoint[requestedAction](req, res);
                             resolve();

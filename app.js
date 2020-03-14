@@ -1,5 +1,7 @@
-// This expose through the modules variable all personal modules needed by the application
-const modules = require('./modules');
+// const modules = require('./modules');
+
+// On Linux, it is possible to set the modules variable on the global scope
+global.modules = require('./modules');
 
 const http = require('http');
 const environment = modules.environment();
@@ -10,7 +12,7 @@ const processRequest = modules.processRequest();
 // Load all native prototypes
 nativePrototypes();
 
-// Load all Routes
+// Load all routes
 routes();
 
 let server = http.createServer((req,res) => {
@@ -19,7 +21,7 @@ let server = http.createServer((req,res) => {
 });
 
 server.listen(environment.port, _ => {
-    console.log(`Server is UP on port: ${environment.port} on ${environment.envType.toUpperCase()} mode`);
+    console.log(`Server is UP on port: ${environment.port} on ${environment.getEnv()} mode`);
 });
 
 // The Req object expose a lot of useful information about the request through a paramter: data.

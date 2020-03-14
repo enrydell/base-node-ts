@@ -5,17 +5,17 @@ const { getRoute, routeExists } = require('./router');
 const logs = require('./logs');
 const prototypes = require('./prototypes');
 
-const capitalize = (s) => {
-    if (typeof s !== 'string') return '';
-    return s.charAt(0).toUpperCase() + s.slice(1);
-};
+// const capitalize = (s) => {
+//     if (typeof s !== 'string') return '';
+//     return s.charAt(0).toUpperCase() + s.slice(1);
+// };
 
-const capitalizeBetweenUnderscore = (s) => {
-    let allCapitalized = s.split('_').map(entry => {
-        return capitalize(entry);
-    });
-    return allCapitalized.join('');
-};
+// const capitalizeBetweenUnderscore = (s) => {
+//     let allCapitalized = s.split('_').map(entry => {
+//         return capitalize(entry);
+//     });
+//     return allCapitalized.join('');
+// };
 
 function processRequest(req, res) {    
     // Get when the request was recieved
@@ -93,7 +93,8 @@ function processRequest(req, res) {
         let controllerChosen = chosenRoute.controllerChosen;
 
         // Logs the processing and run the route
-        await controllerExists ? logs.processingByControler(`${capitalizeBetweenUnderscore(controllerChosen)}`) : logs.controllerNotFound();
+        // capitalizeBetweenUnderscore(controllerChosen)
+        await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
         if (controllerExists && !data.params.isEmpty()) await logs.displayParameters(data);
         await chosenRoute.routingFunction(req,res).catch(err => {
             res.status(err.statusCode).json(err.response);
