@@ -23,7 +23,7 @@ function json(this: any, body = {}) {
  * Exporting the data
  */
 
-export {
+export const prototypes = {
     status,
     json
 };

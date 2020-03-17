@@ -20,15 +20,15 @@
 // }
 
 // Base modules for the application
-export { default as environments } from "./config/environments";
+export { default as environment } from "./config/environments";
 export { logs } from "./project_modules/logs";
 export { processRequest } from "./project_modules/processRequest";
-export * as prototypes from "./project_modules/prototypes";
-export * as requests from "./project_modules/requests";
-export * as router from "./project_modules/router";
+export { prototypes } from "./project_modules/prototypes";
+export { requests } from "./project_modules/requests";
+export { router } from "./project_modules/router";
 export { loadControllers } from "./project_modules/loadControllers";
 
 // export * from "./app/controllers";
 
-export { router as routes } from "./app/routes";
+export { routes } from "./app/routes";
 // export { default as nativePrototypes } from "./config/nativePrototypes";

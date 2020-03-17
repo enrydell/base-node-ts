@@ -9,8 +9,8 @@
 
 import * as modules from "../modules";
 
+console.log(modules)
 const controllers = modules.loadControllers;
-console.log(modules.loadControllers)
 const loadedControllers = controllers();
 
 let routes = new Object();
@@ -321,7 +321,7 @@ get('notFound', (req: any, res: any) => {
  * Exporting the data
  */
 
-export {
+const router = {
     get,
     post,
     put,
@@ -330,4 +330,8 @@ export {
     getRoute,
     routeExists,
     routes
+};
+
+export {
+    router
 };

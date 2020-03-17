@@ -13,7 +13,7 @@ const capitalize = (s: String): String => {
 let controllers: Object = {};
 const controllersDirectory = join(__dirname, `../app/controllers`);
 
-let loadControllers = () => {
+export const loadControllers = () => {
     let files = readdirSync(controllersDirectory);
     // (encoding: any, withFileTypes: any) => {
     //     if(err) {
@@ -24,8 +24,4 @@ let loadControllers = () => {
         controllers[file.replace(/[$\.].*/, '').split(/_/g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file}`
     });
     return controllers;
-}
-
-export {
-    loadControllers
 }

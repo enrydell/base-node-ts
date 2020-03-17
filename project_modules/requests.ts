@@ -10,7 +10,7 @@ import { StringDecoder } from "string_decoder";
 let paramsDecoder = new StringDecoder('utf-8');
 
 let get = (url: any) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve: any, reject: any) => {
         if (url.split('//')[0] == 'http:') {
             httpGet(url, res => {
                 const { statusCode } = res;
@@ -18,7 +18,7 @@ let get = (url: any) => {
                 res.on('data', data => {
                     body += paramsDecoder.write(data);
                 });
-                res.on('end', _ => {
+                res.on('end', () => {
                     body += paramsDecoder.end();
                     if(statusCode == 200) {
                         resolve(JSON.parse(body));
@@ -36,7 +36,7 @@ let get = (url: any) => {
                 res.on('data', data => {
                     body += paramsDecoder.write(data);
                 });
-                res.on('end', _ => {
+                res.on('end', () => {
                     body += paramsDecoder.end();
                     if(statusCode == 200) {
                         resolve(JSON.parse(body));
@@ -52,7 +52,7 @@ let get = (url: any) => {
 };
 
 let post = (url: any, body = {}) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve: any, reject: any) => {
         if (url.split('//')[0] == 'http:') {
             let options = {
                 method: 'POST',
@@ -65,7 +65,7 @@ let post = (url: any, body = {}) => {
                 res.on('data', data => {
                     body += paramsDecoder.write(data);
                 });
-                res.on('end', _ => {
+                res.on('end', () => {
                     body += paramsDecoder.end();
                     resolve(JSON.parse(body));
                 });
@@ -86,7 +86,7 @@ let post = (url: any, body = {}) => {
                 res.on('data', data => {
                     body += paramsDecoder.write(data);
                 });
-                res.on('end', _ => {
+                res.on('end', () => {
                     body += paramsDecoder.end();
                     resolve(JSON.parse(body));
                 });
@@ -99,7 +99,7 @@ let post = (url: any, body = {}) => {
     });
 };
 
-export {
+export const requests = {
     get,
     post
 }

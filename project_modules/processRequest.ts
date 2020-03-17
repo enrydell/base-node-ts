@@ -7,7 +7,7 @@
 
 import { parse } from "url";
 import { StringDecoder } from "string_decoder";
-import { getRoute, routeExists } from "./router";
+import { router } from "./router";
 import { logs } from "./logs";
 import * as prototypes from "./prototypes";
 
@@ -61,7 +61,7 @@ function processRequest(req: any, res: any) {
     };
 
     // When the request is fully received
-    req.on('end', async () => {
+    req.on('end', () => {
         paramsAsString += paramsDecoder.end();
 
         // Convert the params to a JSON
@@ -95,24 +95,26 @@ function processRequest(req: any, res: any) {
         logs.entryRequest(data);
 
         // Get the right controller
-        let controllerExists = routeExists(`${req.data.method}:/${path}`, req);
-        let chosenRoute = getRoute(`${req.data.method}:/${path}`, req);
+        let controllerExists = router.routeExists(`${req.data.method}:/${path}`, req);
+        let chosenRoute = router.getRoute(`${req.data.method}:/${path}`, req);
         let controllerChosen = chosenRoute.controllerChosen;
 
         // Logs the processing and run the route
         // capitalizeBetweenUnderscore(controllerChosen)
-        await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
-        if (controllerExists && !data.params.isEmpty()) await logs.displayParameters(data);
-        await chosenRoute.routingFunction(req,res).catch((err: any) => {
+        controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
+        if (controllerExists && !data.params.isEmpty()) logs.displayParameters(data);
+        chosenRoute.routingFunction(req,res).catch((err: any) => {
             res.status(err.statusCode).json(err.response);
         });
-        await logs.finishedProcessing(res.statusCode, data);
+        logs.finishedProcessing(res.statusCode, data);
     });
 };
 
 /**
  * Exporting the function
  */
+
+console.log(processRequest)
 
 export {
     processRequest

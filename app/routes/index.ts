@@ -10,5 +10,5 @@ router.post('/hello/:id', 'HelloController.edit');
 router.put('/hello/:id', 'HelloController.edit');
 
 export {
-    router
+    router as routes
 }
