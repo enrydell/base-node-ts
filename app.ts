@@ -1,5 +1,5 @@
 // const modules = require('./modules');
-import { processRequest, environment } from "./modules";
+import { processRequest, environment, logs } from "./modules";
 import "./config/prototypes";
 // console.log(modules)
 // import "./config/nativePrototypes";
@@ -26,7 +26,7 @@ let server = createServer((req: IncomingMessage, res: ServerResponse) => {
 });
 
 server.listen(environment.port, () => {
-    console.log(`Server is UP on port: ${environment.port} on ${environment.getEnv()} mode`);
+    logs.serverStarted(environment);
 });
 
 // The Req object expose a lot of useful information about the request through a paramter: data.

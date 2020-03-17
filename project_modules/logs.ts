@@ -31,6 +31,10 @@ const colors = {
 };
 
 const logs = {
+    serverStarted: (env) => {
+        let date = new Date();
+        console.log(`${colors.FgGreen}[${date.toDateString()} ${date.toTimeString()}] Server:${colors.Reset} Server is UP on port: ${env.port} on ${env.getEnv()} mode`, colors.Reset);
+    },
     entryRequest: (data: any): void => {
         console.log();
         console.log(`${colors.FgYellow}[${data.date.toDateString()} ${data.date.toTimeString()}] Router Started:${colors.Reset}${colors.Dim} ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin}`, colors.Reset);
