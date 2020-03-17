@@ -1,13 +1,16 @@
 // const modules = require('./modules');
+import * as modules from "./modules";
+import "./config/nativePrototypes";
 
 // On Linux, it is possible to set the modules variable on the global scope
-global.modules = require('./modules');
+// global.modules = require('./modules');
 
-const http = require('http');
-const environment = modules.environment();
-const routes = modules.routes();
-const nativePrototypes = modules.nativePrototypes();
-const processRequest = modules.processRequest();
+// const http = require('http');
+import { createServer, IncomingMessage, ServerResponse } from "http";
+const environment = modules.environments;
+const routes = modules.routes;
+const nativePrototypes = modules.nativePrototypes;
+const processRequest = modules.processRequest;
 
 // Load all native prototypes
 nativePrototypes();
@@ -15,12 +18,12 @@ nativePrototypes();
 // Load all routes
 routes();
 
-let server = http.createServer((req,res) => {
+let server = createServer((req: IncomingMessage, res: ServerResponse) => {
     // Main function that process all requests
     processRequest(req,res);
 });
 
-server.listen(environment.port, _ => {
+server.listen(environment.port, () => {
     console.log(`Server is UP on port: ${environment.port} on ${environment.getEnv()} mode`);
 });
 

@@ -1,22 +1,22 @@
 // const modules = require('../../modules');
-import modules from '../../modules';
+import * as modules from '../../modules';
 
-export class HelloController {
-    index = (req: any, res: any): any => {
+export default class HelloController {
+    index = (req: any, res: any): void => {
         res.json(req.data.params);
     };
     
-    helloTo = (req: any, res: any): any => {
+    helloTo = (req: any, res: any): void => {
         res.json(req.data.params);
     };
     
-    edit = (req: any, res: any): any => {
+    edit = (req: any, res: any): void => {
         res.json(req.data.params);
     };
     
-    getHello = (req: any, res: any) => {
+    getHello = (req: any, res: any): void => {
         res.status(302)
-        const requests = modules.requests();
+        const requests = modules.requests;
         requests.get('http://localhost:3000/hello/henrique').then((response: any) => {
             res.json(response);
         });
