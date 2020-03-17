@@ -1,43 +1,46 @@
 // const modules = require('../../modules');
 import * as modules from '../../modules';
 
-export default class HelloController {
-    index = (req: any, res: any): void => {
+export class HelloController {
+    // constructor() {};
+    
+    index(req: any, res: any): void {
         res.json(req.data.params);
     };
-    
-    helloTo = (req: any, res: any): void => {
+        
+    helloTo(req: any, res: any): void {
         res.json(req.data.params);
     };
-    
-    edit = (req: any, res: any): void => {
+        
+    edit(req: any, res: any): void {
         res.json(req.data.params);
     };
-    
-    getHello = (req: any, res: any): void => {
+        
+    getHello(req: any, res: any): void {
         res.status(302)
         const requests = modules.requests;
         requests.get('http://localhost:3000/hello/henrique').then((response: any) => {
             res.json(response);
         });
     };
-}
-// exports.index = (req, res) => {
+};
+
+// export const index = (req: any, res: any): void => {
 //     res.json(req.data.params);
 // };
-
-// exports.helloTo = (req, res) => {
+    
+// export const helloTo = (req: any, res: any): void => {
 //     res.json(req.data.params);
 // };
-
-// exports.edit = (req, res) => {
+    
+// export const edit = (req: any, res: any): void => {
 //     res.json(req.data.params);
 // };
-
-// exports.getHello = async (req, res) => {
+    
+// export const getHello = (req: any, res: any): void => {
 //     res.status(302)
-//     const requests = modules.requests();
-//     await requests.get('http://localhost:3000/hello/henrique').then(response => {
+//     const requests = modules.requests;
+//     requests.get('http://localhost:3000/hello/henrique').then((response: any) => {
 //         res.json(response);
 //     });
 // };

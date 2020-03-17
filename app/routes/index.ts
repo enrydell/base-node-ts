@@ -9,6 +9,4 @@ router.get('/hello/:id', 'HelloController.helloTo');
 router.post('/hello/:id', 'HelloController.edit');
 router.put('/hello/:id', 'HelloController.edit');
 
-export {
-    router as routes
-}
+export const routes = router.routes;

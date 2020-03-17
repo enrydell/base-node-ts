@@ -9,7 +9,7 @@ import { parse } from "url";
 import { StringDecoder } from "string_decoder";
 import { router } from "./router";
 import { logs } from "./logs";
-import * as prototypes from "./prototypes";
+import { prototypes } from "./prototypes";
 
 // const capitalize = (s) => {
 //     if (typeof s !== 'string') return '';
@@ -23,7 +23,7 @@ import * as prototypes from "./prototypes";
 //     return allCapitalized.join('');
 // };
 
-function processRequest(req: any, res: any) {    
+function processRequest(req: Object, res: Object) {    
     // Get when the request was recieved
     let date = new Date();
 
@@ -57,11 +57,11 @@ function processRequest(req: any, res: any) {
 
     // Add some helper functions to the Response object
     for (let prototype in prototypes) {
-        res[prototype] = require('./prototypes')[prototype];
+        res[prototype] = prototypes[prototype];
     };
 
     // When the request is fully received
-    req.on('end', () => {
+    req.on('end', async () => {
         paramsAsString += paramsDecoder.end();
 
         // Convert the params to a JSON
@@ -101,20 +101,18 @@ function processRequest(req: any, res: any) {
 
         // Logs the processing and run the route
         // capitalizeBetweenUnderscore(controllerChosen)
-        controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
-        if (controllerExists && !data.params.isEmpty()) logs.displayParameters(data);
-        chosenRoute.routingFunction(req,res).catch((err: any) => {
+        await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
+        if (controllerExists && !data.params.isEmpty()) await logs.displayParameters(data);
+        await chosenRoute.routingFunction(req,res).catch((err: any) => {
             res.status(err.statusCode).json(err.response);
         });
-        logs.finishedProcessing(res.statusCode, data);
+        await logs.finishedProcessing(res.statusCode, data);
     });
 };
 
 /**
  * Exporting the function
  */
-
-console.log(processRequest)
 
 export {
     processRequest

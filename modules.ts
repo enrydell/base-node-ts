@@ -22,11 +22,11 @@
 // Base modules for the application
 export { default as environment } from "./config/environments";
 export { logs } from "./project_modules/logs";
-export { processRequest } from "./project_modules/processRequest";
 export { prototypes } from "./project_modules/prototypes";
 export { requests } from "./project_modules/requests";
-export { router } from "./project_modules/router";
 export { loadControllers } from "./project_modules/loadControllers";
+export { router } from "./project_modules/router";
+export { processRequest } from "./project_modules/processRequest";
 
 // export * from "./app/controllers";
 

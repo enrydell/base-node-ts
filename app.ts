@@ -1,5 +1,7 @@
 // const modules = require('./modules');
 import * as modules from "./modules";
+import "./config/nativePrototypes";
+// console.log(modules)
 // import "./config/nativePrototypes";
 
 // On Linux, it is possible to set the modules variable on the global scope
@@ -8,8 +10,8 @@ import * as modules from "./modules";
 // const http = require('http');
 import { createServer, IncomingMessage, ServerResponse } from "http";
 const environment = modules.environment;
-const routes = modules.routes;
-// const nativePrototypes = modules.nativePrototypes;
+// const routes = modules.routes;
+// const prototypes = modules.prototypes;
 const processRequest = modules.processRequest;
 
 // Load all native prototypes
