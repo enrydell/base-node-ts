@@ -8,7 +8,7 @@
 // const controllers = modules.loadControllers();
 
 // import * as modules from "../modules";
-import { loadControllers } from "./loadControllers";
+import { loadControllers } from "./controllers_loader";
 
 const controllers = loadControllers;
 const loadedControllers = controllers();
@@ -41,7 +41,7 @@ function get(endpoint: any, controller: any, middleware?: (req: any, res: any) =
                                     response: {
                                         message: 'Action not found'
                                     }
-                                })
+                                });
                             };
                         } else {
                             reject({
@@ -49,7 +49,7 @@ function get(endpoint: any, controller: any, middleware?: (req: any, res: any) =
                                 response: {
                                     message: 'Controller not found'
                                 }
-                            })
+                            });
                         };
                     } else {
                         reject(middlewareSucceeded);
@@ -59,7 +59,7 @@ function get(endpoint: any, controller: any, middleware?: (req: any, res: any) =
                     resolve();
                 };
             });
-        }
+        },
     };
 };
 
@@ -84,7 +84,7 @@ function post(endpoint: any, controller: any, middleware?: (req: any, res: any) 
                                 response: {
                                     message: 'Action not found'
                                 }
-                            })
+                            });
                         };
                     } else {
                         reject({
@@ -92,13 +92,13 @@ function post(endpoint: any, controller: any, middleware?: (req: any, res: any) 
                             response: {
                                 message: 'Controller not found'
                             }
-                        })
+                        });
                     };
                 } else {
                     reject(middlewareSucceeded);
                 };
             });
-        }
+        },
     };
 };
 
@@ -123,7 +123,7 @@ function put(endpoint: any, controller: any, middleware?: (req: any, res: any) =
                                 response: {
                                     message: 'Action not found'
                                 }
-                            })
+                            });
                         };
                     } else {
                         reject({
@@ -131,13 +131,13 @@ function put(endpoint: any, controller: any, middleware?: (req: any, res: any) =
                             response: {
                                 message: 'Controller not found'
                             }
-                        })
+                        });
                     };
                 } else {
                     reject(middlewareSucceeded);
                 };
             });
-        }
+        },
     };
 };
 
@@ -162,7 +162,7 @@ function patch(endpoint: any, controller: any, middleware?: (req: any, res: any)
                                 response: {
                                     message: 'Action not found'
                                 }
-                            })
+                            });
                         };
                     } else {
                         reject({
@@ -170,13 +170,13 @@ function patch(endpoint: any, controller: any, middleware?: (req: any, res: any)
                             response: {
                                 message: 'Controller not found'
                             }
-                        })
+                        });
                     };
                 } else {
                     reject(middlewareSucceeded);
                 };
             });
-        }
+        },
     };
 };
 
@@ -201,7 +201,7 @@ function del(endpoint: any, controller: any, middleware?: (req: any, res: any) =
                                 response: {
                                     message: 'Action not found'
                                 }
-                            })
+                            });
                         };
                     } else {
                         reject({
@@ -209,13 +209,13 @@ function del(endpoint: any, controller: any, middleware?: (req: any, res: any) =
                             response: {
                                 message: 'Controller not found'
                             }
-                        })
+                        });
                     };
                 } else {
                     reject(middlewareSucceeded);
                 };
             });
-        }
+        },
     };
 };
 
@@ -280,7 +280,7 @@ function routeExists(endpoint: any, req: any) {
 function checkEachPartOfRoute(req: any, partOfRoute: any, partOfEndpointRequested: any) {
     if (partOfRoute.startsWith(':')) {
         if (req !== null) {
-            let needsToParse = false
+            let needsToParse = false;
             if (req.data.params == '') needsToParse = true;
             if (!needsToParse) {
                 // Attach the URL param to the params attribute

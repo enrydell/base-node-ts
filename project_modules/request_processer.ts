@@ -3,13 +3,13 @@
 
 // const { getRoute, routeExists } = require('./router');
 // const logs = require('./logs');
-// const prototypes = require('./prototypes');
+// const helpers = require('./helpers');
 
 import { parse } from "url";
 import { StringDecoder } from "string_decoder";
 import { router } from "./router";
 import { logs } from "./logs";
-import { prototypes } from "./prototypes";
+import { helpers } from "./helpers";
 
 // const capitalize = (s) => {
 //     if (typeof s !== 'string') return '';
@@ -56,8 +56,8 @@ function processRequest(req: Object, res: Object) {
     });
 
     // Add some helper functions to the Response object
-    for (let prototype in prototypes) {
-        res[prototype] = prototypes[prototype];
+    for (let helper in helpers) {
+        res[helper] = helpers[helper];
     };
 
     // When the request is fully received

@@ -28,7 +28,7 @@ const colors = {
     BgMagenta: "\x1b[45m",
     BgCyan: "\x1b[46m",
     BgWhite: "\x1b[47m"
-}
+};
 
 const logs = {
     entryRequest: (data: any): void => {
@@ -54,7 +54,7 @@ const logs = {
     },
     error: (body: any): void => {
         let date = new Date();
-        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Error raised: ${body.message}`, colors.Reset)
+        console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Error raised: ${body.message}`, colors.Reset);
     },
 };
 
@@ -62,16 +62,18 @@ function filterSensibleValues(json: Object) {
     let newJson: Object = {};
     for(let key in json) {
         if (key.toString().includes('password')) {
-            newJson[key] = "[FILTERED]"
+            newJson[key] = "[FILTERED]";
         } else {
-            newJson[key] = json[key]
+            newJson[key] = json[key];
         };
     };
-    return newJson
+    return newJson;
 };
 
 /**
  * Exporting the data
  */
 
-export { logs }
+export { 
+    logs
+};

@@ -3,12 +3,11 @@
 
 import { readdirSync } from "fs";
 import { join } from "path";
-import * as modules from "../modules";
 
 const capitalize = (s: String): String => {
-    if (typeof s !== 'string') return ''
-    return s.charAt(0).toUpperCase() + s.slice(1)
-}
+    if (typeof s !== 'string') return '';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+};
 
 let controllers: Object = {};
 const controllersDirectory = join(__dirname, `../app/controllers`);
@@ -21,11 +20,11 @@ function loadControllers() {
     //     };
     // };
     files.forEach((file, index) => {
-        controllers[file.replace(/[$\.].*/, '').split(/_/g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file}`
+        controllers[file.replace(/[$\.].*/, '').split(/_/g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file}`;
     });
     return controllers;
 }
 
 export {
     loadControllers
-}
+};

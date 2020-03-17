@@ -1,6 +1,5 @@
 // const modules = require('../../modules');
-import * as modules from "../../modules";
-const router = modules.router;
+import { router } from "../../modules";
 
 // Routing list
 router.get('/', 'HelloController.getHello');

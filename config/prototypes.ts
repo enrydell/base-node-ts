@@ -3,4 +3,4 @@ Object.prototype.isEmpty = function() {
         if(this.hasOwnProperty(key)) return false;
     }
     return true;
-}
+};

@@ -1,6 +1,6 @@
 // const modules = require('./modules');
-import * as modules from "./modules";
-import "./config/nativePrototypes";
+import { processRequest, environment } from "./modules";
+import "./config/prototypes";
 // console.log(modules)
 // import "./config/nativePrototypes";
 
@@ -9,10 +9,10 @@ import "./config/nativePrototypes";
 
 // const http = require('http');
 import { createServer, IncomingMessage, ServerResponse } from "http";
-const environment = modules.environment;
+// const environment = modules.environment;
 // const routes = modules.routes;
 // const prototypes = modules.prototypes;
-const processRequest = modules.processRequest;
+// const processRequest = modules.processRequest;
 
 // Load all native prototypes
 // nativePrototypes();

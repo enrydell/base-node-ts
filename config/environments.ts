@@ -2,11 +2,7 @@
  * Environment configuration
  */
 
-interface Environment {
-    [key: string]: any
-}
-
-let enviroment: Environment = {
+let enviroment: Object = {
     development: {
         envType: 'development',
         port: 3000

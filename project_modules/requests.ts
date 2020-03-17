@@ -102,4 +102,4 @@ let post = (url: any, body = {}) => {
 export const requests = {
     get,
     post
-}
+};
