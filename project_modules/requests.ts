@@ -7,9 +7,9 @@ import { get as httpsGet, request as httpsRequest } from "https";
 import { StringDecoder } from "string_decoder";
 
 
-let paramsDecoder = new StringDecoder('utf-8');
+const paramsDecoder = new StringDecoder('utf-8');
 
-let get = (url: any) => {
+const get = (url: any) => {
     return new Promise((resolve: any, reject: any) => {
         if (url.split('//')[0] == 'http:') {
             httpGet(url, res => {
@@ -51,10 +51,10 @@ let get = (url: any) => {
     });
 };
 
-let post = (url: any, body = {}) => {
+const post = (url: any, body = {}) => {
     return new Promise((resolve: any, reject: any) => {
         if (url.split('//')[0] == 'http:') {
-            let options = {
+            const options = {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -75,7 +75,7 @@ let post = (url: any, body = {}) => {
             req.write(JSON.stringify(body));
             req.end();
         } else {
-            let options = {
+            const options = {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

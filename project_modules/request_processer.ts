@@ -16,40 +16,40 @@ import { helpers } from "./helpers";
 //     return allCapitalized.join('');
 // };
 
-export function processRequest(req: Object, res: Object) {    
+export function processRequest(req: Record<string, any>, res: Record<string, any>) {    
     // Get when the request was recieved
-    let date = new Date();
+    const date = new Date();
 
     // Get the HTTP Headers
-    let headers = req.headers;
+    const headers = req.headers;
 
     // Get the URL
-    let parsedUrl = parse(req.url, true);
+    const parsedUrl = parse(req.url, true);
 
     // Get the HTTP style
-    let httpMethod = parsedUrl.protocol == null ? 'HTTP' : parsedUrl.protocol;
+    const httpMethod = parsedUrl.protocol == null ? 'HTTP' : parsedUrl.protocol;
 
     // Get the HTTP Verb
-    let method = req.method.toUpperCase();
+    const method = req.method.toUpperCase();
 
     // Get the Origin
-    let origin = parsedUrl.host == null ? 'localhost' : parsedUrl.host;
+    const origin = parsedUrl.host == null ? 'localhost' : parsedUrl.host;
 
     // Get the endpoint
-    let path = parsedUrl.pathname != null ? parsedUrl.pathname.replace(/^\/+|\/+$/g, '') : '';
+    const path = parsedUrl.pathname != null ? parsedUrl.pathname.replace(/^\/+|\/+$/g, '') : '';
 
     // Get the Query
-    let query = parsedUrl.query;
+    const query = parsedUrl.query;
 
     // Get the Payload - Body -, if there's any
-    let paramsDecoder = new StringDecoder('utf-8');
+    const paramsDecoder = new StringDecoder('utf-8');
     let paramsAsString = '';
     req.on('data', (data: any) => {
         if (method != 'GET') paramsAsString += paramsDecoder.write(data);
     });
 
     // Add some helper functions to the Response object
-    for (let helper in helpers) {
+    for (const helper in helpers) {
         res[helper] = helpers[helper];
     };
 
@@ -66,12 +66,12 @@ export function processRequest(req: Object, res: Object) {
         };
 
         // Attach the query to the params object
-        for (let entry in query) {
+        for (const entry in query) {
             params[entry] = query[entry];
         };
 
         // Build the Data object to send to the controller
-        let data = {
+        const data = {
             date,
             httpMethod,
             method,
@@ -88,9 +88,9 @@ export function processRequest(req: Object, res: Object) {
         logs.entryRequest(data);
 
         // Get the right controller
-        let controllerExists = router.routeExists(`${req.data.method}:/${path}`, req);
-        let chosenRoute = router.getRoute(`${req.data.method}:/${path}`, req);
-        let controllerChosen = chosenRoute.controllerChosen;
+        const controllerExists = router.routeExists(`${req.data.method}:/${path}`, req);
+        const chosenRoute = router.getRoute(`${req.data.method}:/${path}`, req);
+        const controllerChosen = chosenRoute.controllerChosen;
 
         // Logs the processing and run the route
         // capitalizeBetweenUnderscore(controllerChosen)

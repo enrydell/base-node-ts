@@ -9,7 +9,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "console": "node --experimental-repl-await console",
     "tsc": "tsc",
-    "build": "tsc"
+    "build": "tsc",
+    "lint": "tsc --noEmit && eslint '*/**/*.{js,ts,tsx}' --quiet --fix"
   },
   "repository": {
     "type": "git",

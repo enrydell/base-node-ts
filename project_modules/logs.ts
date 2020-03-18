@@ -30,9 +30,21 @@ const colors = {
     BgWhite: "\x1b[47m"
 };
 
+function filterSensibleValues(json: Record<string, any>) {
+  const newJson: Record<string, any> = {};
+  for(const key in json) {
+      if (key.toString().includes('password')) {
+          newJson[key] = "[FILTERED]";
+      } else {
+          newJson[key] = json[key];
+      };
+  };
+  return newJson;
+};
+
 const logs = {
     serverStarted: (env) => {
-        let date = new Date();
+        const date = new Date();
         console.log(`${colors.FgGreen}[${date.toDateString()} ${date.toTimeString()}] Server:${colors.Reset} Server is UP on port: ${env.port} on ${env.getEnv()} mode`, colors.Reset);
     },
     entryRequest: (data: any): void => {
@@ -40,38 +52,26 @@ const logs = {
         console.log(`${colors.FgYellow}[${data.date.toDateString()} ${data.date.toTimeString()}] Router Started:${colors.Reset}${colors.Dim} ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin}`, colors.Reset);
     },
     processingByControler: (controller: any): void => {
-        let date = new Date();
+        const date = new Date();
         console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Processing by ${colors.Bright}${controller}()`, colors.Reset);
     },
     displayParameters: (data: any): void => {
-        let date = new Date();
+        const date = new Date();
         console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Parameters => ${JSON.stringify(filterSensibleValues(data.params))}`, colors.Reset);
     },
     controllerNotFound: (): void => {
-        let date = new Date();
+        const date = new Date();
         console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}The controller you were requesting was not found`, colors.Reset);
     },
     finishedProcessing: (httpCode: number, data: any): void => {
-        let date = new Date();
+        const date = new Date();
         console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Completed:${colors.Reset}${colors.Dim} protocol=${colors.Reset}${colors.FgYellow}${data.httpMethod}${colors.Reset} ${colors.Dim}method=${colors.Reset}${colors.FgYellow}${data.method}${colors.Reset} ${colors.Dim}host=${colors.Reset}${colors.FgYellow}${data.origin}${colors.Reset} ${colors.Dim}endpoint=${colors.Reset}${colors.FgGreen}"/${data.path}"${colors.Reset} ${colors.Dim}status=${colors.Reset}${httpCode >= 200 && httpCode < 300 ? colors.FgGreen : (httpCode >= 301 && httpCode < 400 ? colors.FgYellow : colors.FgRed)}${httpCode}${colors.Reset} ${colors.Dim}elapsed=${colors.Reset}${colors.FgGreen}${date.getMilliseconds() - data.date.getMilliseconds()}ms`, colors.Reset);
         console.log();
     },
     error: (body: any): void => {
-        let date = new Date();
+        const date = new Date();
         console.log(`${colors.FgYellow}[${date.toDateString()} ${date.toTimeString()}] Router Working:${colors.Reset} ${colors.FgWhite}Error raised: ${body.message}`, colors.Reset);
     },
-};
-
-function filterSensibleValues(json: Object) {
-    let newJson: Object = {};
-    for(let key in json) {
-        if (key.toString().includes('password')) {
-            newJson[key] = "[FILTERED]";
-        } else {
-            newJson[key] = json[key];
-        };
-    };
-    return newJson;
 };
 
 /**

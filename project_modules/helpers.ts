@@ -10,7 +10,7 @@ function status(this: any, httpCode: number) {
 };
 
 function json(this: any, body = {}) {
-    let bodyString = JSON.stringify(this.statusCode == 404 ? (body.isEmpty() ? { message: 'Not Found' } : body) : body);
+    const bodyString = JSON.stringify(this.statusCode == 404 ? (body.isEmpty() ? { message: 'Not Found' } : body) : body);
     this.setHeader('Content-Type', 'application/json');
     this.end(bodyString);
     if (this.statusCode >= 400) {
@@ -22,7 +22,7 @@ function json(this: any, body = {}) {
  * Exporting the data
  */
 
-export const helpers: Object = {
+export const helpers: Record<string, any> = {
     status,
     json
 };

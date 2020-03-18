@@ -2,7 +2,7 @@
  * Environment configuration
  */
 
-let enviroment: Object = {
+const enviroment: Record<string, any> = {
     development: {
         envType: 'development',
         port: 3000
@@ -19,6 +19,6 @@ let enviroment: Object = {
     }
 };
 
-let chosenEnvironment = process.env.NODE_ENV == 'production' ? 'production' : (process.env.NODE_ENV == 'homolog' ? 'homolog' : 'development');
+const chosenEnvironment = process.env.NODE_ENV == 'production' ? 'production' : (process.env.NODE_ENV == 'homolog' ? 'homolog' : 'development');
 enviroment[chosenEnvironment]['getEnv'] = () => chosenEnvironment.toUpperCase();
 export default enviroment[chosenEnvironment];
