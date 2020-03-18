@@ -4,7 +4,7 @@
   "description": "A pure NodeJS base with some plugins/something like that I build",
   "main": "app.js",
   "scripts": {
-    "start": "build && node build/app",
+    "start": "npm run build && node build/app",
     "dev": "ts-node-dev --respawn --transpileOnly ./app.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "console": "node --experimental-repl-await console",
