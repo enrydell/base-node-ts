@@ -1,4 +1,3 @@
-// const logs = require('./logs');
 import { logs } from "./logs";
 
 /**

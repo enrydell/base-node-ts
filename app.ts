@@ -1,24 +1,6 @@
-// const modules = require('./modules');
 import { processRequest, environment, logs } from "./modules";
 import "./config/prototypes";
-// console.log(modules)
-// import "./config/nativePrototypes";
-
-// On Linux, it is possible to set the modules variable on the global scope
-// global.modules = require('./modules');
-
-// const http = require('http');
 import { createServer, IncomingMessage, ServerResponse } from "http";
-// const environment = modules.environment;
-// const routes = modules.routes;
-// const prototypes = modules.prototypes;
-// const processRequest = modules.processRequest;
-
-// Load all native prototypes
-// nativePrototypes();
-
-// Load all routes
-// routes();
 
 let server = createServer((req: IncomingMessage, res: ServerResponse) => {
     // Main function that process all requests

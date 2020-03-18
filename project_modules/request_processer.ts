@@ -1,10 +1,3 @@
-// const url = require('url');
-// let StringDecoder = require('string_decoder').StringDecoder;
-
-// const { getRoute, routeExists } = require('./router');
-// const logs = require('./logs');
-// const helpers = require('./helpers');
-
 import { parse } from "url";
 import { StringDecoder } from "string_decoder";
 import { router } from "./router";
@@ -23,7 +16,7 @@ import { helpers } from "./helpers";
 //     return allCapitalized.join('');
 // };
 
-function processRequest(req: Object, res: Object) {    
+export function processRequest(req: Object, res: Object) {    
     // Get when the request was recieved
     let date = new Date();
 
@@ -108,12 +101,4 @@ function processRequest(req: Object, res: Object) {
         });
         await logs.finishedProcessing(res.statusCode, data);
     });
-};
-
-/**
- * Exporting the function
- */
-
-export {
-    processRequest
 };
