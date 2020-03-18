@@ -5,17 +5,17 @@ import { logs } from "./logs";
  */
 
 function status(this: any, httpCode: number) {
-    this.statusCode = httpCode;
-    return this;
+  this.statusCode = httpCode;
+  return this;
 };
 
 function json(this: any, body = {}) {
-    const bodyString = JSON.stringify(this.statusCode == 404 ? (body.isEmpty() ? { message: 'Not Found' } : body) : body);
-    this.setHeader('Content-Type', 'application/json');
-    this.end(bodyString);
-    if (this.statusCode >= 400) {
-        logs.error(body.isEmpty() ? { message: 'Not Found' } : body);
-    };
+  const bodyString = JSON.stringify(this.statusCode == 404 ? (body.isEmpty() ? { message: 'Not Found' } : body) : body);
+  this.setHeader('Content-Type', 'application/json');
+  this.end(bodyString);
+  if (this.statusCode >= 400) {
+    logs.error(body.isEmpty() ? { message: 'Not Found' } : body);
+  };
 };
 
 /**
@@ -23,6 +23,6 @@ function json(this: any, body = {}) {
  */
 
 export const helpers: Record<string, any> = {
-    status,
-    json
+  status,
+  json
 };

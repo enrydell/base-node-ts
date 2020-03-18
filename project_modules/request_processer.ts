@@ -17,88 +17,88 @@ import { helpers } from "./helpers";
 // };
 
 export function processRequest(req: Record<string, any>, res: Record<string, any>) {    
-    // Get when the request was recieved
-    const date = new Date();
+  // Get when the request was recieved
+  const date = new Date();
 
-    // Get the HTTP Headers
-    const headers = req.headers;
+  // Get the HTTP Headers
+  const headers = req.headers;
 
-    // Get the URL
-    const parsedUrl = parse(req.url, true);
+  // Get the URL
+  const parsedUrl = parse(req.url, true);
 
-    // Get the HTTP style
-    const httpMethod = parsedUrl.protocol == null ? 'HTTP' : parsedUrl.protocol;
+  // Get the HTTP style
+  const httpMethod = parsedUrl.protocol == null ? 'HTTP' : parsedUrl.protocol;
 
-    // Get the HTTP Verb
-    const method = req.method.toUpperCase();
+  // Get the HTTP Verb
+  const method = req.method.toUpperCase();
 
-    // Get the Origin
-    const origin = parsedUrl.host == null ? 'localhost' : parsedUrl.host;
+  // Get the Origin
+  const origin = parsedUrl.host == null ? 'localhost' : parsedUrl.host;
 
-    // Get the endpoint
-    const path = parsedUrl.pathname != null ? parsedUrl.pathname.replace(/^\/+|\/+$/g, '') : '';
+  // Get the endpoint
+  const path = parsedUrl.pathname != null ? parsedUrl.pathname.replace(/^\/+|\/+$/g, '') : '';
 
-    // Get the Query
-    const query = parsedUrl.query;
+  // Get the Query
+  const query = parsedUrl.query;
 
-    // Get the Payload - Body -, if there's any
-    const paramsDecoder = new StringDecoder('utf-8');
-    let paramsAsString = '';
-    req.on('data', (data: any) => {
-        if (method != 'GET') paramsAsString += paramsDecoder.write(data);
-    });
+  // Get the Payload - Body -, if there's any
+  const paramsDecoder = new StringDecoder('utf-8');
+  let paramsAsString = '';
+  req.on('data', (data: any) => {
+    if (method != 'GET') paramsAsString += paramsDecoder.write(data);
+  });
 
-    // Add some helper functions to the Response object
-    for (const helper in helpers) {
-        res[helper] = helpers[helper];
+  // Add some helper functions to the Response object
+  for (const helper in helpers) {
+    res[helper] = helpers[helper];
+  };
+
+  // When the request is fully received
+  req.on('end', async () => {
+    paramsAsString += paramsDecoder.end();
+
+    // Convert the params to a JSON
+    let params;
+    if (paramsAsString != '') {
+      params = JSON.parse(paramsAsString);
+    } else {
+      params = {};
     };
 
-    // When the request is fully received
-    req.on('end', async () => {
-        paramsAsString += paramsDecoder.end();
+    // Attach the query to the params object
+    for (const entry in query) {
+      params[entry] = query[entry];
+    };
 
-        // Convert the params to a JSON
-        let params;
-        if (paramsAsString != '') {
-            params = JSON.parse(paramsAsString);
-        } else {
-            params = {};
-        };
+    // Build the Data object to send to the controller
+    const data = {
+      date,
+      httpMethod,
+      method,
+      origin,
+      headers,
+      path,
+      params
+    };
 
-        // Attach the query to the params object
-        for (const entry in query) {
-            params[entry] = query[entry];
-        };
+    // Add the parsed infos of the request to the request
+    req.data = data;
 
-        // Build the Data object to send to the controller
-        const data = {
-            date,
-            httpMethod,
-            method,
-            origin,
-            headers,
-            path,
-            params
-        };
+    // Logs the request that is been received
+    logs.entryRequest(data);
 
-        // Add the parsed infos of the request to the request
-        req.data = data;
+    // Get the right controller
+    const controllerExists = router.routeExists(`${req.data.method}:/${path}`, req);
+    const chosenRoute = router.getRoute(`${req.data.method}:/${path}`, req);
+    const controllerChosen = chosenRoute.controllerChosen;
 
-        // Logs the request that is been received
-        logs.entryRequest(data);
-
-        // Get the right controller
-        const controllerExists = router.routeExists(`${req.data.method}:/${path}`, req);
-        const chosenRoute = router.getRoute(`${req.data.method}:/${path}`, req);
-        const controllerChosen = chosenRoute.controllerChosen;
-
-        // Logs the processing and run the route
-        // capitalizeBetweenUnderscore(controllerChosen)
-        await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
-        if (controllerExists && !data.params.isEmpty()) await logs.displayParameters(data);
-        await chosenRoute.routingFunction(req,res).catch((err: any) => {
-            res.status(err.statusCode).json(err.response);
-        });
-        await logs.finishedProcessing(res.statusCode, data);
+    // Logs the processing and run the route
+    // capitalizeBetweenUnderscore(controllerChosen)
+    await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
+    if (controllerExists && !data.params.isEmpty()) await logs.displayParameters(data);
+    await chosenRoute.routingFunction(req,res).catch((err: any) => {
+      res.status(err.statusCode).json(err.response);
     });
+    await logs.finishedProcessing(res.statusCode, data);
+  });
 };

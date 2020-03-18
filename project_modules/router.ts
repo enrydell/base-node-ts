@@ -11,66 +11,66 @@ const routes = new Object();
 
 function addRoute(type, endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
   routes[`${type}:${endpoint}`] = {
-      method: type,
-      controllerChosen: controller,
-      routingFunction: (req: any, res: any) => {
-          return new Promise( async (resolve,reject) => {
-              if (endpoint != 'notFound') {
-                  const middlewareSucceeded = middleware ? await middleware(req, res) : { statusCode: 200, response: {} };
-                  if(middlewareSucceeded.statusCode == 200) {
-                      const requestedController = controller.split('.')[0];
-                      const requestedAction = controller.split('.')[1];
-                      if(loadedControllers[requestedController]) {
-                          const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
-                          if (requestedEndpoint && requestedEndpoint[requestedAction]) {
-                              requestedEndpoint[requestedAction](req, res);
-                              resolve();
-                          } else {
-                              reject({
-                                  statusCode: 404,
-                                  response: {
-                                      message: 'Action not found'
-                                  }
-                              });
-                          };
-                      } else {
-                          reject({
-                              statusCode: 404,
-                              response: {
-                                  message: 'Controller not found'
-                              }
-                          });
-                      };
-                  } else {
-                      reject(middlewareSucceeded);
-                  };
+    method: type,
+    controllerChosen: controller,
+    routingFunction: (req: any, res: any) => {
+      return new Promise( async (resolve,reject) => {
+        if (endpoint != 'notFound') {
+          const middlewareSucceeded = middleware ? await middleware(req, res) : { statusCode: 200, response: {} };
+          if(middlewareSucceeded.statusCode == 200) {
+            const requestedController = controller.split('.')[0];
+            const requestedAction = controller.split('.')[1];
+            if(loadedControllers[requestedController]) {
+              const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
+              if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+                requestedEndpoint[requestedAction](req, res);
+                resolve();
               } else {
-                  controller(req, res);
-                  resolve();
+                reject({
+                  statusCode: 404,
+                  response: {
+                    message: 'Action not found'
+                  }
+                });
               };
-          });
-      },
+            } else {
+              reject({
+                statusCode: 404,
+                response: {
+                  message: 'Controller not found'
+                }
+              });
+            };
+          } else {
+            reject(middlewareSucceeded);
+          };
+        } else {
+          controller(req, res);
+          resolve();
+        };
+      });
+    },
   };
 };
 
 function get(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-    addRoute('GET', endpoint, controller, middleware);
+  addRoute('GET', endpoint, controller, middleware);
 };
 
 function post(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-    addRoute('POST', endpoint, controller, middleware);
+  addRoute('POST', endpoint, controller, middleware);
 };
 
 function put(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-    addRoute('PUT', endpoint, controller, middleware);
+  addRoute('PUT', endpoint, controller, middleware);
 };
 
 function patch(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-    addRoute('PATCH', endpoint, controller, middleware);
+  addRoute('PATCH', endpoint, controller, middleware);
 };
 
 function del(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-    addRoute('DELETE', endpoint, controller, middleware);
+  addRoute('DELETE', endpoint, controller, middleware);
 };
 
 /**
@@ -79,47 +79,47 @@ function del(endpoint: any, controller: any, middleware?: (req: any, res: any) =
 
 function checkEachPartOfRoute(req: any, partOfRoute: any, partOfEndpointRequested: any) {
   if (partOfRoute.startsWith(':')) {
-      if (req !== null) {
-          let needsToParse = false;
-          if (req.data.params == '') needsToParse = true;
-          if (!needsToParse) {
-              // Attach the URL param to the params attribute
-              req.data.params[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
-          } else {
-              const param = new Object();
-              param[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
-              req.data.params = param;
-          };
+    if (req !== null) {
+      let needsToParse = false;
+      if (req.data.params == '') needsToParse = true;
+      if (!needsToParse) {
+        // Attach the URL param to the params attribute
+        req.data.params[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
+      } else {
+        const param = new Object();
+        param[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
+        req.data.params = param;
       };
-      return true;
+    };
+    return true;
   } else if(partOfRoute == partOfEndpointRequested) {
-      return true;
+    return true;
   } else {
-      return false;
+    return false;
   };
 };
 
 function getRoute(endpoint: any, req: any) {
-    if (typeof(routes[endpoint]) !== 'undefined' && routes[endpoint].method == req.data.method) {
-        return routes[endpoint];
-    } else {
-        let routeFound;
-        for(const route in routes) {
-            const routeSplitted = route.split('/');
-            const endpointSplitted = endpoint.split('/');
-            if (routeSplitted.length == endpointSplitted.length) {
-                for (let i = 0; i < routeSplitted.length; i++) {
-                    const tested = checkEachPartOfRoute(req, routeSplitted[i], endpointSplitted[i]);
-                    if(!tested) {
-                        break;
-                    } else if(i == routeSplitted.length - 1) {
-                        routeFound = route;
-                    };
-                };
-            };
+  if (typeof(routes[endpoint]) !== 'undefined' && routes[endpoint].method == req.data.method) {
+    return routes[endpoint];
+  } else {
+    let routeFound;
+    for(const route in routes) {
+      const routeSplitted = route.split('/');
+      const endpointSplitted = endpoint.split('/');
+      if (routeSplitted.length == endpointSplitted.length) {
+        for (let i = 0; i < routeSplitted.length; i++) {
+          const tested = checkEachPartOfRoute(req, routeSplitted[i], endpointSplitted[i]);
+          if(!tested) {
+            break;
+          } else if(i == routeSplitted.length - 1) {
+            routeFound = route;
+          };
         };
-        return routeFound ? (routes[routeFound].method == req.data.method ? routes[routeFound] : routes['GET:notFound']) : routes['GET:notFound'];
+      };
     };
+    return routeFound ? (routes[routeFound].method == req.data.method ? routes[routeFound] : routes['GET:notFound']) : routes['GET:notFound'];
+  };
 };
 
 /**
@@ -127,30 +127,30 @@ function getRoute(endpoint: any, req: any) {
  */
 
 function routeExists(endpoint: any, req: any) {
-    if (typeof(routes[endpoint]) !== 'undefined') {
-        if (routes[endpoint].method == req.data.method) {
-            return true;
-        } else {
-            return false;
-        };
+  if (typeof(routes[endpoint]) !== 'undefined') {
+    if (routes[endpoint].method == req.data.method) {
+      return true;
     } else {
-        let routeFound;
-        for(const route in routes) {
-            const routeSplitted = route.split('/');
-            const endpointSplitted = endpoint.split('/');
-            if (routeSplitted.length == endpointSplitted.length) {
-                for (let i = 0; i < routeSplitted.length; i++) {
-                    const tested = checkEachPartOfRoute(null, routeSplitted[i], endpointSplitted[i]);
-                    if(!tested) {
-                        break;
-                    } else if(i == routeSplitted.length - 1) {
-                        routeFound = route;
-                    };
-                };
-            };
-        };
-        return routeFound && routes[routeFound].method == req.data.method ? true : false;
+      return false;
     };
+  } else {
+    let routeFound;
+    for(const route in routes) {
+      const routeSplitted = route.split('/');
+      const endpointSplitted = endpoint.split('/');
+      if (routeSplitted.length == endpointSplitted.length) {
+        for (let i = 0; i < routeSplitted.length; i++) {
+          const tested = checkEachPartOfRoute(null, routeSplitted[i], endpointSplitted[i]);
+          if(!tested) {
+            break;
+          } else if(i == routeSplitted.length - 1) {
+            routeFound = route;
+          };
+        };
+      };
+    };
+    return routeFound && routes[routeFound].method == req.data.method ? true : false;
+  };
 };
 
 /**
@@ -158,7 +158,7 @@ function routeExists(endpoint: any, req: any) {
  */
 
 get('notFound', (req: any, res: any) => {
-    res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
+  res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
 }, undefined);
 
 /**
@@ -168,12 +168,12 @@ get('notFound', (req: any, res: any) => {
 
 
 export const router = {
-    get,
-    post,
-    put,
-    patch,
-    del,
-    getRoute,
-    routeExists,
-    routes
+  get,
+  post,
+  put,
+  patch,
+  del,
+  getRoute,
+  routeExists,
+  routes
 };
