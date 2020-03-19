@@ -1,5 +1,7 @@
 # TODOS
 
+Ver sobre licensas
+
 Pôr um esquema para viewmodel e model
 
 Pôr um jeito de substituir o método da requisição se vier um atributo no corpo da mensagem.
