@@ -1,6 +1,6 @@
 # TODOS
 
-Ver sobre licensas
+Ver sobre licenças
 
 Pôr um esquema para viewmodel e model
 
