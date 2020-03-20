@@ -7,7 +7,7 @@ const capitalize = (s: string): string => {
 };
 
 const controllers: Record<string, any> = {};
-const controllersDirectory = join(__dirname, `../app/controllers`);
+const controllersDirectory = join(__dirname, `../../app/controllers`);
 
 export function loadControllers() {
   const files = readdirSync(controllersDirectory);

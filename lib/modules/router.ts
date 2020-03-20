@@ -11,7 +11,6 @@ const routes = new Object();
 
 function addRoute(type, endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
   routes[`${type}:${endpoint}`] = {
-    method: type,
     controllerChosen: controller,
     routingFunction: (req: any, res: any) => {
       return new Promise( async (resolve,reject) => {
@@ -100,7 +99,8 @@ function checkEachPartOfRoute(req: any, partOfRoute: any, partOfEndpointRequeste
 };
 
 function getRoute(endpoint: any, req: any) {
-  if (typeof(routes[endpoint]) !== 'undefined' && routes[endpoint].method == req.data.method) {
+  // if (typeof(routes[endpoint]) !== 'undefined' && routes[endpoint].method == req.data.method) {
+  if (routes[endpoint] && endpoint.split(':')[0] == req.data.method) {
     return routes[endpoint];
   } else {
     let routeFound;
@@ -118,7 +118,7 @@ function getRoute(endpoint: any, req: any) {
         };
       };
     };
-    return routeFound ? (routes[routeFound].method == req.data.method ? routes[routeFound] : routes['GET:notFound']) : routes['GET:notFound'];
+    return routeFound ? (endpoint.split(':')[0] == req.data.method ? routes[routeFound] : routes['GET:notFound']) : routes['GET:notFound'];
   };
 };
 
@@ -127,8 +127,8 @@ function getRoute(endpoint: any, req: any) {
  */
 
 function routeExists(endpoint: any, req: any) {
-  if (typeof(routes[endpoint]) !== 'undefined') {
-    if (routes[endpoint].method == req.data.method) {
+  if (routes[endpoint]) {
+    if (endpoint.split(':')[0] == req.data.method) {
       return true;
     } else {
       return false;
@@ -149,7 +149,7 @@ function routeExists(endpoint: any, req: any) {
         };
       };
     };
-    return routeFound && routes[routeFound].method == req.data.method ? true : false;
+    return routeFound && endpoint.split(':')[0] == req.data.method ? true : false;
   };
 };
 
@@ -164,8 +164,6 @@ get('notFound', (req: any, res: any) => {
 /**
  * Exporting the data
  */
-
-
 
 export const router = {
   get,
