@@ -32,11 +32,15 @@ const colors = {
 
 function filterSensibleValues(json: Record<string, any>) {
   const newJson: Record<string, any> = {};
-  for(const key in json) {
+  for (const key in json) {
     if (key.toString().includes('password')) {
       newJson[key] = "[FILTERED]";
     } else {
-      newJson[key] = json[key];
+      if (typeof(json[key]) == 'object') {
+        newJson[key] = filterSensibleValues(json[key]);
+      } else if (!key.toString().includes('unhashedPassword')) {
+        newJson[key] = json[key];
+      }
     };
   };
   return newJson;

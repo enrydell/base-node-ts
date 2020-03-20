@@ -16,6 +16,21 @@ import { helpers } from "./helpers";
 //     return allCapitalized.join('');
 // };
 
+function hashAllPasswords(json: object) {
+  for (let key in json) {
+    if (key.toString().includes('password')) {
+      json['unhashedPassword'] = json[key];
+      json['password'] = helpers.hash(json[key]);
+    } else if (typeof(json[key]) == 'object') {
+        hashAllPasswords(json[key]);
+      // } else {
+        // newJson[key] = json[key];
+      // }
+    };
+  }
+  // return helpers.hash(value);
+};
+
 export function processRequest(req: Record<string, any>, res: Record<string, any>) {    
   // Get when the request was recieved
   const date = new Date();
@@ -49,9 +64,8 @@ export function processRequest(req: Record<string, any>, res: Record<string, any
   });
 
   // Add some helper functions to the Response object
-  for (const helper in helpers) {
-    res[helper] = helpers[helper];
-  };
+  res['status'] = helpers['status'];
+  res['json'] = helpers['json'];
 
   // When the request is fully received
   req.on('end', async () => {
@@ -69,6 +83,8 @@ export function processRequest(req: Record<string, any>, res: Record<string, any
     for (const entry in query) {
       params[entry] = query[entry];
     };
+
+    hashAllPasswords(params);
 
     // Build the Data object to send to the controller
     const data = {

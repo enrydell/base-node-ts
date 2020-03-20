@@ -1,7 +1,9 @@
 import { logs } from "./logs";
+import { createHmac } from 'crypto';
 
 /**
  * Some functions to extend objects funcionalities
+ * and vairous tasks
  */
 
 function status(this: any, httpCode: number) {
@@ -18,11 +20,17 @@ function json(this: any, body = {}) {
   };
 };
 
+function hash(value: string) {
+  let secret = 'ThisIsAGiantVeryLongSecretToUseOnHashing'
+  return createHmac('sha256', secret).update(value).digest('hex');
+}
+
 /**
  * Exporting the data
  */
 
 export const helpers: Record<string, any> = {
   status,
-  json
+  json,
+  hash
 };
