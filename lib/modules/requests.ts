@@ -21,13 +21,13 @@ const get = (url: any) => {
         res.on('end', () => {
           body += paramsDecoder.end();
           if(statusCode == 200) {
-            resolve(JSON.parse(body));
+            return resolve(JSON.parse(body));
           } else {
-            reject(JSON.parse(body));
+            return reject(JSON.parse(body));
           };
         });
       }).on('error', err => {
-        reject(err);
+        return reject(err);
       });
     } else {
       httpsGet(url, res => {
@@ -39,13 +39,13 @@ const get = (url: any) => {
         res.on('end', () => {
           body += paramsDecoder.end();
           if(statusCode == 200) {
-            resolve(JSON.parse(body));
+            return resolve(JSON.parse(body));
           } else {
-            reject(JSON.parse(body));
+            return reject(JSON.parse(body));
           };
         });
       }).on('error', err => {
-        reject(err);
+        return reject(err);
       });
     };
   });
@@ -67,10 +67,10 @@ const post = (url: any, body = {}) => {
         });
         res.on('end', () => {
           body += paramsDecoder.end();
-          resolve(JSON.parse(body));
+          return resolve(JSON.parse(body));
         });
-      }).on('error', err => {
-        reject(err);
+      return }).on('error', err => {
+        return reject(err);
       });
       req.write(JSON.stringify(body));
       req.end();
@@ -88,10 +88,10 @@ const post = (url: any, body = {}) => {
         });
         res.on('end', () => {
           body += paramsDecoder.end();
-          resolve(JSON.parse(body));
+          return resolve(JSON.parse(body));
         });
-      }).on('error', err => {
-        reject(err);
+      return }).on('error', err => {
+        return reject(err);
       });
       req.write(JSON.stringify(body));
       req.end();

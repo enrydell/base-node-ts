@@ -22,13 +22,9 @@ function hashAllPasswords(json: object) {
       json['unhashedPassword'] = json[key];
       json['password'] = helpers.hash(json[key]);
     } else if (typeof(json[key]) == 'object') {
-        hashAllPasswords(json[key]);
-      // } else {
-        // newJson[key] = json[key];
-      // }
+      hashAllPasswords(json[key]);
     };
   }
-  // return helpers.hash(value);
 };
 
 export function processRequest(req: Record<string, any>, res: Record<string, any>) {    

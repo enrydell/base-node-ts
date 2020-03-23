@@ -25,6 +25,15 @@ function hash(value: string) {
   return createHmac('sha256', secret).update(value).digest('hex');
 }
 
+function generateToken() {
+  let possibleChar = 'zxcvbnmasdfghjklqwertyuiop1234567890ZXCVBNMASDFGHJKLQWERTYUIOP!@#$%&*()';
+  let token = '';
+  for(let i = 1; i < 55; i++) {
+    token += possibleChar.charAt(Math.floor(Math.random() * possibleChar.length));
+  }
+  return token;
+}
+
 /**
  * Exporting the data
  */
@@ -32,5 +41,6 @@ function hash(value: string) {
 export const helpers: Record<string, any> = {
   status,
   json,
-  hash
+  hash,
+  generateToken
 };

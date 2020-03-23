@@ -9,67 +9,123 @@ const routes = new Object();
  * HTTP Methods accepted
  */
 
-function addRoute(type, endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
+function addRoute(type, endpoint: string, controller: string | Function) {
   routes[`${type}:${endpoint}`] = {
     controllerChosen: controller,
     routingFunction: (req: any, res: any) => {
       return new Promise( async (resolve,reject) => {
-        if (endpoint != 'notFound') {
-          const middlewareSucceeded = middleware ? await middleware(req, res) : { statusCode: 200, response: {} };
-          if(middlewareSucceeded.statusCode == 200) {
-            const requestedController = controller.split('.')[0];
-            const requestedAction = controller.split('.')[1];
-            if(loadedControllers[requestedController]) {
-              const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
+        if (typeof(controller) == 'string') {
+          const requestedController = controller.split('.')[0];
+          const requestedAction = controller.split('.')[1];
+          if (loadedControllers[requestedController]) {
+            const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
+            let middlewareSucceeded = { statusCode: 200, response: {} };
+            if (requestedEndpoint && requestedEndpoint.beforeAction) {
+              for (let key in requestedEndpoint.beforeAction) {
+                for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
+                  if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
+                    middlewareSucceeded = await requestedEndpoint[key]()
+                    if (middlewareSucceeded.statusCode >= 400) {
+                      return reject(middlewareSucceeded);
+                    }
+                  }
+                }
+              }
+            };
               if (requestedEndpoint && requestedEndpoint[requestedAction]) {
                 requestedEndpoint[requestedAction](req, res);
-                resolve();
+                return resolve();
               } else {
-                reject({
+                return reject({
                   statusCode: 404,
                   response: {
                     message: 'Action not found'
                   }
                 });
               };
-            } else {
-              reject({
-                statusCode: 404,
-                response: {
-                  message: 'Controller not found'
-                }
-              });
-            };
           } else {
-            reject(middlewareSucceeded);
+            return reject({
+              statusCode: 404,
+              response: {
+                message: 'Controller not found'
+              }
+            });
           };
         } else {
           controller(req, res);
-          resolve();
+          return resolve();
         };
       });
     },
   };
 };
 
-function get(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-  addRoute('GET', endpoint, controller, middleware);
+/**
+ * This is for when adding the middleware through the routes file
+ */
+// function addRoute(type, endpoint: string, controller: string | Function, middleware?: (req: any, res: any) => Promise<any>) {
+//   routes[`${type}:${endpoint}`] = {
+//     controllerChosen: controller,
+//     routingFunction: (req: any, res: any) => {
+//       return new Promise( async (resolve,reject) => {
+//         if (typeof(controller) == 'string') {
+//           const middlewareSucceeded = middleware ? await middleware(req, res) : { statusCode: 200, response: {} };
+//           if(middlewareSucceeded.statusCode == 200) {
+//             const requestedController = controller.split('.')[0];
+//             const requestedAction = controller.split('.')[1];
+//             if(loadedControllers[requestedController]) {
+//               const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
+//               if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+//                 requestedEndpoint[requestedAction](req, res);
+//                 return resolve();
+//               } else {
+//                 return reject({
+//                   statusCode: 404,
+//                   response: {
+//                     message: 'Action not found'
+//                   }
+//                 });
+//               };
+//             } else {
+//               return reject({
+//                 statusCode: 404,
+//                 response: {
+//                   message: 'Controller not found'
+//                 }
+//               });
+//             };
+//           } else {
+//             return reject(middlewareSucceeded);
+//           };
+//         } else {
+//           controller(req, res);
+//           return resolve();
+//         };
+//       });
+//     },
+//   };
+// };
+
+// middleware?: (req: any, res: any) => Promise<any>
+
+function get(endpoint: any, controller: any) {
+  addRoute('GET', endpoint, controller);
 };
 
-function post(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-  addRoute('POST', endpoint, controller, middleware);
+function post(endpoint: any, controller: any) {
+  addRoute('POST', endpoint, controller);
 };
 
-function put(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-  addRoute('PUT', endpoint, controller, middleware);
+function put(endpoint: any, controller: any) {
+  addRoute('PUT', endpoint, controller);
 };
 
-function patch(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-  addRoute('PATCH', endpoint, controller, middleware);
+function patch(endpoint: any, controller: any) {
+  addRoute('PATCH', endpoint, controller);
 };
 
-function del(endpoint: any, controller: any, middleware?: (req: any, res: any) => Promise<any>) {
-  addRoute('DELETE', endpoint, controller, middleware);
+function del(endpoint: any, controller: any) {
+  addRoute('DELETE', endpoint, controller);
 };
 
 /**
@@ -159,7 +215,13 @@ function routeExists(endpoint: any, req: any) {
 
 get('notFound', (req: any, res: any) => {
   res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
-}, undefined);
+});
+
+/**
+ * Authentication endpoints
+ */
+post('/auth', 'AuthController.login');
+del('/auth', 'AuthController.logout');
 
 /**
  * Exporting the data
