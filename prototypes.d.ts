@@ -3,6 +3,6 @@
  */
 
 declare interface Object {
-    isEmpty(): boolean,
-    [key: string]: any
+  isEmpty(): boolean,
+  [key: string]: any
 }

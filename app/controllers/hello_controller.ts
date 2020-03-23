@@ -1,4 +1,4 @@
-import { requests } from '../../modules';
+import { requests } from '@base/requests';
 
 export class HelloController {
   index(req: any, res: any): void {

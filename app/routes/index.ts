@@ -1,5 +1,4 @@
-// const modules = require('../../modules');
-import { router } from "../../modules";
+import { router } from "@base/router";
 
 // Routing list
 router.get('/', 'HelloController.getHello');
@@ -9,4 +8,4 @@ router.post('/hello/:id', 'HelloController.edit');
 router.put('/hello/:id', 'HelloController.edit');
 router.post('/login', 'LoginController.login');
 
-export const routes = router.routes;
+export const routes = () => router.routes;

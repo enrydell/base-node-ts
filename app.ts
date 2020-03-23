@@ -1,15 +1,9 @@
-import { processRequest, environment, logs } from "./modules";
 import "./config/prototypes";
-import { createServer, IncomingMessage, ServerResponse } from "http";
+import { Server } from '@base/server';
+import { routes } from "./modules";
 
-let server = createServer((req: IncomingMessage, res: ServerResponse) => {
-    // Main function that process all requests
-    processRequest(req,res);
-});
-
-server.listen(environment.port, () => {
-    logs.serverStarted(environment);
-});
+const server = Server.create();
+server.load(routes)
 
 // The Req object expose a lot of useful information about the request through a paramter: data.
 // The Res object has a .status() to set the HTTP status of the response,
