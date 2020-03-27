@@ -24,7 +24,7 @@ export class HelloController extends BaseController {
     // let users = await User.where({ name: 'Henrique' });
     // console.log(users);
 
-    // let user = await User.update(users[0], {
+    // let user = await users[1].update({
     //   birthDate: '29/12/1997'
     // });
     // console.log(user);

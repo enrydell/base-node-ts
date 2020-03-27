@@ -36,93 +36,130 @@ function createValidation(db, callback) {
         //   ]
         // }
       }, function(err, results) {
+        if (err) console.log(err);
         callback();
       });
     }
   }
 }
 
+let url = '';
+
 export function connect(mongoURL = 'mongodb://localhost:27017') {
+  url = mongoURL;
   return new Promise((resolve, reject) => {
-    const client = new MongoClient(mongoURL, { useUnifiedTopology: true })
+    connection().then((client: MongoClient) => {
+      client.close();
+      logs.dbConnected();
+      resolve();
+    }, err => {
+      reject(err);
+    });
+  });
+}
+
+function connection() {
+  return new Promise((resolve, reject) => {
+    const client = new MongoClient(url, { useUnifiedTopology: true })
     client.connect(function(err) {
       if (err) {
+        client.close();
         return reject(err);
       }
 
       db = client.db(packageJson['name']);
       createValidation(db, () => {
-        // client.close();
-        logs.dbConnected();
-        resolve();
+        resolve(client);
       })
     });
   });
 }
 
-const mongoMethods = {
+const mongoStaticsMethods = {
   create: function(object) {
     return new Promise((resolve, reject) => {
-      if (!(object instanceof loadedModels[this.class])) object = new loadedModels[this.class](object);
-      db.collection(this.class).insertOne(object, function(err, result) {
-        if (err) {
-          return reject(err);
-        }
-        resolve(result.ops);
+      connection().then((client: MongoClient) => {
+        if (!(object instanceof loadedModels[this.class])) object = new loadedModels[this.class](object);
+        db.collection(this.class).insertOne(object, function(err, result) {
+          if (err) {
+            client.close();
+            return reject(err);
+          }
+          client.close();
+          resolve(result.ops);
+        });
       });
-    })
-  },
-  update: function(objectToUpdate, attributesToAdd) {
-    return new Promise((resolve, reject) => {
-      if (!(objectToUpdate instanceof loadedModels[this.class])) objectToUpdate = new loadedModels[this.class](objectToUpdate);
-      db.collection(this.class).updateOne({ '_id': objectToUpdate._id }, { '$set': { ...attributesToAdd } }, async (err, result) => {
-        if (err) {
-          return reject(err);
-        }
-        await loadedModels[this.class].where({ '_id': objectToUpdate._id }).then(result => {
-          resolve(result);
-        }, err => {
-          reject(err);
-        })
-      });
-    })
+    });
   },
   delete: function(object) {
     return new Promise((resolve, reject) => {
-      db.collection(this.class).deleteOne({ "_id": object._id }, function(err, result) {
-        if (err) {
-          return reject(err);
-        }
-        resolve(result);
+      connection().then((client: MongoClient) => {
+        db.collection(this.class).deleteOne({ "_id": object._id }, function(err, result) {
+          if (err) {
+            client.close();
+            return reject(err);
+          }
+          client.close();
+          resolve(result);
+        });
       });
-    })
+    });
   },
   deleteAll: function(array) {
     return new Promise((resolve, reject) => {
-      Promise.all(
-        array.map(item => {
-          return this.delete(item);
-        })
-      ).then(result => {
-        resolve(result);
-      }, err => {
-        reject(err);
-      })
+      connection().then((client: MongoClient) => {
+        Promise.all(
+          array.map(item => {
+            return this.delete(item);
+          })
+        ).then(result => {
+          client.close();
+          resolve(result);
+        }, err => {
+          client.close();
+          reject(err);
+        });
+      });
     });
   },
   where: function(expression) {
     return new Promise((resolve, reject) => {
-      db.collection(this.class).find(expression).toArray((err, result) => {
-        if (err) {
-          return reject(err);
-        }
-        let objs: Object[] = []
-        for(let item of result) {
-          if (item) objs.push(new loadedModels[this.class](item))
-        }
-        resolve(objs);
+      connection().then((client: MongoClient) => {
+        db.collection(this.class).find(expression).toArray((err, result) => {
+          if (err) {
+            client.close();
+            return reject(err);
+          }
+          client.close();
+          let objs: Object[] = []
+          for(let item of result) {
+            if (item) objs.push(new loadedModels[this.class](item))
+          }
+          resolve(objs);
+        });
       });
-    })
+    });
+  },
+}
+
+const mongoObjectMethods = {
+  update: function(attributesToAdd) {
+    return new Promise((resolve, reject) => {
+      connection().then((client: MongoClient) => {
+        db.collection(this.class).updateOne({ '_id': this._id }, { '$set': { ...attributesToAdd } }, async (err, result) => {
+          if (err) {
+            client.close();
+            return reject(err);
+          }
+          client.close();
+          await loadedModels[this.class].where({ '_id': this._id }).then(result => {
+            resolve(result);
+          }, err => {
+            reject(err);
+          })
+        });
+      });
+    });
   },
 }
 
@@ -148,6 +185,15 @@ export function Model(modelName, model): any {
     // this['updatedAt'] = `${date.toDateString()} ${date.toTimeString()}`;
 
     /**
+     * Append some Mongo helpers
+     */
+    for (let attribute in { ...mongoObjectMethods }) {
+      if (!obj[attribute]) {
+        this[attribute] = mongoObjectMethods[attribute];
+      }
+    }
+
+    /**
      * The constructor params
      * when instantiating the object
      */
@@ -167,9 +213,9 @@ export function Model(modelName, model): any {
   /**
    * Append some Mongo helpers
    */
-  for (let attribute in { ...mongoMethods }) {
+  for (let attribute in { ...mongoStaticsMethods }) {
     if (!obj[attribute]) {
-      loadedModels[modelName][attribute] = mongoMethods[attribute];
+      loadedModels[modelName][attribute] = mongoStaticsMethods[attribute];
     }
   }
 
