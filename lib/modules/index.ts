@@ -5,4 +5,4 @@ export { loadControllers } from "./controllers_loader";
 export { router } from "./router";
 export { processRequest } from "./request_processer";
 export { Server } from './server';
-export { conect, Model } from './database';
+export { dbConnect, Model } from './database';

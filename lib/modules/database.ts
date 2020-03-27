@@ -14,7 +14,7 @@ const modelsDirectory = join(__dirname, `../../app/models`);
 
 export let db;
 
-function createValidation(db, callback) {
+function createValidations(db, callback) {
   /**
    * @TODO, varrer os models e carregá-los para criar
    * as collections da forma correta
@@ -24,7 +24,7 @@ function createValidation(db, callback) {
     models[collection.replace(/[$\.].*/, '').split(/_/g).map(partOfName => capitalize(partOfName)).join('')] = `${modelsDirectory}/${collection}`;
   });
 
-  let obj = new Object();
+  let obj = {};
   for (let key in models) {
     if (!obj[key]) {
       db.createCollection(key.toString(), {
@@ -45,10 +45,10 @@ function createValidation(db, callback) {
 
 let url = '';
 
-export function connect(mongoURL = 'mongodb://localhost:27017') {
+export function dbConnect(mongoURL = 'mongodb://localhost:27017') {
   url = mongoURL;
   return new Promise((resolve, reject) => {
-    connection().then((client: MongoClient) => {
+    stablishConnection().then((client: MongoClient) => {
       client.close();
       logs.dbConnected();
       resolve();
@@ -58,7 +58,7 @@ export function connect(mongoURL = 'mongodb://localhost:27017') {
   });
 }
 
-function connection() {
+function stablishConnection() {
   return new Promise((resolve, reject) => {
     const client = new MongoClient(url, { useUnifiedTopology: true })
     client.connect(function(err) {
@@ -68,7 +68,7 @@ function connection() {
       }
 
       db = client.db(packageJson['name']);
-      createValidation(db, () => {
+      createValidations(db, () => {
         resolve(client);
       })
     });
@@ -78,14 +78,18 @@ function connection() {
 const mongoStaticsMethods = {
   create: function(object) {
     return new Promise((resolve, reject) => {
-      connection().then((client: MongoClient) => {
-        if (!(object instanceof loadedModels[this.class])) object = new loadedModels[this.class](object);
+      stablishConnection().then((client: MongoClient) => {
+        if (!(object instanceof loadedClasses[this.class])) object = new loadedClasses[this.class](object);
+        let date = new Date()
+        object['createdAt'] = `${date.toDateString()} ${date.toTimeString()}`;
+        object['updatedAt'] = `${date.toDateString()} ${date.toTimeString()}`;
         db.collection(this.class).insertOne(object, function(err, result) {
           if (err) {
             client.close();
             return reject(err);
           }
           client.close();
+          updateItSelf(object, result.ops[0]);
           resolve(result.ops);
         });
       });
@@ -93,28 +97,28 @@ const mongoStaticsMethods = {
   },
   delete: function(object) {
     return new Promise((resolve, reject) => {
-      connection().then((client: MongoClient) => {
+      stablishConnection().then((client: MongoClient) => {
         db.collection(this.class).deleteOne({ "_id": object._id }, function(err, result) {
           if (err) {
             client.close();
             return reject(err);
           }
           client.close();
-          resolve(result);
+          resolve([]);
         });
       });
     });
   },
   deleteAll: function(array) {
     return new Promise((resolve, reject) => {
-      connection().then((client: MongoClient) => {
+      stablishConnection().then((client: MongoClient) => {
         Promise.all(
           array.map(item => {
             return this.delete(item);
           })
         ).then(result => {
           client.close();
-          resolve(result);
+          resolve([]);
         }, err => {
           client.close();
           reject(err);
@@ -124,7 +128,7 @@ const mongoStaticsMethods = {
   },
   where: function(expression) {
     return new Promise((resolve, reject) => {
-      connection().then((client: MongoClient) => {
+      stablishConnection().then((client: MongoClient) => {
         db.collection(this.class).find(expression).toArray((err, result) => {
           if (err) {
             client.close();
@@ -133,7 +137,7 @@ const mongoStaticsMethods = {
           client.close();
           let objs: Object[] = []
           for(let item of result) {
-            if (item) objs.push(new loadedModels[this.class](item))
+            if (item) objs.push(new loadedClasses[this.class](item))
           }
           resolve(objs);
         });
@@ -145,33 +149,61 @@ const mongoStaticsMethods = {
 const mongoObjectMethods = {
   update: function(attributesToAdd) {
     return new Promise((resolve, reject) => {
-      connection().then((client: MongoClient) => {
-        db.collection(this.class).updateOne({ '_id': this._id }, { '$set': { ...attributesToAdd } }, async (err, result) => {
-          if (err) {
+      if (this._id) {
+        stablishConnection().then((client: MongoClient) => {
+          db.collection(this.class).updateOne({ '_id': this._id }, { '$set': attributesToAdd ? { ...attributesToAdd } : { ...this } }, async (err, result) => {
+            if (err) {
+              client.close();
+              return reject(err);
+            }
             client.close();
-            return reject(err);
-          }
-          client.close();
-          await loadedModels[this.class].where({ '_id': this._id }).then(result => {
-            resolve(result);
-          }, err => {
-            reject(err);
-          })
+            await loadedClasses[this.class].where({ '_id': this._id }).then(result => {
+              updateItSelf(this, result[0]);
+              resolve(result);
+            }, err => {
+              reject(err);
+            })
+          });
         });
+      } else {
+        reject('Object never saved before');
+      }
+    });
+  },
+  save: function() {
+    return new Promise((resolve, reject) => {
+      stablishConnection().then(async (client: MongoClient) => {
+        if (!this._id) { // Saving
+          let result = await loadedClasses[this.class].create(this).catch(err => {
+            return reject(err)
+          });
+          resolve(result[0]);
+        } else { // Updating
+          let result = await this.update({ ...this }).catch(err => {
+            return reject(err);
+          });
+          resolve(result);
+        }
       });
     });
   },
 }
 
-const loadedModels = {}
+function updateItSelf(oldMe, newMe) {
+  for (let key in newMe) {
+    oldMe[key] = newMe[key];
+  }
+}
+
+const loadedClasses = {}
 
 export function Model(modelName, model): any {
-  let obj = new Object();
-  loadedModels[modelName] = function(params) {
+  let obj = {};
+  loadedClasses[modelName] = function(params) {
     for (let attribute in { ...model }) {
       if (!obj[attribute]) {
         if (typeof(model[attribute]) == 'function') {
-          this[attribute] = model[attribute];
+          this[attribute] = model[attribute]();
         } else if(typeof(model[attribute]) == 'object') {
           this[attribute] = model[attribute].default ? model[attribute].default : model[attribute].type();
         } else {
@@ -180,16 +212,18 @@ export function Model(modelName, model): any {
       }
     }
 
-    // let date = new Date()
-    // this['createdAt'] = `${date.toDateString()} ${date.toTimeString()}`;
-    // this['updatedAt'] = `${date.toDateString()} ${date.toTimeString()}`;
-
     /**
      * Append some Mongo helpers
      */
     for (let attribute in { ...mongoObjectMethods }) {
       if (!obj[attribute]) {
-        this[attribute] = mongoObjectMethods[attribute];
+        // this[attribute] = mongoObjectMethods[attribute];
+        Object.defineProperty(this, attribute, {
+          enumerable: false,   // não enumerável
+          configurable: false, // não configurável
+          writable: false,     // não gravável
+          value: mongoObjectMethods[attribute]
+        });
       }
     }
 
@@ -199,7 +233,7 @@ export function Model(modelName, model): any {
      */
     if (!params) params = {};
     for(let param in { ...params }) {
-      this[param] = params[param];
+      if (!obj[param]) this[param] = params[param];
     }
 
     Object.defineProperty(this, 'class', {
@@ -215,14 +249,14 @@ export function Model(modelName, model): any {
    */
   for (let attribute in { ...mongoStaticsMethods }) {
     if (!obj[attribute]) {
-      loadedModels[modelName][attribute] = mongoStaticsMethods[attribute];
+      loadedClasses[modelName][attribute] = mongoStaticsMethods[attribute];
     }
   }
 
   /**
    * Add the class name
    */
-  loadedModels[modelName]['class'] = modelName;
+  loadedClasses[modelName]['class'] = modelName;
 
-  return loadedModels[modelName];
+  return loadedClasses[modelName];
 }

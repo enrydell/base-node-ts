@@ -3,6 +3,7 @@ import { StringDecoder } from "string_decoder";
 import { router } from "./router";
 import { logs } from "./logs";
 import { helpers } from "./helpers";
+import { isObjectEmpty } from '@config/prototypes'
 
 // const capitalize = (s) => {
 //     if (typeof s !== 'string') return '';
@@ -27,7 +28,7 @@ function hashAllPasswords(json: object) {
   }
 };
 
-export function processRequest(req: Record<string, any>, res: Record<string, any>) {    
+export async function processRequest(req: Record<string, any>, res: Record<string, any>) {    
   // Get when the request was recieved
   const date = new Date();
 
@@ -107,7 +108,7 @@ export function processRequest(req: Record<string, any>, res: Record<string, any
     // Logs the processing and run the route
     // capitalizeBetweenUnderscore(controllerChosen)
     await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
-    if (controllerExists && !data.params.isEmpty()) await logs.displayParameters(data);
+    if (controllerExists && !isObjectEmpty(data.params)) await logs.displayParameters(data);
     await chosenRoute.routingFunction(req,res).catch((err: any) => {
       res.status(err.statusCode).json(err.response);
     });

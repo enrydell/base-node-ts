@@ -1,12 +1,12 @@
 import "./config/prototypes";
 import { Server } from '@base/server';
 import { routes } from "./modules";
-import { connect } from '@base/database';
+import { dbConnect } from '@base/database';
 
 const server = Server.create();
 server.load(routes)
 
-connect()
+dbConnect()
 .catch(err => {
   console.log(err);
 })

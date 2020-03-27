@@ -1,6 +1,6 @@
 import { Model } from '@base/database';
 
-export const User = Model('User',{
+export const User = Model('User', {
   name: String,
   cpf: {
     type: String,
