@@ -47,6 +47,10 @@ function filterSensibleValues(json: Record<string, any>) {
 };
 
 const logs = {
+  dbConnected: () => {
+    const date = new Date();
+    console.log(`${colors.FgGreen}[${date.toDateString()} ${date.toTimeString()}] Server:${colors.Reset} Connected to the Database`, colors.Reset);
+  },
   serverStarted: (env) => {
     const date = new Date();
     console.log(`${colors.FgGreen}[${date.toDateString()} ${date.toTimeString()}] Server:${colors.Reset} Server is UP on port: ${env.port} on ${env.getEnv()} mode`, colors.Reset);

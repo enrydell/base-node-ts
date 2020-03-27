@@ -25,6 +25,7 @@
   "homepage": "https://gitlab.com/henriquedell/base-node#readme",
   "dependencies": {
     "@types/node": "^13.9.1",
+    "mongodb": "^3.5.5",
     "ts-node-dev": "^1.0.0-pre.44",
     "typescript": "^3.8.3"
   },

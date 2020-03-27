@@ -1,9 +1,15 @@
 import "./config/prototypes";
 import { Server } from '@base/server';
 import { routes } from "./modules";
+import { connect } from '@base/database';
 
 const server = Server.create();
 server.load(routes)
+
+connect()
+.catch(err => {
+  console.log(err);
+})
 
 // The Req object expose a lot of useful information about the request through a paramter: data.
 // The Res object has a .status() to set the HTTP status of the response,

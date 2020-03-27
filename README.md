@@ -13,5 +13,3 @@ que será usado.
 Ver tipos de autenticação, tem uma lista no postman numa request, ta em Authorization.
 
 Pôr um chat, conversa em tempo real.
-
-Usar um package ou talvez criar algumas funções para banco de dados
