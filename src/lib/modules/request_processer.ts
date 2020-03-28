@@ -18,7 +18,7 @@ import { isObjectEmpty } from '@config/prototypes'
 // };
 
 function hashAllPasswords(json: object) {
-  for (let key in json) {
+  for (const key in json) {
     if (key.toString().includes('password')) {
       json['unhashedPassword'] = json[key];
       json['password'] = helpers.hash(json[key]);

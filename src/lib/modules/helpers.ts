@@ -22,12 +22,12 @@ function json(this: any, body = {}) {
 };
 
 function hash(value: string) {
-  let secret = 'ThisIsAGiantVeryLongSecretToUseOnHashing'
+  const secret = 'ThisIsAGiantVeryLongSecretToUseOnHashing'
   return createHmac('sha256', secret).update(value).digest('hex');
 }
 
 function generateToken() {
-  let possibleChar = 'zxcvbnmasdfghjklqwertyuiop1234567890ZXCVBNMASDFGHJKLQWERTYUIOP!@#$%&*()';
+  const possibleChar = 'zxcvbnmasdfghjklqwertyuiop1234567890ZXCVBNMASDFGHJKLQWERTYUIOP!@#$%&*()';
   let token = '';
   for(let i = 1; i < 55; i++) {
     token += possibleChar.charAt(Math.floor(Math.random() * possibleChar.length));

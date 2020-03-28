@@ -21,7 +21,7 @@ function addRoute(type, endpoint: string, controller: string | Function) {
             const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
             let middlewareSucceeded = { statusCode: 200, response: {} };
             if (requestedEndpoint && requestedEndpoint.beforeAction) {
-              for (let key in requestedEndpoint.beforeAction) {
+              for (const key in requestedEndpoint.beforeAction) {
                 for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
                   if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
                     middlewareSucceeded = await requestedEndpoint[key]()
@@ -32,17 +32,17 @@ function addRoute(type, endpoint: string, controller: string | Function) {
                 }
               }
             };
-              if (requestedEndpoint && requestedEndpoint[requestedAction]) {
-                requestedEndpoint[requestedAction](req, res);
-                return resolve();
-              } else {
-                return reject({
-                  statusCode: 404,
-                  response: {
-                    message: 'Action not found'
-                  }
-                });
-              };
+            if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+              requestedEndpoint[requestedAction](req, res);
+              return resolve();
+            } else {
+              return reject({
+                statusCode: 404,
+                response: {
+                  message: 'Action not found'
+                }
+              });
+            };
           } else {
             return reject({
               statusCode: 404,

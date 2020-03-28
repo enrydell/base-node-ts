@@ -2,14 +2,14 @@
   "name": "base-node",
   "version": "1.0.0",
   "description": "A pure NodeJS base with some plugins/something like that I build",
-  "main": "app.js",
+  "main": "./build/src/app.js",
   "scripts": {
-    "start": "npm run build && node build/app",
-    "build": "tsc",
-    "dev": "ts-node-dev -r tsconfig-paths/register --clear --respawn --transpileOnly ./app.ts",
+    "start": "node build/src/app",
+    "build": "rm -rf build/ && tsc",
+    "dev": "nodemon --exec \"npm run build && npm run start\" --watch src --ext ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "console": "node --experimental-repl-await console",
-    "lint": "tsc --noEmit && eslint '*/**/*.{js,ts,tsx}' --quiet --fix",
+    "lint": "tsc --noEmit && eslint 'src/**/*.{js,ts,tsx}' --quiet --fix",
     "tsc": "tsc",
     "lintFile": "eslint --fix"
   },
@@ -24,9 +24,8 @@
   },
   "homepage": "https://gitlab.com/henriquedell/base-node#readme",
   "_moduleAliases": {
-    "@package": "package.json",
-    "@base": "build/lib/modules",
-    "@config": "build/config"
+    "@base": "build/src/lib/modules",
+    "@config": "build/src/config"
   },
   "dependencies": {
     "@types/node": "^13.9.1",

@@ -8,7 +8,7 @@ export class HelloController extends BaseController {
   }
 
   async index(req: any, res: any): Promise<any> {
-    let users = await User.where({ name: 'Henrique' });
+    const users = await User.where({ name: 'Henrique' });
     // let u = new User({
     //   name: 'Henrique',
     //   birthDate: '30/04/1997'

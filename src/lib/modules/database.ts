@@ -1,5 +1,5 @@
 import { MongoClient } from 'mongodb';
-const packageJson = require('@package');
+const packageJson = import('../../../package.json');
 import { readdirSync } from "fs";
 import { join } from "path";
 import { logs } from './logs';
@@ -7,6 +7,7 @@ import { logs } from './logs';
 export let db;
 
 let url = '';
+const loadedClasses = {};
 
 /**
  * If I set the validators functions on the class
@@ -72,7 +73,7 @@ export function dbConnect(mongoURL = 'mongodb://localhost:27017') {
 }
 
 function updateItself(oldMe, newMe) {
-  for (let key in newMe) {
+  for (const key in newMe) {
     oldMe[key] = newMe[key];
   }
 }
@@ -82,7 +83,7 @@ const mongoStaticsMethods = {
     return new Promise((resolve, reject) => {
       stablishConnection().then((client: MongoClient) => {
         if (!(object instanceof loadedClasses[this.class])) object = new loadedClasses[this.class](object);
-        let date = new Date();
+        const date = new Date();
         object['createdAt'] = `${date.toDateString()} ${date.toTimeString()}`;
         object['updatedAt'] = `${date.toDateString()} ${date.toTimeString()}`;
         db.collection(this.class).insertOne(object, function(err, result) {
@@ -137,8 +138,8 @@ const mongoStaticsMethods = {
             return reject(err);
           }
           client.close();
-          let objs: Object[] = []
-          for(let item of result) {
+          const objs: Record<string, any>[] = []
+          for(const item of result) {
             if (item) objs.push(new loadedClasses[this.class](item))
           }
           resolve(objs);
@@ -155,8 +156,8 @@ const mongoStaticsMethods = {
             return reject(err);
           }
           client.close();
-          let objs: Object[] = []
-          for(let item of result) {
+          const objs: Record<string, any>[] = []
+          for(const item of result) {
             if (item) objs.push(new loadedClasses[this.class](item))
           }
           resolve(objs);
@@ -171,7 +172,7 @@ const mongoObjectMethods = {
     return new Promise((resolve, reject) => {
       if (this._id) {
         stablishConnection().then((client: MongoClient) => {
-          let date = new Date();
+          const date = new Date();
           const updated = attributesToAdd ? { ...attributesToAdd } : { ...this }
           updated['updatedAt'] = `${date.toDateString()} ${date.toTimeString()}`;
           db.collection(this.class).updateOne({ '_id': this._id }, { '$set': updated }, async (err, result) => {
@@ -197,12 +198,12 @@ const mongoObjectMethods = {
     return new Promise((resolve, reject) => {
       stablishConnection().then(async (client: MongoClient) => {
         if (!this._id) { // Saving
-          let result = await loadedClasses[this.class].create(this).catch(err => {
+          const result = await loadedClasses[this.class].create(this).catch(err => {
             return reject(err)
           });
           resolve(result[0]);
         } else { // Updating
-          let result = await this.update({ ...this }).catch(err => {
+          const result = await this.update({ ...this }).catch(err => {
             return reject(err);
           });
           resolve(result);
@@ -212,12 +213,10 @@ const mongoObjectMethods = {
   },
 }
 
-const loadedClasses = {}
-
 export function Model(modelName, model): any {
-  let obj = {};
+  const obj = {};
   loadedClasses[modelName] = function(params) {
-    for (let attribute in { ...model }) {
+    for (const attribute in { ...model }) {
       if (!obj[attribute]) {
         if (typeof(model[attribute]) == 'function') {
           this[attribute] = model[attribute]();
@@ -232,7 +231,7 @@ export function Model(modelName, model): any {
     /**
      * Append some Mongo helpers
      */
-    for (let attribute in { ...mongoObjectMethods }) {
+    for (const attribute in { ...mongoObjectMethods }) {
       if (!obj[attribute]) {
         Object.defineProperty(this, attribute, {
           enumerable: false,
@@ -248,7 +247,7 @@ export function Model(modelName, model): any {
      * when instantiating the object
      */
     if (!params) params = {};
-    for(let param in { ...params }) {
+    for(const param in { ...params }) {
       if (!obj[param]) this[param] = params[param];
     }
 
@@ -263,7 +262,7 @@ export function Model(modelName, model): any {
   /**
    * Append some Mongo helpers
    */
-  for (let attribute in { ...mongoStaticsMethods }) {
+  for (const attribute in { ...mongoStaticsMethods }) {
     if (!obj[attribute]) {
       loadedClasses[modelName][attribute] = mongoStaticsMethods[attribute];
     }
