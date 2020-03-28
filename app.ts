@@ -1,3 +1,4 @@
+// require('module-alias/register');
 import "./config/prototypes";
 import { Server } from '@base/server';
 import { routes } from "./modules";

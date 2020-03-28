@@ -1,5 +1,5 @@
 import { MongoClient } from 'mongodb';
-const packageJson = require('../../package.json');
+const packageJson = require('@package');
 import { readdirSync } from "fs";
 import { join } from "path";
 import { logs } from './logs';
