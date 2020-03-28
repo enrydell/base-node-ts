@@ -19,4 +19,4 @@ Checar os valores quando der um .save ou .update, por exemplo.
 
 Ver uma forma de salvar relacionamentos.
 
-Salvar Date como milliseconds.
+Salvar Date como milisegundos.
