@@ -9,14 +9,22 @@ export class HelloController extends BaseController {
 
   async index(req: any, res: any): Promise<any> {
     // let users = await User.where({ name: 'Henrique' });
-    let u = new User({
-      name: 'Henrique',
-      birthDate: '30/04/1997'
-    });
-    await u.save().catch(err => {
-      console.log(err)
-    })
-    // const users = await User.where({ name: 'Henrique' });
+    // let u = new User({
+    //   name: 'Henrique',
+    //   birthDate: '30/04/1997',
+    //   cpf: '353.654.299-99'
+    // });
+    // User.create({
+    //   name: 'Henrique',
+    //   birthDate: '30/04/1997',
+    //   // cpf: '353.654.298-00'
+    // }).then(null, err => {
+    //   console.log(err)
+    // })
+    // await u.save().catch(err => {
+    //   console.log(err)
+    // })
+    // const users = await User.where();
     // let u = new User({
     //   name: 'Henrique',
     //   birthDate: '30/04/1997'
@@ -35,13 +43,17 @@ export class HelloController extends BaseController {
     // let result = await User.create(u);
     // console.log(result);
     
-    // let users = await User.where({ name: 'Henrique' });
+    let users = await User.where({ name: 'Henrique' });
     // users = await User.anyOf({ name: 'Henrique' }, { name: 'Leticia' });
-    // console.log(users);
 
-    // let user = await users[1].update({
-    //   birthDate: '29/12/1997'
-    // });
+    // try {
+    //   await users[1].update({
+    //     birthDate: '29/12/1997',
+    //     cpf: '353.654.298-00'
+    //   });
+    // } catch(e) {
+    //   console.log(e)
+    // }
     // console.log(user);
 
     // users.forEach(user => {
@@ -49,7 +61,7 @@ export class HelloController extends BaseController {
     // });
     // users = await User.deleteAll(users);
 
-    return res.json();
+    return res.json(users);
   };
         
   helloTo(req: any, res: any): void {

@@ -4,8 +4,6 @@ export const User = Model('User', {
   name: String,
   cpf: {
     type: String,
-    // validator: (value) => {
-    // }
   },
   birthDate: {
     type: String,
@@ -15,12 +13,11 @@ export const User = Model('User', {
     type: Boolean,
     default: true
   },
-
-
+  
   validations: {
     cpf: (value) => {
-      console.log(value);
-      return false;
+      if (value.length == 14) return true;
+      else return false;
     }
   }
 });

@@ -14,9 +14,6 @@ Ver tipos de autenticação, tem uma lista no postman numa request, ta em Author
 
 Pôr um chat, conversa em tempo real.
 
-Talvez, pôr os validadores nos models e não no banco de dados em si.
-Checar os valores quando der um .save ou .update, por exemplo.
-
 Ver uma forma de salvar relacionamentos.
 
 Salvar Date como milisegundos.

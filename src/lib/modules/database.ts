@@ -5,6 +5,7 @@ import { join } from "path";
 import { logs } from './logs';
 
 export let db;
+let dbName;
 
 let url = '';
 const loadedClasses = {};
@@ -18,6 +19,11 @@ const loadedClasses = {};
 // const modelsDirectory = join(__dirname, `../../app/models`);
 
 // function createValidations(db, callback) {
+//   const capitalize = (s) => {
+//     if (typeof s !== 'string') return '';
+//     return s.charAt(0).toUpperCase() + s.slice(1);
+//   };
+
 //   const collections = readdirSync(modelsDirectory);
 //   collections.forEach((collection, index) => {
 //     models[collection.replace(/[$\.].*/, '').split(/_/g).map(partOfName => capitalize(partOfName)).join('')] = `${modelsDirectory}/${collection}`;
@@ -27,13 +33,13 @@ const loadedClasses = {};
 //   for (let key in models) {
 //     if (!obj[key]) {
 //       db.createCollection(key.toString(), {
-//         'validator': { 
-//           '$or': [
-//             { 'phone': { '$type': "string" } },
-//             { 'email': { '$regex': /@mongodb\.com$/ } },
-//             { 'status': { '$in': [ "Unknown", "Incomplete" ] } }
-//           ]
-//         }
+//         // 'validator': { 
+//           // '$or': [
+//           //   { 'phone': { '$type': "string" } },
+//           //   { 'email': { '$regex': /@mongodb\.com$/ } },
+//           //   { 'status': { '$in': [ "Unknown", "Incomplete" ] } }
+//           // ]
+//         // }
 //       }, function(err, results) {
 //         if (err) console.log(err);
 //         callback();
@@ -51,7 +57,7 @@ function stablishConnection() {
         return reject(err);
       }
 
-      db = client.db(packageJson['name']);
+      db = client.db(dbName);
       resolve(client);
       // createValidations(db, () => {
       // })
@@ -59,16 +65,19 @@ function stablishConnection() {
   });
 }
 
-export function dbConnect(mongoURL = 'mongodb://localhost:27017') {
+export function dbConnect(mongoURL = `mongodb://localhost:27017`) {
   url = mongoURL;
   return new Promise((resolve, reject) => {
-    stablishConnection().then((client: MongoClient) => {
-      client.close();
-      logs.dbConnected();
-      resolve();
-    }, err => {
-      reject(err);
-    });
+    packageJson.then(json => {
+      dbName = json.name
+      stablishConnection().then((client: MongoClient) => {
+        client.close();
+        logs.dbConnected();
+        resolve();
+      }, err => {
+        reject(err);
+      });
+    })
   });
 }
 
@@ -81,6 +90,16 @@ function updateItself(oldMe, newMe) {
 const mongoStaticsMethods = {
   create: function(object) {
     return new Promise((resolve, reject) => {
+
+      /**
+       * Model validations
+       */
+      for (let attribute in { ...object }) {
+        if (loadedClasses[object.class][attribute]) {
+          if (!loadedClasses[object.class][attribute](object[attribute])) return reject(`Invalid attribute: ${attribute}`)
+        }
+      }
+
       stablishConnection().then((client: MongoClient) => {
         if (!(object instanceof loadedClasses[this.class])) object = new loadedClasses[this.class](object);
         const date = new Date();
@@ -130,22 +149,26 @@ const mongoStaticsMethods = {
     });
   },
   where: function(expression) {
-    return new Promise((resolve, reject) => {
-      stablishConnection().then((client: MongoClient) => {
-        db.collection(this.class).find(expression).toArray((err, result) => {
-          if (err) {
+    if (expression) {
+      return new Promise((resolve, reject) => {
+        stablishConnection().then((client: MongoClient) => {
+          db.collection(this.class).find(expression).toArray((err, result) => {
+            if (err) {
+              client.close();
+              return reject(err);
+            }
             client.close();
-            return reject(err);
-          }
-          client.close();
-          const objs: Record<string, any>[] = []
-          for(const item of result) {
-            if (item) objs.push(new loadedClasses[this.class](item))
-          }
-          resolve(objs);
+            const objs: Record<string, any>[] = []
+            for(const item of result) {
+              if (item) objs.push(new loadedClasses[this.class](item))
+            }
+            resolve(objs);
+          });
         });
       });
-    });
+    } else {
+      return [];
+    }
   },
   anyOf: function(...expressions) {
     return new Promise((resolve, reject) => {
@@ -171,9 +194,19 @@ const mongoObjectMethods = {
   update: function(attributesToAdd) {
     return new Promise((resolve, reject) => {
       if (this._id) {
+
+        /**
+         * Model validations
+         */
+        for (let attribute in { ...attributesToAdd }) {
+          if (loadedClasses[this.class][attribute]) {
+            if (!loadedClasses[this.class][attribute](attributesToAdd[attribute])) return reject(`Invalid attribute: ${attribute}`)
+          }
+        }
+
         stablishConnection().then((client: MongoClient) => {
-          const date = new Date();
           const updated = attributesToAdd ? { ...attributesToAdd } : { ...this }
+          const date = new Date();
           updated['updatedAt'] = `${date.toDateString()} ${date.toTimeString()}`;
           db.collection(this.class).updateOne({ '_id': this._id }, { '$set': updated }, async (err, result) => {
             if (err) {
@@ -195,25 +228,22 @@ const mongoObjectMethods = {
     });
   },
   save: function() {
-    return new Promise((resolve, reject) => {
-      for (let attribute of this) {
-        if (loadedClasses[this.class][attribute]) {
-          if (!loadedClasses[this.class][attribute]()) return reject(`${attribute} invalid`)
-        }
+    return new Promise(async (resolve, reject) => {
+      if (!this._id) { // Saving
+        let error;
+        let result = await loadedClasses[this.class].create(this).catch(err => {
+          error = err;
+        });
+        if (error) reject(error);
+        else resolve(result[0]);
+      } else { // Updating
+        let error;
+        let result = await this.update({ ...this }).catch(err => {
+          error = err;
+        });
+        if (error) reject(error);
+        else resolve(result);
       }
-      // stablishConnection().then(async (client: MongoClient) => {
-      //   if (!this._id) { // Saving
-      //     let result = await loadedClasses[this.class].create(this).catch(err => {
-      //       return reject(err)
-      //     });
-      //     resolve(result[0]);
-      //   } else { // Updating
-      //     let result = await this.update({ ...this }).catch(err => {
-      //       return reject(err);
-      //     });
-      //     resolve(result);
-      //   }
-      // });
     });
   },
 }
@@ -256,6 +286,9 @@ export function Model(modelName, model): any {
       if (!obj[param]) this[param] = params[param];
     }
 
+    /**
+     * Setting the object's class
+     */
     Object.defineProperty(this, 'class', {
       enumerable: false,
       configurable: false,
