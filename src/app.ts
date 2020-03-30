@@ -6,7 +6,7 @@ import { routes } from "./modules";
 import { dbConnect } from '@base/database';
 
 const server = Server.create();
-server.load(routes)
+server.include(routes)
 
 dbConnect()
   .catch(err => {

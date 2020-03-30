@@ -97,6 +97,9 @@ export async function processRequest(req: Record<string, any>, res: Record<strin
     // Add the parsed infos of the request to the request
     req.data = data;
 
+    // Add the object that will hold URL Params
+    req.data.urlParams = {};
+
     // Logs the request that is been received
     logs.entryRequest(data);
 
@@ -109,7 +112,7 @@ export async function processRequest(req: Record<string, any>, res: Record<strin
     // capitalizeBetweenUnderscore(controllerChosen)
     await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
     if (controllerExists && !isObjectEmpty(data.params)) await logs.displayParameters(data);
-    await chosenRoute.routingFunction(req,res).catch((err: any) => {
+    await chosenRoute.routingFunction(req, res).catch((err: any) => {
       res.status(err.statusCode).json(err.response);
     });
     await logs.finishedProcessing(res.statusCode, data);

@@ -7,10 +7,11 @@ import { router } from "@base/router";
  */
 
 // Routing list
-router.get('/', 'HelloController.getHello');
-router.get('/hello', 'HelloController.index');
-router.get('/hello/:id', 'HelloController.helloTo');
-router.post('/hello/:id', 'HelloController.edit');
-router.put('/hello/:id', 'HelloController.edit');
+router.get('/', 'UserController.getHello');
+router.get('/usuarios', 'UserController.index');
+router.get('/usuarios/:id', 'UserController.getUser');
+router.post('/usuarios/novo', 'UserController.new');
+router.put('/usuarios/:id', 'UserController.update');
+router.del('/usuarios/:id', 'UserController.delete');
 
 export const routes = () => router.routes;

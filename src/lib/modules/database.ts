@@ -1,8 +1,9 @@
-import { MongoClient } from 'mongodb';
+import { MongoClient, ObjectId } from 'mongodb';
 const packageJson = import('../../../package.json');
 import { readdirSync } from "fs";
 import { join } from "path";
 import { logs } from './logs';
+import { isObjectEmpty } from '../../config/prototypes';
 
 export let db;
 let dbName;
@@ -88,15 +89,20 @@ function updateItself(oldMe, newMe) {
 }
 
 const mongoStaticsMethods = {
-  create: function(object) {
+  create: function(object, runValidations = true) {
     return new Promise((resolve, reject) => {
 
       /**
        * Model validations
        */
-      for (let attribute in { ...object }) {
-        if (loadedClasses[object.class][attribute]) {
-          if (!loadedClasses[object.class][attribute](object[attribute])) return reject(`Invalid attribute: ${attribute}`)
+      if (runValidations) {
+        for (let attribute in { ...object }) {
+          if (loadedClasses[object.class][attribute]) {
+            if (!loadedClasses[object.class][attribute](object[attribute])) {
+              logs.error({ message: `${attribute.toUpperCase()} invalid` });
+              return reject();
+            }
+          }
         }
       }
 
@@ -112,7 +118,7 @@ const mongoStaticsMethods = {
           }
           client.close();
           updateItself(object, result.ops[0]);
-          resolve(result.ops);
+          resolve(true);
         });
       });
     });
@@ -120,13 +126,14 @@ const mongoStaticsMethods = {
   delete: function(object) {
     return new Promise((resolve, reject) => {
       stablishConnection().then((client: MongoClient) => {
-        db.collection(this.class).deleteOne({ "_id": object._id }, function(err, result) {
+        db.collection(this.class).deleteOne({ "_id": ObjectId(object._id) }, function(err, result) {
           if (err) {
             client.close();
             return reject(err);
           }
+          delete object._id;
           client.close();
-          resolve([]);
+          resolve(true);
         });
       });
     });
@@ -140,7 +147,7 @@ const mongoStaticsMethods = {
           })
         ).then(result => {
           client.close();
-          resolve([]);
+          resolve(true);
         }, err => {
           client.close();
           reject(err);
@@ -152,7 +159,12 @@ const mongoStaticsMethods = {
     if (expression) {
       return new Promise((resolve, reject) => {
         stablishConnection().then((client: MongoClient) => {
-          db.collection(this.class).find(expression).toArray((err, result) => {
+          const parsedExpression = {};
+          for (const key in { ...expression }) {
+            if (key == "_id") parsedExpression["_id"] = ObjectId(expression[key]);
+            else parsedExpression[key] = expression[key];
+          }
+          db.collection(this.class).find(parsedExpression).toArray((err, result) => {
             if (err) {
               client.close();
               return reject(err);
@@ -170,10 +182,41 @@ const mongoStaticsMethods = {
       return [];
     }
   },
-  anyOf: function(...expressions) {
+  all: function() {
     return new Promise((resolve, reject) => {
       stablishConnection().then((client: MongoClient) => {
-        db.collection(this.class).find({ '$or': expressions }).toArray((err, result) => {
+        db.collection(this.class).find().toArray((err, result) => {
+          if (err) {
+            client.close();
+            return reject(err);
+          }
+          client.close();
+          const objs: Record<string, any>[] = []
+          for(const item of result) {
+            if (item) objs.push(new loadedClasses[this.class](item))
+          }
+          resolve(objs);
+        });
+      });
+    });
+  },
+  anyOf: function(...expressions) {
+    return new Promise((resolve, reject) => {
+      const parsedExpression: Object[] = [];
+      for (const object of expressions) {
+        const parsedObject = {}
+        for (const key in { ...object }) {
+          if (object[key]) {
+            if (key == "_id") parsedObject["_id"] = ObjectId(object[key]);
+            else parsedObject[key] = object[key];
+          }
+        }
+        if (!isObjectEmpty(parsedObject)) {
+          parsedExpression.push(parsedObject);
+        }
+      }
+      stablishConnection().then((client: MongoClient) => {
+        db.collection(this.class).find({ $or: parsedExpression }).toArray((err, result) => {
           if (err) {
             client.close();
             return reject(err);
@@ -191,16 +234,21 @@ const mongoStaticsMethods = {
 }
 
 const mongoObjectMethods = {
-  update: function(attributesToAdd) {
+  update: function(attributesToAdd, runValidations = true) {
     return new Promise((resolve, reject) => {
       if (this._id) {
 
         /**
          * Model validations
          */
-        for (let attribute in { ...attributesToAdd }) {
-          if (loadedClasses[this.class][attribute]) {
-            if (!loadedClasses[this.class][attribute](attributesToAdd[attribute])) return reject(`Invalid attribute: ${attribute}`)
+        if (runValidations) {
+          for (let attribute in { ...attributesToAdd }) {
+            if (loadedClasses[this.class][attribute]) {
+              if (!loadedClasses[this.class][attribute](attributesToAdd[attribute])) {
+                logs.error({ message: `${attribute.toUpperCase()} invalid` });
+                return reject();
+              }
+            }
           }
         }
 
@@ -208,15 +256,15 @@ const mongoObjectMethods = {
           const updated = attributesToAdd ? { ...attributesToAdd } : { ...this }
           const date = new Date();
           updated['updatedAt'] = `${date.toDateString()} ${date.toTimeString()}`;
-          db.collection(this.class).updateOne({ '_id': this._id }, { '$set': updated }, async (err, result) => {
+          db.collection(this.class).updateOne({ '_id': ObjectId(this._id) }, { '$set': updated }, async (err, result) => {
             if (err) {
               client.close();
               return reject(err);
             }
             client.close();
-            await loadedClasses[this.class].where({ '_id': this._id }).then(result => {
+            await loadedClasses[this.class].where({ '_id': ObjectId(this._id) }).then(result => {
               updateItself(this, result[0]);
-              resolve(result);
+              resolve(true);
             }, err => {
               reject(err);
             })
@@ -227,22 +275,39 @@ const mongoObjectMethods = {
       }
     });
   },
-  save: function() {
+  save: function(runValidations = true) {
     return new Promise(async (resolve, reject) => {
       if (!this._id) { // Saving
         let error;
-        let result = await loadedClasses[this.class].create(this).catch(err => {
-          error = err;
-        });
-        if (error) reject(error);
-        else resolve(result[0]);
-      } else { // Updating
-        let error;
-        let result = await this.update({ ...this }).catch(err => {
+        let result = await loadedClasses[this.class].create(this, runValidations).catch(err => {
           error = err;
         });
         if (error) reject(error);
         else resolve(result);
+      } else { // Updating
+        let error;
+        let result = await this.update({ ...this }, runValidations).catch(err => {
+          error = err;
+        });
+        if (error) reject(error);
+        else resolve(result);
+      }
+    });
+  },
+  delete: function() {
+    return new Promise(async (resolve, reject) => {
+      if (this._id) { // In DB
+        let error;
+        let result = await loadedClasses[this.class].delete(this).catch(err => {
+          error = err;
+        });
+        if (error) reject(error);
+        else {
+          delete this._id;
+          resolve(result);
+        }
+      } else { // Not in DB
+        resolve(true);
       }
     });
   },

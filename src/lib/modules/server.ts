@@ -16,7 +16,7 @@ export class Server {
     return new Server();
   }
 
-  load(module) {
+  include(module) {
     module()
   }
 }

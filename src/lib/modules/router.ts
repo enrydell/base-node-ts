@@ -13,7 +13,7 @@ function addRoute(type, endpoint: string, controller: string | Function) {
   routes[`${type}:${endpoint}`] = {
     controllerChosen: controller,
     routingFunction: (req: any, res: any) => {
-      return new Promise( async (resolve,reject) => {
+      return new Promise(async (resolve,reject) => {
         if (typeof(controller) == 'string') {
           const requestedController = controller.split('.')[0];
           const requestedAction = controller.split('.')[1];
@@ -33,7 +33,7 @@ function addRoute(type, endpoint: string, controller: string | Function) {
               }
             };
             if (requestedEndpoint && requestedEndpoint[requestedAction]) {
-              requestedEndpoint[requestedAction](req, res);
+              await requestedEndpoint[requestedAction](req, res);
               return resolve();
             } else {
               return reject({
@@ -139,11 +139,11 @@ function checkEachPartOfRoute(req: any, partOfRoute: any, partOfEndpointRequeste
       if (req.data.params == '') needsToParse = true;
       if (!needsToParse) {
         // Attach the URL param to the params attribute
-        req.data.params[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
+        req.data.urlParams[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
       } else {
         const param = new Object();
         param[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
-        req.data.params = param;
+        req.data.urlParams = param;
       };
     };
     return true;
