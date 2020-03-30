@@ -14,5 +14,13 @@ export const User = Model('User', {
   active: {
     type: Boolean,
     default: true
+  },
+
+
+  validations: {
+    cpf: (value) => {
+      console.log(value);
+      return false;
+    }
   }
 });

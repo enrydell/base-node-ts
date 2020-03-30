@@ -9,13 +9,13 @@ export class HelloController extends BaseController {
 
   async index(req: any, res: any): Promise<any> {
     // let users = await User.where({ name: 'Henrique' });
-    // let u = new User({
-    //   name: 'Henrique',
-    //   birthDate: '30/04/1997'
-    // });
-    // await u.update().catch(err => {
-    //   console.log(err)
-    // })
+    let u = new User({
+      name: 'Henrique',
+      birthDate: '30/04/1997'
+    });
+    await u.save().catch(err => {
+      console.log(err)
+    })
     // users[0].cpf = '000000000'
     // await users[0].update();
     // console.log(users[0]);
@@ -27,7 +27,7 @@ export class HelloController extends BaseController {
     // let result = await User.create(u);
     // console.log(result);
     
-    let users = await User.where({ name: 'Henrique' });
+    // let users = await User.where({ name: 'Henrique' });
     // console.log(users);
 
     // let user = await users[1].update({
@@ -40,7 +40,7 @@ export class HelloController extends BaseController {
     // });
     // users = await User.deleteAll(users);
 
-    return res.json(users);
+    return res.json();
   };
         
   helloTo(req: any, res: any): void {

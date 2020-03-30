@@ -172,19 +172,24 @@ const mongoObjectMethods = {
   },
   save: function() {
     return new Promise((resolve, reject) => {
-      stablishConnection().then(async (client: MongoClient) => {
-        if (!this._id) { // Saving
-          let result = await loadedClasses[this.class].create(this).catch(err => {
-            return reject(err)
-          });
-          resolve(result[0]);
-        } else { // Updating
-          let result = await this.update({ ...this }).catch(err => {
-            return reject(err);
-          });
-          resolve(result);
+      for (let attribute of this) {
+        if (loadedClasses[this.class][attribute]) {
+          if (!loadedClasses[this.class][attribute]()) return reject(`${attribute} invalid`)
         }
-      });
+      }
+      // stablishConnection().then(async (client: MongoClient) => {
+      //   if (!this._id) { // Saving
+      //     let result = await loadedClasses[this.class].create(this).catch(err => {
+      //       return reject(err)
+      //     });
+      //     resolve(result[0]);
+      //   } else { // Updating
+      //     let result = await this.update({ ...this }).catch(err => {
+      //       return reject(err);
+      //     });
+      //     resolve(result);
+      //   }
+      // });
     });
   },
 }
@@ -201,7 +206,7 @@ export function Model(modelName, model): any {
   let obj = {};
   loadedClasses[modelName] = function(params) {
     for (let attribute in { ...model }) {
-      if (!obj[attribute]) {
+      if (!obj[attribute] && attribute != 'validations') {
         if (typeof(model[attribute]) == 'function') {
           this[attribute] = model[attribute]();
         } else if(typeof(model[attribute]) == 'object') {
@@ -242,6 +247,17 @@ export function Model(modelName, model): any {
       writable: false,     // não gravável
       value: modelName
     });
+  }
+
+  /**
+   * Append the model validations
+   */
+  if (model.validations) {
+    for (let attribute in model.validations) {
+      if (!obj[attribute]) {
+        loadedClasses[modelName][attribute] = model.validations[attribute];
+      }
+    }
   }
 
   /**
