@@ -69,7 +69,7 @@ const post = (url: any, body = {}) => {
           body += paramsDecoder.end();
           return resolve(JSON.parse(body));
         });
-      return }).on('error', err => {
+        return }).on('error', err => {
         return reject(err);
       });
       req.write(JSON.stringify(body));
@@ -90,7 +90,7 @@ const post = (url: any, body = {}) => {
           body += paramsDecoder.end();
           return resolve(JSON.parse(body));
         });
-      return }).on('error', err => {
+        return }).on('error', err => {
         return reject(err);
       });
       req.write(JSON.stringify(body));

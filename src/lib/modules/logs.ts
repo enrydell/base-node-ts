@@ -59,7 +59,7 @@ const logs = {
   },
   serverStarted: (env) => {
     const date = new Date();
-    console.log(`${colors.FgGreen}${environment.envType == 'development' ? logWarningDatesMessages(date) : ''} Server:${colors.Reset} Server is UP on port: ${env.port} on ${env.getEnv()} mode`, colors.Reset);
+    console.log(`${colors.FgGreen}${environment.envType == 'development' ? logWarningDatesMessages(date) : ''} Server:${colors.Reset} Server is UP, port: ${env.port}, mode: ${env.getEnv()}`, colors.Reset);
   },
   entryRequest: (data: any): void => {
     console.log();

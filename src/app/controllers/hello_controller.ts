@@ -16,18 +16,27 @@ export class HelloController extends BaseController {
     await u.save().catch(err => {
       console.log(err)
     })
+    // const users = await User.where({ name: 'Henrique' });
+    // let u = new User({
+    //   name: 'Henrique',
+    //   birthDate: '30/04/1997'
+    // });
+    // await u.update().catch(err => {
+    //   console.log(err)
+    // })
     // users[0].cpf = '000000000'
     // await users[0].update();
     // console.log(users[0]);
 
     // let result = await User.create({
-    //   name: 'Henrique',
-    //   birthDate: '30/04/1997'
+    //   name: 'Leticia',
+    //   birthDate: '14/11/1997'
     // });
     // let result = await User.create(u);
     // console.log(result);
     
     // let users = await User.where({ name: 'Henrique' });
+    // users = await User.anyOf({ name: 'Henrique' }, { name: 'Leticia' });
     // console.log(users);
 
     // let user = await users[1].update({
