@@ -8,6 +8,7 @@ import { router } from "@base/router";
 
 // Routing list
 router.get('/', 'UserController.getHello');
+router.del('/usuarios', 'UserController.deleteAll');
 router.get('/usuarios', 'UserController.index');
 router.get('/usuarios/:id', 'UserController.getUser');
 router.post('/usuarios/novo', 'UserController.new');

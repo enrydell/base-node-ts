@@ -12,8 +12,8 @@ const controllersDirectory = join(__dirname, `../../app/controllers`);
 export function loadControllers() {
   const files = readdirSync(controllersDirectory);
   files.forEach((file, index) => {
-    controllers[file.replace(/[$\.].*/, '').split(/_/g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file}`;
+    controllers[file.replace(/[$\.]ts|[$\.]js/, '').split(/\./g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file.replace(/[$\.]ts|[$\.]js/, '')}`;
   });
-  controllers['AuthController'] = join(__dirname, `./auth_controller`)
+  controllers['AuthController'] = join(__dirname, `./auth.controller`);
   return controllers;
 };

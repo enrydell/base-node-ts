@@ -1,6 +1,7 @@
-import { BaseController } from './base_controller';
+import { BaseController } from './base.controller';
 import { requests } from '@base/requests';
 import { User } from '../models/user';
+import { stringToISOStringDate } from '@base/helpers';
 
 export class UserController extends BaseController {
   beforeAction = {
@@ -23,6 +24,7 @@ export class UserController extends BaseController {
 
   async new(req, res) {
     const u = new User(req.data.params);
+    u.birthDate = new Date(stringToISOStringDate(req.data.params.birthDate))
     try {
       await u.save();
       res.json(u);
@@ -60,6 +62,11 @@ export class UserController extends BaseController {
     } else {
       res.status(404).json({ message: 'Usuário não encontrado' });
     }
+  }
+
+  async deleteAll(req, res) {
+    await User.deleteAll(await User.all());
+    res.json();
   }
         
   getHello(req: any, res: any): void {

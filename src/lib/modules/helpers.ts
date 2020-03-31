@@ -1,11 +1,22 @@
 import { logs } from "./logs";
 import { createHmac } from 'crypto';
-import { isObjectEmpty } from '@config/prototypes';
 
 /**
  * Some functions to extend objects funcionalities
  * and vairous tasks
  */
+
+function isObjectEmpty(object) {
+  for (const key in object) {
+    if (object.hasOwnProperty(key)) return false;
+  }
+  return true;
+};
+
+function stringToISOStringDate(date) {
+  let [ dia, mes, ano ] = date.split('/');
+  return `${ano}-${mes}-${dia}`;
+}
 
 function status(this: any, httpCode: number) {
   this.statusCode = httpCode;
@@ -35,13 +46,25 @@ function generateToken() {
   return token;
 }
 
+
 /**
  * Exporting the data
  */
 
-export const helpers: Record<string, any> = {
+// export const helpers: Record<string, any> = {
+//   status,
+//   json,
+//   hash,
+//   generateToken,
+//   isObjectEmpty,
+//   stringToISOStringDate
+// };
+
+export {
   status,
   json,
   hash,
-  generateToken
-};
+  generateToken,
+  isObjectEmpty,
+  stringToISOStringDate
+}

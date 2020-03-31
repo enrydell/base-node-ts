@@ -1,9 +1,9 @@
-import { helpers } from './helpers';
+import { hash, generateToken } from './helpers';
 
 export class AuthController {
   login(req, res) {
-    if (req.data.params.password == helpers.hash('12345678')) {
-      const token = helpers.generateToken();
+    if (req.data.params.password == hash('12345678')) {
+      const token = generateToken();
       return res.json({ token });
     } else {
       return res.status(400).json({ message: 'Invalid credentials' });

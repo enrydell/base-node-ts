@@ -16,7 +16,3 @@ Ver tipos de autenticação, tem uma lista no postman numa request, ta em Author
 Pôr um chat, conversa em tempo real.
 
 Ver uma forma de salvar relacionamentos.
-
-Salvar Date como milisegundos.
-
-Atualizar as buscas por arquivos para poder deixar como "user.controller.ts" ao invés de "user_controller.ts"

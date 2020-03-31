@@ -2,8 +2,7 @@ import { parse } from "url";
 import { StringDecoder } from "string_decoder";
 import { router } from "./router";
 import { logs } from "./logs";
-import { helpers } from "./helpers";
-import { isObjectEmpty } from '@config/prototypes'
+import { hash, status, json, isObjectEmpty } from "./helpers";
 
 // const capitalize = (s) => {
 //     if (typeof s !== 'string') return '';
@@ -21,7 +20,7 @@ function hashAllPasswords(json: object) {
   for (const key in json) {
     if (key.toString().includes('password')) {
       json['unhashedPassword'] = json[key];
-      json['password'] = helpers.hash(json[key]);
+      json['password'] = hash(json[key]);
     } else if (typeof(json[key]) == 'object') {
       hashAllPasswords(json[key]);
     };
@@ -61,8 +60,8 @@ export async function processRequest(req: Record<string, any>, res: Record<strin
   });
 
   // Add some helper functions to the Response object
-  res['status'] = helpers['status'];
-  res['json'] = helpers['json'];
+  res['status'] = status;
+  res['json'] = json;
 
   // When the request is fully received
   req.on('end', async () => {
