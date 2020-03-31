@@ -11,11 +11,6 @@ let dbName;
 let url = '';
 const loadedClasses = {};
 
-/**
- * If I set the validators functions on the class
- * this process would not be necessary
- */
-
 const models: Object[] = [];
 const modelsDirectory = join(__dirname, `../../app/models`);
 

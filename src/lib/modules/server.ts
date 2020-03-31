@@ -6,10 +6,12 @@ import { logs } from './logs';
 export class Server {
   static create() {
     createServer((req: IncomingMessage, res: ServerResponse) => {
+
       // Main function that process all requests
       processRequest(req,res).catch(err => {
         console.log(err);
       });
+      
     }).listen(environment.port, () => {
       logs.serverStarted(environment);
     });

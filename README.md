@@ -4,10 +4,6 @@ Ver sobre licenças.
 
 Pôr um esquema para viewmodel.
 
-Pôr um jeito de substituir o método da requisição se vier um atributo no corpo da mensagem.
-Por conta da limitação dos browsers em enviar forms como PUT, DELETE e tal.
-Não fazer isso caso o método seja GET, por segurança.
-
 Pôr os mailers. Talvez sejam controllers que setem as infos necessárias assim como o template HTML
 que será usado.
 

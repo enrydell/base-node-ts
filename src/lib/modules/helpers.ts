@@ -51,15 +51,6 @@ function generateToken() {
  * Exporting the data
  */
 
-// export const helpers: Record<string, any> = {
-//   status,
-//   json,
-//   hash,
-//   generateToken,
-//   isObjectEmpty,
-//   stringToISOStringDate
-// };
-
 export {
   status,
   json,

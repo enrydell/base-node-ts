@@ -1,10 +1,10 @@
 import { router } from "@base/router";
 
 /**
- * Authentication is made throught
- * POST /auth to signin and
- * DELETE /auth to signout
+ * Authentication endpoints
  */
+router.post('/auth', 'AuthController.login');
+router.del('/auth', 'AuthController.logout');
 
 // Routing list
 router.get('/', 'UserController.getHello');

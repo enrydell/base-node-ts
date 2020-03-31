@@ -1,4 +1,4 @@
-import { hash, generateToken } from './helpers';
+import { hash, generateToken } from '@base/helpers';
 
 export class AuthController {
   login(req, res) {

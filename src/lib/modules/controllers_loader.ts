@@ -14,6 +14,5 @@ export function loadControllers() {
   files.forEach((file, index) => {
     controllers[file.replace(/[$\.]ts|[$\.]js/, '').split(/\./g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file.replace(/[$\.]ts|[$\.]js/, '')}`;
   });
-  controllers['AuthController'] = join(__dirname, `./auth.controller`);
   return controllers;
 };

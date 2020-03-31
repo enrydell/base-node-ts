@@ -4,18 +4,6 @@ import { router } from "./router";
 import { logs } from "./logs";
 import { hash, status, json, isObjectEmpty } from "./helpers";
 
-// const capitalize = (s) => {
-//     if (typeof s !== 'string') return '';
-//     return s.charAt(0).toUpperCase() + s.slice(1);
-// };
-
-// const capitalizeBetweenUnderscore = (s) => {
-//     let allCapitalized = s.split('_').map(entry => {
-//         return capitalize(entry);
-//     });
-//     return allCapitalized.join('');
-// };
-
 function hashAllPasswords(json: object) {
   for (const key in json) {
     if (key.toString().includes('password')) {
@@ -41,7 +29,7 @@ export async function processRequest(req: Record<string, any>, res: Record<strin
   const httpMethod = parsedUrl.protocol == null ? 'HTTP' : parsedUrl.protocol;
 
   // Get the HTTP Verb
-  const method = req.method.toUpperCase();
+  let method = req.method.toUpperCase();
 
   // Get the Origin
   const origin = parsedUrl.host == null ? 'localhost' : parsedUrl.host;
@@ -80,6 +68,14 @@ export async function processRequest(req: Record<string, any>, res: Record<strin
       params[entry] = query[entry];
     };
 
+    /**
+     *  Check if there's any _method param to updated the
+     *  HTTP Method of the request
+     */
+    for (const param in params) {
+      if (param == '_method' && method == 'POST') method = params[param].toUpperCase();
+    }
+
     hashAllPasswords(params);
 
     // Build the Data object to send to the controller
@@ -108,7 +104,6 @@ export async function processRequest(req: Record<string, any>, res: Record<strin
     const controllerChosen = chosenRoute.controllerChosen;
 
     // Logs the processing and run the route
-    // capitalizeBetweenUnderscore(controllerChosen)
     await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
     if (controllerExists && !isObjectEmpty(data.params)) await logs.displayParameters(data);
     await chosenRoute.routingFunction(req, res).catch((err: any) => {

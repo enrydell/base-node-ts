@@ -106,8 +106,6 @@ function addRoute(type, endpoint: string, controller: string | Function) {
 //   };
 // };
 
-// middleware?: (req: any, res: any) => Promise<any>
-
 function get(endpoint: any, controller: any) {
   addRoute('GET', endpoint, controller);
 };
@@ -138,8 +136,10 @@ function checkEachPartOfRoute(req: any, partOfRoute: any, partOfEndpointRequeste
       let needsToParse = false;
       if (req.data.params == '') needsToParse = true;
       if (!needsToParse) {
-        // Attach the URL param to the params attribute
+
+        // Attach the URL param to the URL params attribute
         req.data.urlParams[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
+
       } else {
         const param = new Object();
         param[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
@@ -155,7 +155,6 @@ function checkEachPartOfRoute(req: any, partOfRoute: any, partOfEndpointRequeste
 };
 
 function getRoute(endpoint: any, req: any) {
-  // if (typeof(routes[endpoint]) !== 'undefined' && routes[endpoint].method == req.data.method) {
   if (routes[endpoint] && endpoint.split(':')[0] == req.data.method) {
     return routes[endpoint];
   } else {
@@ -216,12 +215,6 @@ function routeExists(endpoint: any, req: any) {
 get('notFound', (req: any, res: any) => {
   res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
 });
-
-/**
- * Authentication endpoints
- */
-post('/auth', 'AuthController.login');
-del('/auth', 'AuthController.logout');
 
 /**
  * Exporting the data
