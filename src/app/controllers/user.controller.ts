@@ -1,14 +1,15 @@
-import { BaseController } from './base.controller';
 import { requests } from '@base/requests';
 import { User } from '../models/user';
 import { stringToISOStringDate } from '@base/helpers';
 
-export class UserController extends BaseController {
+export class UserController {
   beforeAction = {
-    'checkLogged': ['edit']
+    'checkLogged': ['index'],
+    'setPermission': ['index']
   }
 
   async index(req: any, res: any): Promise<any> {
+    console.log(req.user);
     const users = await User.all();
     res.json(users);
   };

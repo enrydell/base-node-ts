@@ -1,9 +1,20 @@
 import { loadControllers } from "./controllers_loader";
+import { loadMiddlewares } from './middlewares_loader';
 
-const controllers = loadControllers;
-const loadedControllers = controllers();
+// const controllers = loadControllers;
+// const loadedControllers = controllers();
+const loadedControllers = loadControllers();
+
+// const middlewares = loadMiddlewares;
+// const loadedMiddlewares = middlewares();
+const loadedMiddlewares = loadMiddlewares();
 
 const routes = new Object();
+
+const capitalize = (s: string): string => {
+  if (typeof s !== 'string') return '';
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 
 /**
  * HTTP Methods accepted
@@ -19,14 +30,16 @@ function addRoute(type, endpoint: string, controller: string | Function) {
           const requestedAction = controller.split('.')[1];
           if (loadedControllers[requestedController]) {
             const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
-            let middlewareSucceeded = { statusCode: 200, response: {} };
             if (requestedEndpoint && requestedEndpoint.beforeAction) {
               for (const key in requestedEndpoint.beforeAction) {
                 for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
                   if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
-                    middlewareSucceeded = await requestedEndpoint[key]()
-                    if (middlewareSucceeded.statusCode >= 400) {
-                      return reject(middlewareSucceeded);
+                    if (loadedMiddlewares[`${capitalize(key)}Middleware`]) {
+                      try {
+                        await (await import(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key](req, res)
+                      } catch (e) {
+                        return reject(e);
+                      }
                     }
                   }
                 }

@@ -14,11 +14,3 @@ export class AuthController {
     return res.json({ message: 'Successfully logged out' });
   }
 }
-
-export function checkLogged(req) {
-  return new Promise((resolve, reject) => {
-    const message = { statusCode: 200, response: {} }
-    // message = { statusCode: 400, response: { message: 'Login required' } }
-    return resolve(message);
-  });
-}
