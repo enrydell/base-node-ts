@@ -15,7 +15,7 @@ export class AuthController {
   }
 }
 
-export function checkLogged(req) {
+export function checkLogged(req, res) {
   return new Promise((resolve, reject) => {
     const message = { statusCode: 200, response: {} }
     // message = { statusCode: 400, response: { message: 'Login required' } }

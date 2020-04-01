@@ -24,7 +24,7 @@ function addRoute(type, endpoint: string, controller: string | Function) {
               for (const key in requestedEndpoint.beforeAction) {
                 for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
                   if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
-                    middlewareSucceeded = await requestedEndpoint[key]()
+                    middlewareSucceeded = await requestedEndpoint[key](req, res)
                     if (middlewareSucceeded.statusCode >= 400) {
                       return reject(middlewareSucceeded);
                     }
