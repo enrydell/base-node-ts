@@ -1,17 +1,17 @@
-import { MongoClient, ObjectId } from 'mongodb';
-const packageJson = import('../../../package.json');
-import { readdirSync } from "fs";
-import { join } from "path";
-import { logs } from './logs';
-import { isObjectEmpty, stringToISOStringDate } from './helpers';
+const { MongoClient, ObjectId } = require('mongodb');
+const packageJson = require('../../../package.json');
+const { readdirSync } = require("fs");
+const { join } = require("path");
+const { logs } = require('./logs');
+const { isObjectEmpty, stringToISOStringDate } = require('./helpers');
 
-export let db;
+let db;
 let dbName;
 
 let url = '';
 const loadedClasses = {};
 
-const models: Object[] = [];
+const models = [];
 const modelsDirectory = join(__dirname, `../../app/models`);
 
 async function attachValidations(key, schema) {
@@ -58,45 +58,22 @@ async function createValidations(db) {
       models.push({[capitalize(collection.replace(/[$\.].*/, ''))]: `${modelsDirectory}/${collection.replace(/[$\.].*/, '')}`});
     });
 
-    let promises: Promise<any>[] = [];
+    let promises = [];
     for await (let object of models) {
       for await (let key of Object.keys(object)) {
-        import(object[key]).then(importedClass => {
-          let properties = {};
-          let required: String[] = [];
-          const model = importedClass[key];
-          for (let schemaKey of Object.keys(model.schema)) {
-            if (schemaKey != 'validations') {
-              const newPropertie = {};
-              newPropertie[schemaKey] = {};
-              if (typeof(model.schema[schemaKey]) == 'object') {
-                if (new model.schema[schemaKey].type() instanceof Date) {
-                  newPropertie[schemaKey].bsonType = 'date';
-                } else {
-                  const type = model.schema[schemaKey].type().constructor.name.toLowerCase()
-                  switch (type) {
-                    case 'number':
-                      newPropertie[schemaKey].type = 'number';
-                      break;
-                    case 'boolean':
-                      newPropertie[schemaKey].bsonType = 'bool';
-                      break;
-                    default:
-                      newPropertie[schemaKey].bsonType = type
-                  }
-                }
-                for (let key in model.schema[schemaKey]) {
-                  if (key !== 'type' &&
-                      key !== 'default' &&
-                      key !== 'required') {
-                    newPropertie[schemaKey][key] = model.schema[schemaKey][key];
-                  }
-                }
-                if (model.schema[schemaKey].required) required.push(schemaKey);
-              } else if (new model.schema[schemaKey]() instanceof Date) {
+        const importedClass = require(object[key])
+        let properties = {};
+        let required = [];
+        const model = importedClass[key];
+        for (let schemaKey of Object.keys(model.schema)) {
+          if (schemaKey != 'validations') {
+            const newPropertie = {};
+            newPropertie[schemaKey] = {};
+            if (typeof(model.schema[schemaKey]) == 'object') {
+              if (new model.schema[schemaKey].type() instanceof Date) {
                 newPropertie[schemaKey].bsonType = 'date';
               } else {
-                const type = model.schema[schemaKey]().constructor.name.toLowerCase()
+                const type = model.schema[schemaKey].type().constructor.name.toLowerCase()
                 switch (type) {
                   case 'number':
                     newPropertie[schemaKey].type = 'number';
@@ -108,19 +85,40 @@ async function createValidations(db) {
                     newPropertie[schemaKey].bsonType = type
                 }
               }
-              properties[schemaKey] = newPropertie[schemaKey];
+              for (let key in model.schema[schemaKey]) {
+                if (key !== 'type' &&
+                    key !== 'default' &&
+                    key !== 'required') {
+                  newPropertie[schemaKey][key] = model.schema[schemaKey][key];
+                }
+              }
+              if (model.schema[schemaKey].required) required.push(schemaKey);
+            } else if (new model.schema[schemaKey]() instanceof Date) {
+              newPropertie[schemaKey].bsonType = 'date';
+            } else {
+              const type = model.schema[schemaKey]().constructor.name.toLowerCase()
+              switch (type) {
+                case 'number':
+                  newPropertie[schemaKey].type = 'number';
+                  break;
+                case 'boolean':
+                  newPropertie[schemaKey].bsonType = 'bool';
+                  break;
+                default:
+                  newPropertie[schemaKey].bsonType = type
+              }
             }
-            if (Object.keys(model.schema).indexOf(schemaKey) == Object.keys(model.schema).length - 1) {
-              const modelSchema = {
-                bsonType: "object",
-                required,
-                properties
-              };
-              promises.push(attachValidations(key, modelSchema));
-            }
+            properties[schemaKey] = newPropertie[schemaKey];
           }
-
-        })
+          if (Object.keys(model.schema).indexOf(schemaKey) == Object.keys(model.schema).length - 1) {
+            const modelSchema = {
+              bsonType: "object",
+              required,
+              properties
+            };
+            promises.push(attachValidations(key, modelSchema));
+          }
+        }
       }
     }
     Promise.all(promises).then(() => {
@@ -139,24 +137,26 @@ function stablishConnection() {
       }
 
       db = client.db(dbName);
-      createValidations(db).then(() =>  resolve(client));
+      resolve(client);
     });
   });
 }
 
-export function dbConnect(mongoURL = `mongodb://localhost:27017`) {
+exports.dbConnect = function(mongoURL = `mongodb://localhost:27017`) {
   url = mongoURL;
   return new Promise((resolve, reject) => {
-    packageJson.then(json => {
-      dbName = json.name
-      stablishConnection().then((client: MongoClient) => {
-        client.close();
-        logs.dbConnected();
-        resolve();
+    // packageJson.then(json => {
+      dbName = packageJson.name
+      stablishConnection().then(client => {
+        createValidations(db).then(_ => {
+          client.close();
+          logs.dbConnected();
+          resolve();
+        });
       }, err => {
         reject(err);
       });
-    })
+    // })
   });
 }
 
@@ -186,7 +186,7 @@ const mongoStaticsMethods = {
           }
         }
   
-        stablishConnection().then((client: MongoClient) => {
+        stablishConnection().then(client => {
           if (!(object instanceof loadedClasses[this.class])) object = new loadedClasses[this.class](object);
           const date = new Date();
           object['createdAt'] = date;
@@ -208,7 +208,7 @@ const mongoStaticsMethods = {
   },
   delete: function(object) {
     return new Promise((resolve, reject) => {
-      stablishConnection().then((client: MongoClient) => {
+      stablishConnection().then(client => {
         db.collection(this.class).deleteOne({ "_id": ObjectId(object._id) }, function(err, result) {
           if (err) {
             client.close();
@@ -223,7 +223,7 @@ const mongoStaticsMethods = {
   },
   deleteAll: function(array) {
     return new Promise((resolve, reject) => {
-      stablishConnection().then((client: MongoClient) => {
+      stablishConnection().then(client => {
         Promise.all(
           array.map(item => {
             return this.delete(item);
@@ -241,7 +241,7 @@ const mongoStaticsMethods = {
   where: function(expression) {
     if (expression) {
       return new Promise((resolve, reject) => {
-        stablishConnection().then((client: MongoClient) => {
+        stablishConnection().then(client => {
           const parsedExpression = {};
           for (const key in { ...expression }) {
             if (key == "_id") parsedExpression["_id"] = ObjectId(expression[key]);
@@ -253,7 +253,7 @@ const mongoStaticsMethods = {
               return reject(err);
             }
             client.close();
-            const objs: Record<string, any>[] = []
+            const objs = []
             for(const item of result) {
               if (item) objs.push(new loadedClasses[this.class](item))
             }
@@ -267,14 +267,14 @@ const mongoStaticsMethods = {
   },
   all: function() {
     return new Promise((resolve, reject) => {
-      stablishConnection().then((client: MongoClient) => {
+      stablishConnection().then(client => {
         db.collection(this.class).find().toArray((err, result) => {
           if (err) {
             client.close();
             return reject(err);
           }
           client.close();
-          const objs: Record<string, any>[] = []
+          const objs = []
           for(const item of result) {
             if (item) objs.push(new loadedClasses[this.class](item))
           }
@@ -285,7 +285,7 @@ const mongoStaticsMethods = {
   },
   anyOf: function(...expressions) {
     return new Promise((resolve, reject) => {
-      const parsedExpression: Object[] = [];
+      const parsedExpression = [];
       for (const object of expressions) {
         const parsedObject = {}
         for (const key in { ...object }) {
@@ -298,14 +298,14 @@ const mongoStaticsMethods = {
           parsedExpression.push(parsedObject);
         }
       }
-      stablishConnection().then((client: MongoClient) => {
+      stablishConnection().then(client => {
         db.collection(this.class).find({ $or: parsedExpression }).toArray((err, result) => {
           if (err) {
             client.close();
             return reject(err);
           }
           client.close();
-          const objs: Record<string, any>[] = []
+          const objs = []
           for(const item of result) {
             if (item) objs.push(new loadedClasses[this.class](item))
           }
@@ -335,7 +335,7 @@ const mongoObjectMethods = {
           }
         }
 
-        stablishConnection().then((client: MongoClient) => {
+        stablishConnection().then(client => {
           const updated = attributesToAdd ? { ...attributesToAdd } : { ...this }
           const date = new Date();
           updated['updatedAt'] = date;
@@ -396,7 +396,7 @@ const mongoObjectMethods = {
   },
 }
 
-export function Model(modelName, model): any {
+exports.Model = function(modelName, model) {
   const obj = {};
   loadedClasses[modelName] = function(params) {
     for (let attribute in { ...model }) {

@@ -1,6 +1,6 @@
-import { hash, generateToken } from '@base/helpers';
+const { hash, generateToken } = require('@base/helpers');
 
-export class AuthController {
+exports.AuthController = class AuthController {
   login(req, res) {
     if (req.data.params.password == hash('12345678')) {
       const token = generateToken();

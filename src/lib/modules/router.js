@@ -1,17 +1,12 @@
-import { loadControllers } from "./controllers_loader";
-import { loadMiddlewares } from './middlewares_loader';
+const { loadControllers } = require("./controllers_loader");
+const { loadMiddlewares } = require('./middlewares_loader');
 
-// const controllers = loadControllers;
-// const loadedControllers = controllers();
 const loadedControllers = loadControllers();
-
-// const middlewares = loadMiddlewares;
-// const loadedMiddlewares = middlewares();
 const loadedMiddlewares = loadMiddlewares();
 
 const routes = new Object();
 
-const capitalize = (s: string): string => {
+const capitalize = s => {
   if (typeof s !== 'string') return '';
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
@@ -20,23 +15,23 @@ const capitalize = (s: string): string => {
  * HTTP Methods accepted
  */
 
-function addRoute(type, endpoint: string, controller: string | Function) {
+function addRoute(type, endpoint, controller) {
   routes[`${type}:${endpoint}`] = {
     controllerChosen: controller,
-    routingFunction: (req: any, res: any) => {
+    routingFunction: (req, res) => {
       return new Promise(async (resolve,reject) => {
         if (typeof(controller) == 'string') {
           const requestedController = controller.split('.')[0];
           const requestedAction = controller.split('.')[1];
           if (loadedControllers[requestedController]) {
-            const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
+            const requestedEndpoint = new (await require(`${loadedControllers[requestedController]}`))[requestedController]();
             if (requestedEndpoint && requestedEndpoint.beforeAction) {
               for (const key in requestedEndpoint.beforeAction) {
                 for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
                   if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
                     if (loadedMiddlewares[`${capitalize(key)}Middleware`]) {
                       try {
-                        await (await import(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key](req, res)
+                        await (await require(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key](req, res)
                       } catch (e) {
                         return reject(e);
                       }
@@ -76,10 +71,10 @@ function addRoute(type, endpoint: string, controller: string | Function) {
 /**
  * This is for when adding the middleware through the routes file
  */
-// function addRoute(type, endpoint: string, controller: string | Function, middleware?: (req: any, res: any) => Promise<any>) {
+// function addRoute(type, endpoint, controller, middleware = () => {}) {
 //   routes[`${type}:${endpoint}`] = {
 //     controllerChosen: controller,
-//     routingFunction: (req: any, res: any) => {
+//     routingFunction: (req, res) => {
 //       return new Promise( async (resolve,reject) => {
 //         if (typeof(controller) == 'string') {
 //           const middlewareSucceeded = middleware ? await middleware(req, res) : { statusCode: 200, response: {} };
@@ -87,7 +82,7 @@ function addRoute(type, endpoint: string, controller: string | Function) {
 //             const requestedController = controller.split('.')[0];
 //             const requestedAction = controller.split('.')[1];
 //             if(loadedControllers[requestedController]) {
-//               const requestedEndpoint = new (await import(`${loadedControllers[requestedController]}`))[requestedController]();
+//               const requestedEndpoint = new (await require(`${loadedControllers[requestedController]}`))[requestedController]();
 //               if (requestedEndpoint && requestedEndpoint[requestedAction]) {
 //                 requestedEndpoint[requestedAction](req, res);
 //                 return resolve();
@@ -119,23 +114,23 @@ function addRoute(type, endpoint: string, controller: string | Function) {
 //   };
 // };
 
-function get(endpoint: any, controller: any) {
+function get(endpoint, controller) {
   addRoute('GET', endpoint, controller);
 };
 
-function post(endpoint: any, controller: any) {
+function post(endpoint, controller) {
   addRoute('POST', endpoint, controller);
 };
 
-function put(endpoint: any, controller: any) {
+function put(endpoint, controller) {
   addRoute('PUT', endpoint, controller);
 };
 
-function patch(endpoint: any, controller: any) {
+function patch(endpoint, controller) {
   addRoute('PATCH', endpoint, controller);
 };
 
-function del(endpoint: any, controller: any) {
+function del(endpoint, controller) {
   addRoute('DELETE', endpoint, controller);
 };
 
@@ -143,7 +138,7 @@ function del(endpoint: any, controller: any) {
  * Function to retrieve the requested route
  */
 
-function checkEachPartOfRoute(req: any, partOfRoute: any, partOfEndpointRequested: any) {
+function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
   if (partOfRoute.startsWith(':')) {
     if (req !== null) {
       let needsToParse = false;
@@ -167,7 +162,7 @@ function checkEachPartOfRoute(req: any, partOfRoute: any, partOfEndpointRequeste
   };
 };
 
-function getRoute(endpoint: any, req: any) {
+function getRoute(endpoint, req) {
   if (routes[endpoint] && endpoint.split(':')[0] == req.data.method) {
     return routes[endpoint];
   } else {
@@ -194,7 +189,7 @@ function getRoute(endpoint: any, req: any) {
  * Function that checks if the requested route exists
  */
 
-function routeExists(endpoint: any, req: any) {
+function routeExists(endpoint, req) {
   if (routes[endpoint]) {
     if (endpoint.split(':')[0] == req.data.method) {
       return true;
@@ -225,7 +220,7 @@ function routeExists(endpoint: any, req: any) {
  * Auto-route if no other is found
  */
 
-get('notFound', (req: any, res: any) => {
+get('notFound', (req, res) => {
   res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
 });
 
@@ -233,7 +228,7 @@ get('notFound', (req: any, res: any) => {
  * Exporting the data
  */
 
-export const router = {
+exports.router = {
   get,
   post,
   put,

@@ -1,14 +1,14 @@
-import { requests } from '@base/requests';
-import { User } from '../models/user';
-import { stringToISOStringDate } from '@base/helpers';
+const { requests } = require('@base/requests');
+const { User } = require('../models/user');
+const { stringToISOStringDate } = require('@base/helpers');
 
-export class UserController {
+exports.UserController = class UserController {
   beforeAction = {
     'checkLogged': ['index'],
     'setPermission': ['index']
   }
 
-  async index(req: any, res: any): Promise<any> {
+  async index(req, res) {
     console.log(req.user);
     const users = await User.all();
     res.json(users);
@@ -70,7 +70,7 @@ export class UserController {
     res.json();
   }
         
-  getHello(req: any, res: any): void {
+  getHello(req, res) {
     res.status(302).json();
     // requests.get('http://localhost:3000/hello/henrique').then((response: any) => {
     //   return res.json(response);

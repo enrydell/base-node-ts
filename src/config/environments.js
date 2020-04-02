@@ -2,7 +2,7 @@
  * Environment configuration
  */
 
-const enviroment: Record<string, any> = {
+const environments = {
   development: {
     envType: 'development',
     port: 3000
@@ -20,5 +20,5 @@ const enviroment: Record<string, any> = {
 };
 
 const chosenEnvironment = process.env.NODE_ENV == 'production' ? 'production' : (process.env.NODE_ENV == 'homolog' ? 'homolog' : 'development');
-enviroment[chosenEnvironment]['getEnv'] = () => chosenEnvironment.toUpperCase();
-export default enviroment[chosenEnvironment];
+environments[chosenEnvironment]['getEnv'] = () => chosenEnvironment.toUpperCase();
+exports.environment = environments[chosenEnvironment];

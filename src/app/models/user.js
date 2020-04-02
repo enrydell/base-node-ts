@@ -1,6 +1,6 @@
-import { Model } from '@base/database';
+const { Model } = require('@base/database');
 
-export const User = Model('User', {
+exports.User = Model('User', {
   name: String,
   cpf: {
     type: String,

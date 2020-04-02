@@ -1,0 +1,2 @@
+exports.BaseController = class BaseController {
+}

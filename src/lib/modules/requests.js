@@ -1,18 +1,14 @@
-// const http = require('http');
-// const https = require('https');
-// let StringDecoder = require('string_decoder').StringDecoder;
-
-import { get as httpGet, request as httpRequest } from "http";
-import { get as httpsGet, request as httpsRequest } from "https";
-import { StringDecoder } from "string_decoder";
+const http = require("http");
+const https = require("https");
+const { StringDecoder } = require("string_decoder");
 
 
 const paramsDecoder = new StringDecoder('utf-8');
 
-const get = (url: any) => {
-  return new Promise((resolve: any, reject: any) => {
+const get = url => {
+  return new Promise((resolve, reject) => {
     if (url.split('//')[0] == 'http:') {
-      httpGet(url, res => {
+      http.get(url, res => {
         const { statusCode } = res;
         let body = '';
         res.on('data', data => {
@@ -30,7 +26,7 @@ const get = (url: any) => {
         return reject(err);
       });
     } else {
-      httpsGet(url, res => {
+      https.get(url, res => {
         const { statusCode } = res;
         let body = '';
         res.on('data', data => {
@@ -51,8 +47,8 @@ const get = (url: any) => {
   });
 };
 
-const post = (url: any, body = {}) => {
-  return new Promise((resolve: any, reject: any) => {
+const post = (url, body = {}) => {
+  return new Promise((resolve, reject) => {
     if (url.split('//')[0] == 'http:') {
       const options = {
         method: 'POST',
@@ -60,7 +56,7 @@ const post = (url: any, body = {}) => {
           'Content-Type': 'application/json'
         }
       };
-      const req = httpRequest(url, options, res => {
+      const req = http.request(url, options, res => {
         let body = '';
         res.on('data', data => {
           body += paramsDecoder.write(data);
@@ -81,7 +77,7 @@ const post = (url: any, body = {}) => {
           'Content-Type': 'application/json'
         }
       };
-      const req = httpsRequest(url, options, res => {
+      const req = https.request(url, options, res => {
         let body = '';
         res.on('data', data => {
           body += paramsDecoder.write(data);
@@ -99,7 +95,7 @@ const post = (url: any, body = {}) => {
   });
 };
 
-export const requests = {
+exports.requests = {
   get,
   post
 };

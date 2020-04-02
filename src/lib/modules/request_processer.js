@@ -1,10 +1,10 @@
-import { parse } from "url";
-import { StringDecoder } from "string_decoder";
-import { router } from "./router";
-import { logs } from "./logs";
-import { hash, status, json, isObjectEmpty } from "./helpers";
+const { parse } = require("url");
+const { StringDecoder } = require("string_decoder");
+const { router } = require("./router");
+const { logs } = require("./logs");
+const { hash, status, json, isObjectEmpty } = require("./helpers");
 
-function hashAllPasswords(json: object) {
+function hashAllPasswords(json) {
   for (const key in json) {
     if (key.toString().includes('password')) {
       json['unhashedPassword'] = json[key];
@@ -15,7 +15,7 @@ function hashAllPasswords(json: object) {
   }
 };
 
-export async function processRequest(req: Record<string, any>, res: Record<string, any>) {    
+exports.processRequest = async function(req, res) {    
   // Get when the request was recieved
   const date = new Date();
 
@@ -43,7 +43,7 @@ export async function processRequest(req: Record<string, any>, res: Record<strin
   // Get the Payload - Body -, if there's any
   const paramsDecoder = new StringDecoder('utf-8');
   let paramsAsString = '';
-  req.on('data', (data: any) => {
+  req.on('data', data => {
     if (method != 'GET') paramsAsString += paramsDecoder.write(data);
   });
 
@@ -106,7 +106,7 @@ export async function processRequest(req: Record<string, any>, res: Record<strin
     // Logs the processing and run the route
     await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
     if (controllerExists && !isObjectEmpty(data.params)) await logs.displayParameters(data);
-    await chosenRoute.routingFunction(req, res).catch((err: any) => {
+    await chosenRoute.routingFunction(req, res).catch(err => {
       if (err) res.status(err.statusCode).json(err.response);
     });
     await logs.finishedProcessing(res.statusCode, data);

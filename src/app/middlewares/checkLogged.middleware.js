@@ -1,4 +1,4 @@
-export function checkLogged(req, res) {
+exports.checkLogged = function(req, res) {
   return new Promise((resolve, reject) => {
     req.user = {};
     req.user.type = 'Common';

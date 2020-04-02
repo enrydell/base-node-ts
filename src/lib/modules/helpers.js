@@ -1,5 +1,5 @@
-import { logs } from "./logs";
-import { createHmac } from 'crypto';
+const { logs } = require("./logs");
+const { createHmac } = require('crypto');
 
 /**
  * Some functions to extend objects funcionalities
@@ -18,12 +18,12 @@ function stringToISOStringDate(date) {
   return `${ano}-${mes}-${dia}`;
 }
 
-function status(this: any, httpCode: number) {
+function status(httpCode) {
   this.statusCode = httpCode;
   return this;
 };
 
-function json(this: any, body = {}) {
+function json(body = {}) {
   const bodyString = JSON.stringify(this.statusCode == 404 ? (isObjectEmpty(body) ? { message: 'Not Found' } : body) : body);
   this.setHeader('Content-Type', 'application/json');
   this.end(bodyString);
@@ -32,7 +32,7 @@ function json(this: any, body = {}) {
   };
 };
 
-function hash(value: string) {
+function hash(value) {
   const secret = 'ThisIsAGiantVeryLongSecretToUseOnHashing'
   return createHmac('sha256', secret).update(value).digest('hex');
 }
@@ -51,7 +51,7 @@ function generateToken() {
  * Exporting the data
  */
 
-export {
+module.exports = {
   status,
   json,
   hash,

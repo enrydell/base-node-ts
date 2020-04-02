@@ -1,4 +1,4 @@
-import { router } from "@base/router";
+const { router } = require("@base/router");
 
 /**
  * Authentication endpoints
@@ -15,4 +15,4 @@ router.post('/usuarios/novo', 'UserController.new');
 router.put('/usuarios/:id', 'UserController.update');
 router.del('/usuarios/:id', 'UserController.delete');
 
-export const routes = () => router.routes;
+exports.routes = () => router.routes;

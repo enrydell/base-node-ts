@@ -1,4 +1,4 @@
-export function setPermission(req, res) {
+exports.setPermission = function(req, res) {
   return new Promise((resolve, reject) => {
     if (req.user.type == 'Admin') {
       req.user.access = 'full';

@@ -1,8 +1,8 @@
-import 'module-alias/register';
+require('module-alias/register');
 
-import { Server } from '@base/server';
-import { routes } from "./modules";
-import { dbConnect } from '@base/database';
+const { Server } = require('@base/server');
+const { routes } = require("./modules");
+const { dbConnect } = require('@base/database');
 
 const server = Server.create();
 server.include(routes)
