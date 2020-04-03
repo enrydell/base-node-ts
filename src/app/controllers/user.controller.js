@@ -15,7 +15,8 @@ exports.UserController = class UserController {
   };
 
   async getUser(req, res) {
-    const user = await User.anyOf({ _id: req.data.urlParams.id }, { name: req.data.params.name });
+    // const user = await User.anyOf({ _id: req.data.urlParams.id }, { name: req.data.params.name });
+    const user = await User.where({ _id: req.data.urlParams.id });
     if (user.length > 0) {
       res.json(user[0]);
     } else {
@@ -25,7 +26,7 @@ exports.UserController = class UserController {
 
   async new(req, res) {
     const u = new User(req.data.params);
-    u.birthDate = new Date(stringToISOStringDate(req.data.params.birthDate))
+    // u.birthDate = new Date(stringToISOStringDate(req.data.params.birthDate))
     try {
       await u.save();
       res.json(u);

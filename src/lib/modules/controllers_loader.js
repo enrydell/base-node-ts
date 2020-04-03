@@ -12,7 +12,7 @@ const controllersDirectory = join(__dirname, `../../app/controllers`);
 exports.loadControllers = function() {
   const files = readdirSync(controllersDirectory);
   files.forEach((file, index) => {
-    controllers[file.replace(/[$\.]ts|[$\.]js/, '').split(/\./g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file.replace(/[$\.]ts|[$\.]js/, '')}`;
+    controllers[file.replace(/[$\.]js/, '').split(/\./g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file.replace(/[$\.]js/, '')}`;
   });
   return controllers;
 };

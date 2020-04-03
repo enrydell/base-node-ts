@@ -5,14 +5,16 @@ const { join } = require("path");
 const { logs } = require('./logs');
 const { isObjectEmpty, stringToISOStringDate } = require('./helpers');
 
-let db;
-let dbName;
+let db, dbName, isConsole, url = '';
 
-let url = '';
 const loadedClasses = {};
 
 const models = [];
 const modelsDirectory = join(__dirname, `../../app/models`);
+
+function isRunningOnConsole() {
+  return isConsole;
+}
 
 async function attachValidations(key, schema) {
   return new Promise(resolve => {
@@ -133,7 +135,7 @@ function stablishConnection() {
     client.connect(function(err) {
       if (err) {
         client.close();
-        return reject(err);
+        return reject({name: err.name, message: err.errmsg});
       }
 
       db = client.db(dbName);
@@ -142,21 +144,21 @@ function stablishConnection() {
   });
 }
 
-exports.dbConnect = function(mongoURL = `mongodb://localhost:27017`) {
+exports.dbConnect = function(mongoURL, isOnConsole = false) {
   url = mongoURL;
+  isConsole = isOnConsole;
   return new Promise((resolve, reject) => {
-    // packageJson.then(json => {
-      dbName = packageJson.name
-      stablishConnection().then(client => {
-        createValidations(db).then(_ => {
-          client.close();
-          logs.dbConnected();
-          resolve();
-        });
-      }, err => {
-        reject(err);
+    dbName = packageJson.name
+    stablishConnection().then(client => {
+      createValidations(db).then(_ => {
+        client.close();
+        if (!isRunningOnConsole()) logs.dbConnected();
+        else console.log('Connected to the database');
+        resolve();
       });
-    // })
+    }, err => {
+      reject(err);
+    });
   });
 }
 
@@ -172,14 +174,30 @@ const mongoStaticsMethods = {
     return new Promise((resolve, reject) => {
       if (!object._id) {
 
+        if (!(object instanceof loadedClasses[this.class])) object = new loadedClasses[this.class](object);
+
+        /**
+         * Convert date strings to type Date
+         */
+        for (let attribute in { ...object }) {
+          if (!(object[attribute] instanceof Date)) {
+            if (typeof(loadedClasses[object.class].schema[attribute]) == 'object') {
+              if (new loadedClasses[object.class].schema[attribute].type() instanceof Date) object[attribute] = new Date(stringToISOStringDate(object[attribute]));
+            } else {
+              if (new loadedClasses[object.class].schema[attribute]() instanceof Date) object[attribute] = new Date(stringToISOStringDate(object[attribute]));
+            }
+          }
+        }
+
         /**
          * Model validations
          */
         if (runValidations) {
           for (let attribute in { ...object }) {
-            if (loadedClasses[object.class][attribute]) {
-              if (!loadedClasses[object.class][attribute](object[attribute])) {
-                logs.error({ message: `${attribute.toUpperCase()} invalid` });
+            if (loadedClasses[object.class].validations[attribute]) {
+              if (!loadedClasses[object.class].validations[attribute](object[attribute])) {
+                if(!isRunningOnConsole()) logs.error({ message: `${attribute.toUpperCase()} invalid` });
+                else console.log(`${attribute.toUpperCase()} invalid`);
                 return reject();
               }
             }
@@ -187,14 +205,14 @@ const mongoStaticsMethods = {
         }
   
         stablishConnection().then(client => {
-          if (!(object instanceof loadedClasses[this.class])) object = new loadedClasses[this.class](object);
           const date = new Date();
           object['createdAt'] = date;
           object['updatedAt'] = date;
+          if (!isRunningOnConsole()) logs.mongdodb(`INSERT ${JSON.stringify(object)}`);
           db.collection(this.class).insertOne(object, function(err, result) {
             if (err) {
               client.close();
-              return reject(err);
+              return reject({name: err.name, message: err.errmsg});
             }
             client.close();
             updateItself(object, result.ops[0]);
@@ -209,10 +227,11 @@ const mongoStaticsMethods = {
   delete: function(object) {
     return new Promise((resolve, reject) => {
       stablishConnection().then(client => {
+        if (!isRunningOnConsole()) logs.mongdodb(`DELETE ${JSON.stringify({ "_id": ObjectId(object._id) })}`);
         db.collection(this.class).deleteOne({ "_id": ObjectId(object._id) }, function(err, result) {
           if (err) {
             client.close();
-            return reject(err);
+            return reject({name: err.name, message: err.errmsg});
           }
           delete object._id;
           client.close();
@@ -247,10 +266,11 @@ const mongoStaticsMethods = {
             if (key == "_id") parsedExpression["_id"] = ObjectId(expression[key]);
             else parsedExpression[key] = expression[key];
           }
+          if (!isRunningOnConsole()) logs.mongdodb(`FIND ${JSON.stringify(parsedExpression)}`);
           db.collection(this.class).find(parsedExpression).toArray((err, result) => {
             if (err) {
               client.close();
-              return reject(err);
+              return reject({name: err.name, message: err.errmsg});
             }
             client.close();
             const objs = []
@@ -268,10 +288,11 @@ const mongoStaticsMethods = {
   all: function() {
     return new Promise((resolve, reject) => {
       stablishConnection().then(client => {
+        if (!isRunningOnConsole()) logs.mongdodb('FIND {}');
         db.collection(this.class).find().toArray((err, result) => {
           if (err) {
             client.close();
-            return reject(err);
+            return reject({name: err.name, message: err.errmsg});
           }
           client.close();
           const objs = []
@@ -299,10 +320,11 @@ const mongoStaticsMethods = {
         }
       }
       stablishConnection().then(client => {
+        if (!isRunningOnConsole()) logs.mongdodb(`ANY OF ${JSON.stringify(parsedExpression)}`);
         db.collection(this.class).find({ $or: parsedExpression }).toArray((err, result) => {
           if (err) {
             client.close();
-            return reject(err);
+            return reject({name: err.name, message: err.errmsg});
           }
           client.close();
           const objs = []
@@ -326,9 +348,10 @@ const mongoObjectMethods = {
          */
         if (runValidations) {
           for (let attribute in { ...attributesToAdd }) {
-            if (loadedClasses[this.class][attribute]) {
-              if (!loadedClasses[this.class][attribute](attributesToAdd[attribute])) {
-                logs.error({ message: `${attribute.toUpperCase()} invalid` });
+            if (loadedClasses[this.class].validations[attribute]) {
+              if (!loadedClasses[this.class].validations[attribute](attributesToAdd[attribute])) {
+                if(!isConsole) logs.error({ message: `${attribute.toUpperCase()} invalid` });
+                else console.log(`${attribute.toUpperCase()} invalid`);
                 return reject();
               }
             }
@@ -339,10 +362,25 @@ const mongoObjectMethods = {
           const updated = attributesToAdd ? { ...attributesToAdd } : { ...this }
           const date = new Date();
           updated['updatedAt'] = date;
+          /**
+           * Convert date strings to type Date
+           */
+          for (let attribute in { ...updated }) {
+            if (!(updated[attribute] instanceof Date)) {
+              if (typeof(loadedClasses[this.class].schema[attribute]) == 'object') {
+                if (new loadedClasses[this.class].schema[attribute].type() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
+              } else {
+                if (new loadedClasses[this.class].schema[attribute]() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
+              }
+            }
+          }
+          const updatedObjectToLog = { ...updated };
+          delete updatedObjectToLog['updatedAt'];
+          if (!isRunningOnConsole()) logs.mongdodb(`UPDATE ${JSON.stringify({ _id: ObjectId(this._id) })} ${JSON.stringify(updatedObjectToLog)}`);
           db.collection(this.class).updateOne({ '_id': ObjectId(this._id) }, { '$set': updated }, async (err, result) => {
             if (err) {
               client.close();
-              return reject(err);
+              return reject({name: err.name, message: err.errmsg});
             }
             client.close();
             await loadedClasses[this.class].where({ '_id': ObjectId(this._id) }).then(result => {
@@ -452,12 +490,14 @@ exports.Model = function(modelName, model) {
   /**
    * Append the model validations
    */
+  loadedClasses[modelName].validations = {};
   if (model.validations) {
-    for (let attribute in model.validations) {
-      if (!obj[attribute]) {
-        loadedClasses[modelName][attribute] = model.validations[attribute];
-      }
-    }
+    // for (let attribute in model.validations) {
+    //   if (!obj[attribute]) {
+    //     loadedClasses[modelName][attribute] = model.validations[attribute];
+    //   }
+    // }
+    loadedClasses[modelName].validations = model.validations
   }
 
   /**

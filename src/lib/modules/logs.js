@@ -86,6 +86,10 @@ const logs = {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}Error raised: ${body.message}`, colors.Reset);
   },
+  mongdodb: (action, isConsole) => {
+    const date = new Date();
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} ${colors.FgWhite}${action}`, colors.Reset);
+  }
 };
 
 /**

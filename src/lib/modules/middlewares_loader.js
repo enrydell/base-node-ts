@@ -12,7 +12,7 @@ const middlewaresDirectory = join(__dirname, `../../app/middlewares`);
 exports.loadMiddlewares = function() {
   const files = readdirSync(middlewaresDirectory);
   files.forEach((file, index) => {
-    middlewares[file.replace(/[$\.]ts|[$\.]js/, '').split(/\./g).map(partOfName => capitalize(partOfName)).join('')] = `${middlewaresDirectory}/${file.replace(/[$\.]ts|[$\.]js/, '')}`;
+    middlewares[file.replace(/[$\.]js/, '').split(/\./g).map(partOfName => capitalize(partOfName)).join('')] = `${middlewaresDirectory}/${file.replace(/[$\.]js/, '')}`;
   });
   return middlewares;
 };
