@@ -1,6 +1,8 @@
 const { requests } = require('@base/requests');
-const { User } = require('../models/user');
 const { stringToISOStringDate } = require('@base/helpers');
+const { User } = require('../models/user');
+const { Address } = require('../models/address');
+const { Phone } = require('../models/phone');
 
 exports.UserController = class UserController {
   beforeAction = {
@@ -9,7 +11,6 @@ exports.UserController = class UserController {
   }
 
   async index(req, res) {
-    console.log(req.user);
     const users = await User.all();
     res.json(users);
   };
@@ -25,9 +26,25 @@ exports.UserController = class UserController {
   }
 
   async new(req, res) {
-    const u = new User(req.data.params);
     // u.birthDate = new Date(stringToISOStringDate(req.data.params.birthDate))
+
+
+    const u = new User(req.data.params);
+    // const address = new Address({
+    //   street: 'Av. José Maria da Silva Paranhos',
+    //   number: 205
+    // });
+    const address = (await Address.where({ _id: '5e8b8aeda76d371049ad5f54' }))[0];
+    u.address_id = address._id;
+    address.user_id = u._id;
+    console.log(u)
+
+    const phone = new Phone({
+      phone: '(11) 9 9935-7345'
+    });
+    console.log(phone);
     try {
+      await address.save();
       await u.save();
       res.json(u);
     } catch(e) {

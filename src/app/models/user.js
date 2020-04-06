@@ -22,6 +22,20 @@ exports.User = Model('User', {
     default: true
   },
   
+  relationships: [
+    {
+      model: 'Address',
+      embeddable: false,
+      oneToOne: true,
+      required: true
+    },
+    {
+      model: 'Phone',
+      embeddable: false,
+      oneToMany: true
+    }
+  ],
+  
   validations: {
     cpf: (value) => {
       if (value.length == 14) return true;

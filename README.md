@@ -11,9 +11,4 @@ Ver tipos de autenticação, tem uma lista no postman numa request, ta em Author
 
 Pôr um chat, conversa em tempo real.
 
-Ver uma forma de salvar relacionamentos.
-
-Fazer o .json() enviar uma mensagem genérica, "Atributos obrigatórios inexistentes ou inválidos",
-por exemplo, caso ele recebe um objeto de erro do Mongo.
-
-Carregar os controllers tbm, além dos models, no console.
+Rever como remover os relacionamentos anteriores do belongsTo, ainda não ta funcionando.

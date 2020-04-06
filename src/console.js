@@ -8,6 +8,7 @@ const { db } = require('@config/db');
 async function startConsole() {
   /**
      * This code will automatically load all models placed in app/models folder
+     * and all controller placed inside app/controllers
      */
   const models = [];
   const modelsDirectory = path.join(__dirname, 'app/models');
@@ -72,7 +73,6 @@ async function startConsole() {
 
     replServer.context.exit = endConsole;
     replServer.context.quit = endConsole;
-
   }).catch((err) => {
     console.log('\n');
     console.error(`${err}`);
