@@ -5,5 +5,13 @@ exports.Phone = Model('Phone', {
 
   belongsTo: [
     'User'
+  ],
+
+  relationships: [
+    {
+      model: 'Address',
+      embeddable: false,
+      oneToOne: true,
+    },
   ]
 });

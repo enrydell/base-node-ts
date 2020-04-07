@@ -5,6 +5,7 @@ exports.Address = Model('Address', {
   number: Number,
 
   belongsTo: [
-    'User'
+    'User',
+    'Phone'
   ]
 });

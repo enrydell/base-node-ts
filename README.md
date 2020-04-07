@@ -1,3 +1,5 @@
+MongoDB NodeJS Driver: https://mongodb.github.io/node-mongodb-native/3.5/api/
+
 # TODOS
 
 Ver sobre licenças.
@@ -11,4 +13,4 @@ Ver tipos de autenticação, tem uma lista no postman numa request, ta em Author
 
 Pôr um chat, conversa em tempo real.
 
-Rever como remover os relacionamentos anteriores do belongsTo, ainda não ta funcionando.
+Ver como ficarão os one-to-many e many-to-many. One-to-one já tá funcionando. Não to conseguindo salvar um Endereço sem um Telefone, ou algo assim, aparentemente, ver pq.
