@@ -14,3 +14,7 @@ Ver tipos de autenticação, tem uma lista no postman numa request, ta em Author
 Pôr um chat, conversa em tempo real.
 
 Ver como ficarão os one-to-many e many-to-many. One-to-one já tá funcionando. Não to conseguindo salvar um Endereço sem um Telefone, ou algo assim, aparentemente, ver pq.
+
+Pôr algo assim nas queries:
+ { $project: { _id: 0, id: "$_id", payload: "$content" } 
+para retornar o _id como id apenas
