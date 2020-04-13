@@ -4,7 +4,8 @@ exports.User = Model('User', {
   name: String,
   cpf: {
     type: String,
-    required: true
+    required: true,
+    // unique: true
   },
   birthDate: {
     type: Date,
@@ -27,7 +28,7 @@ exports.User = Model('User', {
       model: 'Address',
       embeddable: false,
       oneToOne: true,
-      required: true
+      // required: true
     },
     {
       model: 'Phone',

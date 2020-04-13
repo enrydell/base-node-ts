@@ -5,7 +5,7 @@ const { join } = require("path");
 const { logs } = require('./logs');
 const { isObjectEmpty, stringToISOStringDate } = require('./helpers');
 
-let db, dbName, isConsole, url = '';
+let db, dbName, isConsole, url = '', indexes = {};
 
 const loadedClasses = {};
 
@@ -64,6 +64,7 @@ async function createValidations(db) {
     let promises = [];
     for await (let object of models) {
       for await (let key of Object.keys(object)) {
+        indexes[key] = [];
         const importedClass = require(object[key])
         let properties = {};
         let required = [];
@@ -77,6 +78,9 @@ async function createValidations(db) {
             ) {
               newPropertie[schemaKey] = {};
               if (typeof(model.schema[schemaKey]) == 'object') {
+                if (model.schema[schemaKey].unique) {
+                  indexes[key].push(schemaKey)
+                }
                 if (new model.schema[schemaKey].type() instanceof Date) {
                   newPropertie[schemaKey].bsonType = 'date';
                 } else {
@@ -122,12 +126,14 @@ async function createValidations(db) {
                   for (const relation of model.schema.relationships) {
                     if (relation.oneToOne) {
                       if (relation.required) {
-                        properties[`${relation.model.toLowerCase()}_id`] = { bsonType: 'objectId' };
+                        // properties[`${relation.model.toLowerCase()}_id`] = { bsonType: 'objectId' };
+                        properties[`${relation.model.toLowerCase()}_id`] = { bsonType: 'string' };
                         required.push(`${relation.model.toLowerCase()}_id`);
                       }
                     } else {
                       if (relation.required) {
-                        properties[`${relation.model.toLowerCase()}_ids`] = { bsonType: ['objectId'] };
+                        // properties[`${relation.model.toLowerCase()}_ids`] = { bsonType: ['objectId'] };
+                        properties[`${relation.model.toLowerCase()}_ids`] = { bsonType: ['string'] };
                         required.push(`${relation.model.toLowerCase()}_ids`);
                       }
                     }
@@ -135,7 +141,8 @@ async function createValidations(db) {
                   break;
                 case 'belongsTo':
                   for (const belongging of model.schema.belongsTo) {
-                    properties[`${belongging.toLowerCase()}_id`] = { bsonType: 'objectId' };
+                    // properties[`${belongging.toLowerCase()}_id`] = { bsonType: 'objectId' };
+                    properties[`${belongging.toLowerCase()}_id`] = { bsonType: 'string' };
                     let requestedModel = models.filter(model => model[belongging])[0];
                     let requestedModelRelations = (require(requestedModel[belongging]))[belongging].schema.relationships;
                     if (
@@ -153,10 +160,12 @@ async function createValidations(db) {
             }
           }
           if (Object.keys(model.schema).indexOf(schemaKey) == Object.keys(model.schema).length - 1) {
+            properties['id'] = { bsonType: 'objectId' };
+            indexes[key].push('id');
             const modelSchema = {
               bsonType: "object",
               required,
-              properties
+              properties,
             };
             promises.push(attachValidations(key, modelSchema));
           }
@@ -189,13 +198,19 @@ exports.dbConnect = function(mongoURL, isOnConsole = false) {
   isConsole = isOnConsole;
   return new Promise((resolve, reject) => {
     dbName = packageJson.name
-    stablishConnection().then(client => {
-      createValidations(db).then(_ => {
-        client.close();
+    stablishConnection().then(async client => {
+      await createValidations(db).then(_ => {
         if (!isRunningOnConsole()) logs.dbConnected();
         else console.log('Connected to the database');
-        resolve();
       });
+      if (!isRunningOnConsole()) logs.dbIndexes(indexes);
+      for (const index in indexes) {
+        for (const key of indexes[index]) {
+          await db.collection(key).createIndex({ [key]: 1}, { unique: true });
+        }
+      }
+      client.close();
+      resolve();
     }, err => {
       reject(err);
     });
@@ -207,6 +222,7 @@ function updateItself(oldMe, newMe) {
     if (newMe[key] instanceof Date) oldMe[key] = new Date(newMe[key]);
     else oldMe[key] = newMe[key];
   }
+  delete oldMe['_id'];
 }
 
 const mongoStaticsMethods = {
@@ -249,12 +265,13 @@ const mongoStaticsMethods = {
         object['createdAt'] = date;
         object['updatedAt'] = date;
         if (!isRunningOnConsole()) logs.mongdodb(`INSERT ${this.class} ${JSON.stringify(object)}`);
-        db.collection(this.class).find({ '_id': ObjectId(this._id) }).toArray((err, result) => {
+        db.collection(this.class).find({ id: ObjectId(this.id) }).toArray((err, result) => {
           if (err) {
             client.close();
             return reject({name: err.name, message: err.errmsg});
           }
           if (result.length == 0) {
+            object['_id'] = object.id;
             db.collection(this.class).insertOne(object, async (err, result) => {
               if (err) {
                 console.log(err)
@@ -262,20 +279,20 @@ const mongoStaticsMethods = {
                 return reject({name: err.name, message: err.errmsg});
               }
 
-
               if (loadedClasses[object.class].schema.relationships) {
                 for (const relation of loadedClasses[object.class].schema.relationships) {
                   if (relation.oneToOne) {
-                    const result = await loadedClasses[relation.model].where({ _id: ObjectId(object[`${relation.model.toLowerCase()}_id`]) });
+                    let result = [];
+                    if (object[`${relation.model.toLowerCase()}_id`]) {
+                      result = await loadedClasses[relation.model].where({ id: ObjectId(object[`${relation.model.toLowerCase()}_id`]) });
+                    }
                     if (result.length > 0) {
-                      result[0][`${this.class.toLowerCase()}_id`] = object._id;
+                      result[0][`${this.class.toLowerCase()}_id`] = object.id.toString();
                       await result[0].save();
                     }
                   }
                 }
               }
-
-
 
               client.close();
               updateItself(object, result.ops[0]);
@@ -291,8 +308,8 @@ const mongoStaticsMethods = {
   delete: function(object) {
     return new Promise((resolve, reject) => {
       stablishConnection().then(client => {
-        if (!isRunningOnConsole()) logs.mongdodb(`DELETE ${object.class} ${JSON.stringify({ "_id": ObjectId(object._id) })}`);
-        db.collection(this.class).deleteOne({ "_id": ObjectId(object._id) }, function(err, result) {
+        if (!isRunningOnConsole()) logs.mongdodb(`DELETE ${object.class} ${JSON.stringify({ id: ObjectId(object.id) })}`);
+        db.collection(this.class).deleteOne({ id: ObjectId(object.id) }, function(err, result) {
           if (err) {
             client.close();
             return reject({name: err.name, message: err.errmsg});
@@ -326,7 +343,7 @@ const mongoStaticsMethods = {
         stablishConnection().then(client => {
           const parsedExpression = {};
           for (const key in { ...expression }) {
-            if (key == "_id") parsedExpression["_id"] = ObjectId(expression[key]);
+            if (key == "id") parsedExpression["id"] = ObjectId(expression[key]);
             else parsedExpression[key] = expression[key];
           }
           if (!isRunningOnConsole()) logs.mongdodb(`FIND ${this.class} ${JSON.stringify(parsedExpression)}`);
@@ -338,6 +355,7 @@ const mongoStaticsMethods = {
             client.close();
             const objs = []
             for(const item of result) {
+              delete item['_id'];
               if (item) objs.push(new loadedClasses[this.class](item))
             }
             resolve(objs);
@@ -360,6 +378,7 @@ const mongoStaticsMethods = {
           client.close();
           const objs = []
           for(const item of result) {
+            delete item['_id'];
             if (item) objs.push(new loadedClasses[this.class](item))
           }
           resolve(objs);
@@ -374,7 +393,7 @@ const mongoStaticsMethods = {
         const parsedObject = {}
         for (const key in { ...object }) {
           if (object[key]) {
-            if (key == "_id") parsedObject["_id"] = ObjectId(object[key]);
+            if (key == "id") parsedObject["id"] = ObjectId(object[key]);
             else parsedObject[key] = object[key];
           }
         }
@@ -392,6 +411,7 @@ const mongoStaticsMethods = {
           client.close();
           const objs = []
           for(const item of result) {
+            delete item['_id'];
             if (item) objs.push(new loadedClasses[this.class](item))
           }
           resolve(objs);
@@ -404,16 +424,18 @@ const mongoStaticsMethods = {
 function updateAllOneToOneBelongsToReferences(object) {
   return new Promise(async resolve => {
     for (const relation of loadedClasses[object.class].schema.belongsTo) {
-      const relationship = loadedClasses[relation].schema.relationships.filter(rel => rel.model == object.class);
-      if (relationship.length == 1 && relationship[0].oneToOne) {
-        await db.collection(relation).updateMany(
-          { 
-            [`${object.class.toLowerCase()}_id`]: ObjectId(object._id),
-            _id: { '$ne': ObjectId(object[`${relation.toLowerCase()}_id`]) }
-          },
-          { '$set': { [`${object.class.toLowerCase()}_id`]: '' } },
-          { bypassDocumentValidation: true },
-        )
+      if (object[`${relation.toLowerCase()}_id`]) {
+        const relationship = loadedClasses[relation].schema.relationships.filter(rel => rel.model == object.class);
+        if (relationship.length == 1 && relationship[0].oneToOne) {
+          await db.collection(relation).updateMany(
+            { 
+              [`${object.class.toLowerCase()}_id`]: object.id.toString(),
+              id: { '$ne': ObjectId(object[`${relation.toLowerCase()}_id`]) }
+            },
+            { '$set': { [`${object.class.toLowerCase()}_id`]: '' } },
+            { bypassDocumentValidation: true },
+          )
+        }
       }
     }
     resolve();
@@ -452,15 +474,18 @@ const mongoObjectMethods = {
                 if (new loadedClasses[this.class].schema[attribute].type() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
               } else {
                 if (new loadedClasses[this.class].schema[attribute]() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
+                // if (updated[attribute] instanceof ObjectId) updated[attribute] = updated[attribute].toString();
+                // if (attribute.endsWith('_id')) updated[attribute] = updated[attribute].toString();
+                // console.log(updated.user_id, updated.user_id.toString())
               }
             }
           }
         }
         const updatedObjectToLog = { ...updated };
-        delete updatedObjectToLog['updatedAt'];
-        if (!isRunningOnConsole()) logs.mongdodb(`UPDATE ${this.class} ${JSON.stringify({ _id: ObjectId(this._id) })} ${JSON.stringify(updatedObjectToLog)}`);
-        db.collection(this.class).updateOne({ '_id': ObjectId(this._id) }, { '$set': updated }, async (err, result) => {
+        if (!isRunningOnConsole()) logs.mongdodb(`UPDATE ${this.class} ${JSON.stringify({ id: ObjectId(this.id) })} ${JSON.stringify(updatedObjectToLog)}`);
+        db.collection(this.class).updateOne({ id: ObjectId(this.id) }, { '$set': updated }, async (err, result) => {
           if (err) {
+            console.log(err);
             console.log('The object may not be in DB yet, please use .save() instead');
             client.close();
             return reject({name: err.name, message: err.errmsg});
@@ -475,9 +500,12 @@ const mongoObjectMethods = {
           if (loadedClasses[this.class].schema.relationships) {
             for (const relation of loadedClasses[this.class].schema.relationships) {
               if (relation.oneToOne) {
-                const result = await loadedClasses[relation.model].where({ _id: ObjectId(updatedObj[`${relation.model.toLowerCase()}_id`]) });
+                let result = [];
+                if (updatedObj[`${relation.model.toLowerCase()}_id`]) {
+                  result = await loadedClasses[relation.model].where({ id: ObjectId(updatedObj[`${relation.model.toLowerCase()}_id`]) });
+                }
                 if (result.length > 0) {
-                  result[0][`${this.class.toLowerCase()}_id`] = this._id;
+                  result[0][`${this.class.toLowerCase()}_id`] = this.id.toString();
                   await result[0].save();
                 }
               }
@@ -485,7 +513,7 @@ const mongoObjectMethods = {
           }
 
           client.close();
-          await loadedClasses[this.class].where({ '_id': ObjectId(this._id) }).then(result => {
+          await loadedClasses[this.class].where({ id: ObjectId(this.id) }).then(result => {
             updateItself(this, result[0]);
             resolve(true);
           }, err => {
@@ -497,7 +525,7 @@ const mongoObjectMethods = {
   },
   save: function(runValidations = true) {
     return new Promise(async (resolve, reject) => {
-      await loadedClasses[this.class].where({ '_id': ObjectId(this._id) }).then(async result => {
+      await loadedClasses[this.class].where({ id: ObjectId(this.id) }).then(async result => {
         if (result.length == 0) { // Saving
           let error;
           let result = await loadedClasses[this.class].create(this, runValidations).catch(err => {
@@ -557,9 +585,9 @@ exports.Model = function(modelName, model) {
     }
 
     /**
-     * Append _id
+     * Append id
      */
-    this._id = ObjectId();
+    this.id = ObjectId();
 
     /**
      * Append model relations

@@ -16,8 +16,7 @@ exports.UserController = class UserController {
   };
 
   async getUser(req, res) {
-    // const user = await User.anyOf({ _id: req.data.urlParams.id }, { name: req.data.params.name });
-    const user = await User.where({ _id: req.data.urlParams.id });
+    const user = await User.where({ id: req.data.urlParams.id });
     if (user.length > 0) {
       res.json(user[0]);
     } else {
@@ -29,25 +28,27 @@ exports.UserController = class UserController {
     // u.birthDate = new Date(stringToISOStringDate(req.data.params.birthDate))
 
 
-    // const u = new User(req.data.params);
-    const u = (await User.where({ _id: '5e8ca2358d0aa50a560aa399' }))[0];
+    const u = new User(req.data.params);
+    // const u = (await User.where({ id: '5e8ca2358d0aa50a560aa399' }))[0];
     // const address = new Address({
     //   street: 'Av. José Maria da Silva Paranhos',
     //   number: 205
     // });
-    const address = (await Address.where({ _id: '5e8b8aeda76d371049ad5f54' }))[0];
-    u.address_id = address._id;
-    // address.user_id = u._id;
+    const address = (await Address.where({ id: '5e94ed1e791b1917ba848381' }))[0];
+    u.address_id = address.id.toString();
+    // address.user_id = u.id;
     // console.log(u)
 
     // const phone = new Phone({
     //   phone: '(11) 9 9935-7345'
     // });
-    // address.phone_id = phone._id
+    // address.phone_id = phone.id
     // console.log(phone);
     try {
+      await address.save();
       await u.save();
-      // await address.update({ user_id: u._id });
+      // await address.update({ user_id: u.id });
+      // await phone.save();
       res.json(u);
     } catch(e) {
       console.log(e);
@@ -56,7 +57,7 @@ exports.UserController = class UserController {
   }
 
   async update(req, res) {
-    const u = await User.where({ _id: req.data.urlParams.id });
+    const u = await User.where({ id: req.data.urlParams.id });
     if (u.length > 0) {
       try {
         await u[0].update(req.data.params);
@@ -71,7 +72,7 @@ exports.UserController = class UserController {
   }
         
   async delete(req, res) {
-    const u = await User.where({ _id: req.data.urlParams.id });
+    const u = await User.where({ id: req.data.urlParams.id });
     if (u.length > 0) {
       try {
         await u[0].delete();

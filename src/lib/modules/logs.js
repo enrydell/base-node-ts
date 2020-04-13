@@ -89,6 +89,10 @@ const logs = {
   mongdodb: (action, isConsole) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} ${colors.FgWhite}${action}`, colors.Reset);
+  },
+  dbIndexes: indexes => {
+    const date = new Date();
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} ${colors.FgWhite}Creating indexes ${JSON.stringify(indexes)}`, colors.Reset);
   }
 };
 
