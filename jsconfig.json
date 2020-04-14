@@ -3,6 +3,9 @@
     "baseUrl": ".",
     "module": "commonjs",
     "paths": {
+      /*
+        Add the aliases on _moduleAliases, on package.json, as well
+      */
       "@base/*": ["src/lib/modules/*"],
       "@config/*": ["src/config/*"]
     }
