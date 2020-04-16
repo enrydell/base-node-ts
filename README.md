@@ -19,3 +19,5 @@ Rever todas as chamadas de ObjectId(). Talvez eu não precise mais de algumas, j
 
 Acredito que eu não precise setar os relacionamentos como _id ou _ids, acho que posso deixar como Id ou Ids,
 já que não preciso separar o atributo em momento algum
+
+Construir umas documentação para explicar como algumas coisas nesse framework funcionam
