@@ -62,8 +62,8 @@ async function createValidations(db) {
     });
 
     let promises = [];
-    for await (let object of models) {
-      for await (let key of Object.keys(object)) {
+    for (let object of models) {
+      for (let key of Object.keys(object)) {
         indexes[key] = [];
         const importedClass = require(object[key])
         let properties = {};
