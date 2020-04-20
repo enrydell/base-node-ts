@@ -1,4 +1,4 @@
-const { logs } = require("./logs");
+const { logs } = require("../logs");
 const { createHmac } = require('crypto');
 
 /**

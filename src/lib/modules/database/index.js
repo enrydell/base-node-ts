@@ -1,16 +1,16 @@
 const { MongoClient, ObjectId } = require('mongodb');
-const packageJson = require('../../../package.json');
+const packageJson = require('../../../../package.json');
 const { readdirSync } = require("fs");
 const { join } = require("path");
-const { logs } = require('./logs');
-const { isObjectEmpty, stringToISOStringDate } = require('./helpers');
+const { logs } = require('../logs');
+const { isObjectEmpty, stringToISOStringDate } = require('../helpers');
 
 let db, dbName, isConsole, url = '', indexes = {};
 
 const loadedClasses = {};
 
 const models = [];
-const modelsDirectory = join(__dirname, `../../app/models`);
+const modelsDirectory = join(__dirname, `../../../app/models`);
 
 function isRunningOnConsole() {
   return isConsole;
@@ -34,11 +34,6 @@ async function attachValidations(key, schema) {
         db.createCollection(key.toString(), {
           'validator': { 
             $jsonSchema: schema
-            // '$or': [
-            //   { 'phone': { '$type': "string" } },
-            //   { 'email': { '$regex': /@mongodb\.com$/ } },
-            //   { 'status': { '$in': [ "Unknown", "Incomplete" ] } }
-            // ]
           }
         }, function(err, results) {
           if (err) console.log(err);
@@ -126,13 +121,11 @@ async function createValidations(db) {
                   for (const relation of model.schema.relationships) {
                     if (relation.oneToOne) {
                       if (relation.required) {
-                        // properties[`${relation.model.toLowerCase()}_id`] = { bsonType: 'objectId' };
                         properties[`${relation.model.toLowerCase()}_id`] = { bsonType: 'string' };
                         required.push(`${relation.model.toLowerCase()}_id`);
                       }
                     } else {
                       if (relation.required) {
-                        // properties[`${relation.model.toLowerCase()}_ids`] = { bsonType: ['objectId'] };
                         properties[`${relation.model.toLowerCase()}_ids`] = { bsonType: ['string'] };
                         required.push(`${relation.model.toLowerCase()}_ids`);
                       }
@@ -141,7 +134,6 @@ async function createValidations(db) {
                   break;
                 case 'belongsTo':
                   for (const belongging of model.schema.belongsTo) {
-                    // properties[`${belongging.toLowerCase()}_id`] = { bsonType: 'objectId' };
                     properties[`${belongging.toLowerCase()}_id`] = { bsonType: 'string' };
                     let requestedModel = models.filter(model => model[belongging])[0];
                     let requestedModelRelations = (require(requestedModel[belongging]))[belongging].schema.relationships;

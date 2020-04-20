@@ -1,5 +1,5 @@
-const { loadControllers } = require("./controllers_loader");
-const { loadMiddlewares } = require('./middlewares_loader');
+const { loadControllers } = require("../controllers_loader");
+const { loadMiddlewares } = require('../middlewares_loader');
 
 const loadedControllers = loadControllers();
 const loadedMiddlewares = loadMiddlewares();

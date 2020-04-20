@@ -7,7 +7,7 @@ const capitalize = s => {
 };
 
 const middlewares = {};
-const middlewaresDirectory = join(__dirname, `../../app/middlewares`);
+const middlewaresDirectory = join(__dirname, `../../../app/middlewares`);
 
 exports.loadMiddlewares = function() {
   const files = readdirSync(middlewaresDirectory);

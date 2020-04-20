@@ -1,8 +1,8 @@
 const { parse } = require("url");
 const { StringDecoder } = require("string_decoder");
-const { router } = require("./router");
-const { logs } = require("./logs");
-const { hash, status, json, isObjectEmpty } = require("./helpers");
+const { router } = require("../router");
+const { logs } = require("../logs");
+const { hash, status, json, isObjectEmpty } = require("../helpers");
 
 function hashAllPasswords(json) {
   for (const key in json) {
@@ -75,6 +75,8 @@ exports.processRequest = async function(req, res) {
     for (const param in params) {
       if (param == '_method' && method == 'POST') method = params[param].toUpperCase();
     }
+
+    delete params['_method'];
 
     hashAllPasswords(params);
 

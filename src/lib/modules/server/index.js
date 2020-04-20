@@ -1,7 +1,7 @@
 const { createServer, IncomingMessage, ServerResponse } = require("http");
-const { processRequest } = require('./request_processer');
+const { processRequest } = require('../request_processer');
 const { environment } = require('@config/environments');
-const { logs } = require('./logs');
+const { logs } = require('../logs');
 
 exports.Server = class Server {
   static create() {
