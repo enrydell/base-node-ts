@@ -29,10 +29,10 @@ async function startConsole() {
     })
   })
 
-  const { birthtime } = fileSystem.statSync(path.join(__dirname, 'lib/.node_repl_history'));
+  const { birthtime } = fileSystem.statSync(path.join(__dirname, 'lib/.console_history'));
   const now = new Date();
 
-  const historyFile = path.join(__dirname, 'lib/.node_repl_history');
+  const historyFile = path.join(__dirname, 'lib/.console_history');
   let history = fileSystem.readFileSync(historyFile);
 
   // 3600000 milliseconds = 1 hour
