@@ -5,11 +5,16 @@ const { Address } = require('../models/address');
 const { Phone } = require('../models/phone');
 
 exports.UserController = class UserController {
-  constructor() {
-    this.beforeAction = {
-      'checkLogged': ['new'],
-      'setPermission': ['new']
-    }
+  // constructor() {
+  //   this.beforeAction = {
+  //     'checkLogged': ['new'],
+  //     'setPermission': ['new']
+  //   }
+  // }
+
+  beforeAction = {
+    'checkLogged': ['new'],
+    'setPermission': ['new']
   }
 
   async index(req, res) {
@@ -36,8 +41,8 @@ exports.UserController = class UserController {
     //   street: 'Av. José Maria da Silva Paranhos',
     //   number: 205
     // });
-    // const address = (await Address.where({ id: '5e94ed1e791b1917ba848381' }))[0];
-    // u.address_id = address.id.toString();
+    // const address = (await Address.where({ id: '5eb3520f77c57543f061d40a' }))[0];
+    // u.addressId = address.id;
     // address.user_id = u.id;
     // console.log(u)
 

@@ -4,13 +4,13 @@ const { router } = require("../router");
 const { logs } = require("../logs");
 const { hash, status, json, isObjectEmpty } = require("../helpers");
 
-function hashAllPasswords(json) {
+async function hashAllPasswords(json) {
   for (const key in json) {
     if (key.toString().includes('password')) {
       json['unhashedPassword'] = json[key];
-      json['password'] = hash(json[key]);
+      json['password'] = await hash(json[key]);
     } else if (typeof(json[key]) == 'object') {
-      hashAllPasswords(json[key]);
+      await hashAllPasswords(json[key]);
     };
   }
 };
@@ -69,7 +69,7 @@ exports.processRequest = async function(req, res) {
     };
 
     /**
-     *  Check if there's any _method param to updated the
+     *  Check if there's any _method param to update the
      *  HTTP Method of the request
      */
     for (const param in params) {
@@ -78,7 +78,11 @@ exports.processRequest = async function(req, res) {
 
     delete params['_method'];
 
-    hashAllPasswords(params);
+    /**
+     * The Helper.isValid method takes a plain text string and a hash to check if the string is valid against the hash,
+     * so it is no longer needed to hash them in advance
+     */
+    // await hashAllPasswords(params);
 
     // Build the Data object to send to the controller
     const data = {

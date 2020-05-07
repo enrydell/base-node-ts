@@ -4,7 +4,7 @@ const { environment } = require('@config/environments');
 const { logs } = require('../logs');
 
 exports.Server = class Server {
-  static create() {
+  static init() {
     createServer((req, res) => {
 
       // Main function that process all requests

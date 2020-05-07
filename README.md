@@ -13,11 +13,10 @@ Ver tipos de autenticação, tem uma lista no postman numa request, ta em Author
 
 Pôr um chat, conversa em tempo real.
 
-Ver como ficarão os one-to-many e many-to-many. One-to-one já tá funcionando. Não to conseguindo salvar um Endereço sem um Telefone, ou algo assim, aparentemente, ver pq.
+Ver como ficarão os one-to-many e many-to-many. One-to-one já tá funcionando.
 
-Rever todas as chamadas de ObjectId(). Talvez eu não precise mais de algumas, já que uma parte dos relacionamentos estão sendo salvos como strings apenas.
+Falta terminar a documentação do database e fazer a do controllers_loader.
 
-Acredito que eu não precise setar os relacionamentos como _id ou _ids, acho que posso deixar como Id ou Ids,
-já que não preciso separar o atributo em momento algum
+Tirar os params e urlParams de dentro do req.data.
 
-Falta terminar a documentação do database e fazer a do controllers_loader
+Ver uma outra forma de gerar o token, não to seguro que a função que tenho vai gerar um único sempre.

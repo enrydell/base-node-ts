@@ -1,5 +1,6 @@
 const { logs } = require("../logs");
 const { createHmac } = require('crypto');
+const bcrypt = require('bcrypt');
 
 /**
  * Some functions to extend objects funcionalities
@@ -32,9 +33,17 @@ function json(body = {}) {
   };
 };
 
-function hash(value) {
-  const secret = 'ThisIsAGiantVeryLongSecretToUseOnHashing'
-  return createHmac('sha256', secret).update(value).digest('hex');
+// function hashDeprecated(value) {
+//   const secret = 'ThisIsAGiantVeryLongSecretToUseOnHashing';
+//   return createHmac('sha256', secret).update(value).digest('hex');
+// }
+
+async function hash(value) {
+  return await bcrypt.hash(value, 8);
+}
+
+async function isValid(plainText, hash) {
+  return await bcrypt.compare(plainText, hash);
 }
 
 function generateToken() {
@@ -57,5 +66,6 @@ module.exports = {
   hash,
   generateToken,
   isObjectEmpty,
-  stringToISOStringDate
+  stringToISOStringDate,
+  isValid
 }

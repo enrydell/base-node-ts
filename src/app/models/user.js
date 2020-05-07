@@ -28,6 +28,7 @@ exports.User = Model('User', {
       model: 'Address',
       embeddable: false,
       oneToOne: true,
+      dependentDestroy: true,
       // required: true
     },
     {

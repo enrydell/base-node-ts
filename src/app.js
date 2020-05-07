@@ -5,7 +5,7 @@ const { routes } = require("./modules");
 const { dbConnect } = require('@base/database');
 const { db } = require('@config/db');
 
-const server = Server.create();
+const server = Server.init();
 server.include(routes)
 
 dbConnect(db.url)
