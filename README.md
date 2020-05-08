@@ -20,3 +20,7 @@ Falta terminar a documentação do database e fazer a do controllers_loader.
 Tirar os params e urlParams de dentro do req.data.
 
 Ver uma outra forma de gerar o token, não to seguro que a função que tenho vai gerar um único sempre.
+
+Ver uma forma de salvar "preAction" e "afterAction" para rodar uma rotina antes de salvar ou atualizar um model no banco.
+
+Ver uma forma de dividir as rotas em mais de um arquivo, assim como é no Django.
