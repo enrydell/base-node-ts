@@ -17,10 +17,8 @@ Ver como ficarão os one-to-many e many-to-many. One-to-one já tá funcionando.
 
 Falta terminar a documentação do database e fazer a do controllers_loader.
 
-Tirar os params e urlParams de dentro do req.data.
-
 Ver uma outra forma de gerar o token, não to seguro que a função que tenho vai gerar um único sempre.
 
-Ver uma forma de salvar "preAction" e "afterAction" para rodar uma rotina antes de salvar ou atualizar um model no banco.
-
 Checar se, dentro dos then/catch, os resolve/reject funcionam como esperado.
+
+Passar as validações do modelo pelo objeto antes de salvar, diminuindo os erros deixados para o banco e entregando mensagens de erro mais eficientes.

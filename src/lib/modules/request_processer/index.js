@@ -91,15 +91,17 @@ exports.processRequest = async function(req, res) {
       method,
       origin,
       headers,
-      path,
-      params
+      path
     };
 
     // Add the parsed infos of the request to the request
     req.data = data;
 
     // Add the object that will hold URL Params
-    req.data.urlParams = {};
+    req.urlParams = {};
+
+    // Append the params object
+    req.params = params;
 
     // Logs the request that is been received
     logs.entryRequest(data);

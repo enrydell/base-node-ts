@@ -1,4 +1,6 @@
 const { Model } = require('@base/database');
+const { hash } = require('@base/helpers');
+const { Address } = require('./address');
 
 const User = Model('User', {
   name: String,
@@ -22,7 +24,9 @@ const User = Model('User', {
     type: Boolean,
     default: true
   },
-  
+  password: String,
+  email: String,
+
   relationships: [
     {
       model: 'Address',
@@ -36,14 +40,40 @@ const User = Model('User', {
       embeddable: false,
       oneToMany: true
     }
-  ],
+  ]
+},
+{
+  cpf: function() {
+    return new Promise((resolve, reject) => {
+      if (this.cpf.length == 14) return resolve();
+      else return reject();
+    })
+  },
+  hashPassword: function() {
+    return new Promise(async (resolve, reject) => {
+      this.password = await hash(this.password).catch(err => reject(err));
+      resolve();
+    });
+  }
 });
 
-User.validations = {
-  cpf: (value) => {
-    if (value.length == 14) return true;
-    else return false;
+User.prototype.map = async function() {
+  return {
+    id: this.id,
+    name: this.name,
+    cpf: this.cpf,
+    birthDate: this.birthDate,
+    income: this.income,
+    active: this.active,
+    email: this.email,
+    password: this.password,
+    address: this.addressId ? await Address.findById(this.addressId) : {},
+    phones: []
   }
+}
+
+User.mapUsers = async function(array) { 
+  return Promise.all(array.map(item => item.map()));
 }
 
 exports.User = User;

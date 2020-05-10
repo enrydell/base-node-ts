@@ -152,12 +152,12 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
       if (!needsToParse) {
 
         // Attach the URL param to the URL params attribute
-        req.data.urlParams[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
+        req.urlParams[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
 
       } else {
         const param = new Object();
         param[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
-        req.data.urlParams = param;
+        req.urlParams = param;
       };
     };
     return true;

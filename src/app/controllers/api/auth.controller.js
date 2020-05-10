@@ -2,9 +2,9 @@ const { hash, generateToken, isValid } = require('@base/helpers');
 
 exports.AuthController = class AuthController {
   async login(req, res) {
-    if (await isValid(req.data.params.password, '$2b$08$N4vgaBkukiEjHYZrmomhru68j3A9GhqA545UW5lNfT0JtB7R6GUM2')) {
+    if (await isValid(req.params.password, '$2b$08$N4vgaBkukiEjHYZrmomhru68j3A9GhqA545UW5lNfT0JtB7R6GUM2')) {
       const token = generateToken();
-      return res.json({ token, password: await hash(req.data.params.password) });
+      return res.json({ token, password: await hash(req.params.password) });
     } else {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
