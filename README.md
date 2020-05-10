@@ -23,4 +23,4 @@ Ver uma outra forma de gerar o token, não to seguro que a função que tenho va
 
 Ver uma forma de salvar "preAction" e "afterAction" para rodar uma rotina antes de salvar ou atualizar um model no banco.
 
-Ver uma forma de dividir as rotas em mais de um arquivo, assim como é no Django.
+Checar se, dentro dos then/catch, os resolve/reject funcionam como esperado.

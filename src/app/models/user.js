@@ -1,6 +1,6 @@
 const { Model } = require('@base/database');
 
-exports.User = Model('User', {
+const User = Model('User', {
   name: String,
   cpf: {
     type: String,
@@ -11,12 +11,12 @@ exports.User = Model('User', {
     type: Date,
     default: '29/12/1996'
   },
-  year: {
-    type: Number,
-    minimum: 2017,
-    maximum: 2030,
-    required: true
-  },
+  // year: {
+  //   type: Number,
+  //   minimum: 2017,
+  //   maximum: 2030,
+  //   required: true
+  // },
   income: Number,
   active: {
     type: Boolean,
@@ -37,11 +37,13 @@ exports.User = Model('User', {
       oneToMany: true
     }
   ],
-  
-  validations: {
-    cpf: (value) => {
-      if (value.length == 14) return true;
-      else return false;
-    }
-  }
 });
+
+User.validations = {
+  cpf: (value) => {
+    if (value.length == 14) return true;
+    else return false;
+  }
+}
+
+exports.User = User;

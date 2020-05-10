@@ -1,12 +1,13 @@
 require('module-alias/register');
 
 const { Server } = require('@base/server');
-const { routes } = require("./modules");
+const { apiRoutes, webRoutes } = require("./modules");
 const { dbConnect } = require('@base/database');
 const { db } = require('@config/db');
 
 const server = Server.init();
-server.include(routes)
+server.include(apiRoutes);
+server.include(webRoutes);
 
 dbConnect(db.url)
   .catch(err => {

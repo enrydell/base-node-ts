@@ -1,8 +1,8 @@
 const { requests } = require('@base/requests');
 const { stringToISOStringDate } = require('@base/helpers');
-const { User } = require('../models/user');
-const { Address } = require('../models/address');
-const { Phone } = require('../models/phone');
+const { User } = require('../../models/user');
+const { Address } = require('../../models/address');
+const { Phone } = require('../../models/phone');
 
 exports.UserController = class UserController {
   // constructor() {
@@ -41,20 +41,20 @@ exports.UserController = class UserController {
     //   street: 'Av. José Maria da Silva Paranhos',
     //   number: 205
     // });
-    // const address = (await Address.where({ id: '5eb3520f77c57543f061d40a' }))[0];
-    // u.addressId = address.id;
-    // address.user_id = u.id;
+    const address = (await Address.where({ id: '5eb3528d77c57543f061d412' }))[0];
+    u.addressId = address.id.toString();
+    // address.userId = u.id;
     // console.log(u)
 
     // const phone = new Phone({
     //   phone: '(11) 9 9935-7345'
     // });
-    // address.phone_id = phone.id
+    // address.phoneId = phone.id
     // console.log(phone);
     try {
       // await address.save();
       await u.save();
-      // await address.update({ user_id: u.id });
+      // await address.update({ userId: u.id });
       // await phone.save();
       res.json(u);
     } catch(e) {

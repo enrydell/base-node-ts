@@ -23,8 +23,14 @@ function addRoute(type, endpoint, controller) {
         if (typeof(controller) == 'string') {
           const requestedController = controller.split('.')[0];
           const requestedAction = controller.split('.')[1];
-          if (loadedControllers[requestedController]) {
-            const requestedEndpoint = new (await require(`${loadedControllers[requestedController]}`))[requestedController]();
+          let requestedControllerFile = loadedControllers[requestedController];
+          for(const key in loadedControllers) {
+            if(endpoint.indexOf(key.toLowerCase()) > -1) {
+              requestedControllerFile = loadedControllers[key][requestedController];
+            }
+          }
+          if (requestedControllerFile) {
+            const requestedEndpoint = new (await require(`${requestedControllerFile}`))[requestedController]();
             if (requestedEndpoint && requestedEndpoint.beforeAction) {
               for (const key in requestedEndpoint.beforeAction) {
                 for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
