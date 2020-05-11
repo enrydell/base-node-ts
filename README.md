@@ -13,7 +13,8 @@ Ver tipos de autenticação, tem uma lista no postman numa request, ta em Author
 
 Pôr um chat, conversa em tempo real.
 
-Ver como ficarão os one-to-many e many-to-many. One-to-one já tá funcionando.
+Ver como ficarão os one-to-many, many-to-many e one-to-one. Rever um pouco o módulo do banco de dados, não tá
+100% ainda. Pesquisar o que são os indexes do MongoDB.
 
 Falta terminar a documentação do database e fazer a do controllers_loader.
 

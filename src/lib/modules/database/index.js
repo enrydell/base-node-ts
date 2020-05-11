@@ -59,122 +59,123 @@ async function createValidations(db) {
     let promises = [];
     for (let object of models) {
       for (let key of Object.keys(object)) {
-        indexes[key] = [];
+        // indexes[key] = [];
+        // indexes[key].push('id');
         const importedClass = require(object[key]);
-        let modelSchema = {};
-        let properties = {};
-        let required = [];
+        // let modelSchema = {};
+        // let properties = {};
+        // let required = [];
         const model = importedClass[key];
-        for (let schemaKey of Object.keys(model.schema)) {
-          if (schemaKey != 'handlers') {
-            const newPropertie = {};
-            if (
-              schemaKey != 'relationships' &&
-              schemaKey != 'belongsTo'
-            ) {
-              newPropertie[schemaKey] = {};
-              if (typeof(model.schema[schemaKey]) == 'object') {
-                if (model.schema[schemaKey].unique) {
-                  indexes[key].push(schemaKey)
-                }
-                if (new model.schema[schemaKey].type() instanceof Date) {
-                  newPropertie[schemaKey].bsonType = 'date';
-                } else {
-                  const type = model.schema[schemaKey].type().constructor.name.toLowerCase()
-                  switch (type) {
-                    case 'number':
-                      newPropertie[schemaKey].type = 'number';
-                      break;
-                    case 'boolean':
-                      newPropertie[schemaKey].bsonType = 'bool';
-                      break;
-                    default:
-                      newPropertie[schemaKey].bsonType = type
-                  }
-                }
-                for (let key in model.schema[schemaKey]) {
-                  if (key !== 'type' &&
-                      key !== 'default' &&
-                      key !== 'required') {
-                    newPropertie[schemaKey][key] = model.schema[schemaKey][key];
-                  }
-                }
-                if (model.schema[schemaKey].required) required.push(schemaKey);
-              } else if (new model.schema[schemaKey]() instanceof Date) {
-                newPropertie[schemaKey].bsonType = 'date';
-              } else {
-                const type = model.schema[schemaKey]().constructor.name.toLowerCase()
-                switch (type) {
-                  case 'number':
-                    newPropertie[schemaKey].type = 'number';
-                    break;
-                  case 'boolean':
-                    newPropertie[schemaKey].bsonType = 'bool';
-                    break;
-                  default:
-                    newPropertie[schemaKey].bsonType = type
-                }
-              }
-              properties[schemaKey] = newPropertie[schemaKey];
-            } else {
-              switch (schemaKey) {
-                case 'relationships':
-                  for (const relation of model.schema.relationships) {
-                    if (relation.oneToOne) {
-                      properties[`${relation.model.toLowerCase()}Id`] = { bsonType: 'string' };
-                      if (relation.required) {
-                        required.push(`${relation.model.toLowerCase()}Id`);
-                      }
-                    } else {
-                      // properties[`${relation.model.toLowerCase()}Ids`] = { bsonType: ['string'] };
-                      properties[`${relation.model.toLowerCase()}Ids`] = { 
-                        bsonType: 'array',
-                        uniqueItems: true,
-                        additionalProperties: false,
-                        items: {
-                          bsonType: 'string'
-                        }
-                      };
-                      if (relation.required) {
-                        required.push(`${relation.model.toLowerCase()}Ids`);
-                      }
-                    }
-                  }
-                  break;
-                case 'belongsTo':
-                  for (const belongging of model.schema.belongsTo) {
-                    properties[`${belongging.toLowerCase()}Id`] = { bsonType: 'string' };
-                    let requestedModel = models.filter(model => model[belongging])[0];
-                    let requestedModelRelations = (require(requestedModel[belongging]))[belongging].schema.relationships;
-                    if (
-                      loadedClasses[belongging] &&
-                      loadedClasses[belongging].schema.relationships.filter(relation => relation.model == model.class).length != 0 &&
-                      loadedClasses[belongging].schema.relationships.filter(relation => relation.model == model.class)[0].required
-                    ) required.push(`${belongging.toLowerCase()}Id`);
-                    else if (
-                      requestedModelRelations.filter(relation => relation.model == model.class).length != 0 &&
-                      requestedModelRelations.filter(relation => relation.model == model.class).required
-                    ) required.push(`${belongging.toLowerCase()}Id`);
-                  }
-                  break;
-              }
-            }
-          }
-          // if (Object.keys(model.schema).indexOf(schemaKey) == Object.keys(model.schema).length - 1) {
-          // }
-        }
-        properties['id'] = { bsonType: 'objectId' };
-        properties['_id'] = { bsonType: 'objectId' };
-        properties['createdAt'] = { bsonType: 'date' };
-        properties['updatedAt'] = { bsonType: 'date' };
-        indexes[key].push('id');
-        modelSchema = {
-          bsonType: "object",
-          additionalProperties: false,
-          required,
-          properties,
-        };
-        promises.push(attachValidations(key, modelSchema));
+        // for (let schemaKey of Object.keys(model.schema)) {
+        //   if (schemaKey != 'handlers') {
+        //     const newPropertie = {};
+        //     if (
+        //       schemaKey != 'relationships' &&
+        //       schemaKey != 'belongsTo'
+        //     ) {
+        //       newPropertie[schemaKey] = {};
+        //       if (typeof(model.schema[schemaKey]) == 'object') {
+        //         if (model.schema[schemaKey].unique) {
+        //           indexes[key].push(schemaKey)
+        //         }
+        //         if (new model.schema[schemaKey].type() instanceof Date) {
+        //           newPropertie[schemaKey].bsonType = 'date';
+        //         } else {
+        //           const type = model.schema[schemaKey].type().constructor.name.toLowerCase()
+        //           switch (type) {
+        //             case 'number':
+        //               newPropertie[schemaKey].type = 'number';
+        //               break;
+        //             case 'boolean':
+        //               newPropertie[schemaKey].bsonType = 'bool';
+        //               break;
+        //             default:
+        //               newPropertie[schemaKey].bsonType = type
+        //           }
+        //         }
+        //         for (let key in model.schema[schemaKey]) {
+        //           if (key !== 'type' &&
+        //               key !== 'default' &&
+        //               key !== 'required') {
+        //             newPropertie[schemaKey][key] = model.schema[schemaKey][key];
+        //           }
+        //         }
+        //         if (model.schema[schemaKey].required) required.push(schemaKey);
+        //       } else if (new model.schema[schemaKey]() instanceof Date) {
+        //         newPropertie[schemaKey].bsonType = 'date';
+        //       } else {
+        //         const type = model.schema[schemaKey]().constructor.name.toLowerCase()
+        //         switch (type) {
+        //           case 'number':
+        //             newPropertie[schemaKey].type = 'number';
+        //             break;
+        //           case 'boolean':
+        //             newPropertie[schemaKey].bsonType = 'bool';
+        //             break;
+        //           default:
+        //             newPropertie[schemaKey].bsonType = type
+        //         }
+        //       }
+        //       properties[schemaKey] = newPropertie[schemaKey];
+        //     } else {
+        //       switch (schemaKey) {
+        //         case 'relationships':
+        //           for (const relation of model.schema.relationships) {
+        //             if (relation.oneToOne) {
+        //               properties[`${relation.model.toLowerCase()}Id`] = { bsonType: 'string' };
+        //               if (relation.required) {
+        //                 required.push(`${relation.model.toLowerCase()}Id`);
+        //               }
+        //             } else {
+        //               // properties[`${relation.model.toLowerCase()}Ids`] = { bsonType: ['string'] };
+        //               properties[`${relation.model.toLowerCase()}Ids`] = { 
+        //                 bsonType: 'array',
+        //                 uniqueItems: true,
+        //                 additionalProperties: false,
+        //                 items: {
+        //                   bsonType: 'string'
+        //                 }
+        //               };
+        //               if (relation.required) {
+        //                 required.push(`${relation.model.toLowerCase()}Ids`);
+        //               }
+        //             }
+        //           }
+        //           break;
+        //         case 'belongsTo':
+        //           for (const belongging of model.schema.belongsTo) {
+        //             properties[`${belongging.toLowerCase()}Id`] = { bsonType: 'string' };
+        //             let requestedModel = models.filter(model => model[belongging])[0];
+        //             let requestedModelRelations = (require(requestedModel[belongging]))[belongging].schema.relationships;
+        //             if (
+        //               loadedClasses[belongging] &&
+        //               loadedClasses[belongging].schema.relationships.filter(relation => relation.model == model.class).length != 0 &&
+        //               loadedClasses[belongging].schema.relationships.filter(relation => relation.model == model.class)[0].required
+        //             ) required.push(`${belongging.toLowerCase()}Id`);
+        //             else if (
+        //               requestedModelRelations.filter(relation => relation.model == model.class).length != 0 &&
+        //               requestedModelRelations.filter(relation => relation.model == model.class).required
+        //             ) required.push(`${belongging.toLowerCase()}Id`);
+        //           }
+        //           break;
+        //       }
+        //     }
+        //   }
+        //   // if (Object.keys(model.schema).indexOf(schemaKey) == Object.keys(model.schema).length - 1) {
+        //   // }
+        // }
+        // properties['id'] = { bsonType: 'objectId' };
+        // properties['_id'] = { bsonType: 'objectId' };
+        // properties['createdAt'] = { bsonType: 'date' };
+        // properties['updatedAt'] = { bsonType: 'date' };
+        // indexes[key].push('id');
+        // modelSchema = {
+        //   bsonType: "object",
+        //   additionalProperties: false,
+        //   required,
+        //   properties,
+        // };
+        promises.push(attachValidations(key, model.schema.jsonSchema));
       }
     }
     Promise.all(promises).then(() => {
@@ -232,7 +233,7 @@ function updateItself(oldMe, newMe) {
 
 function updateAllOneToOneBelongsToReferences(object) {
   return new Promise(async resolve => {
-    for (const relation of loadedClasses[object.class].schema.belongsTo) {
+    for (const relation of loadedClasses[object.class].schema.modelSchema.belongsTo) {
       if (object[`${relation.toLowerCase()}Id`]) {
         const relationship = loadedClasses[relation].schema.relationships.filter(rel => rel.model == object.class);
         if (relationship.length == 1 && relationship[0].oneToOne) {
@@ -253,7 +254,7 @@ function updateAllOneToOneBelongsToReferences(object) {
 
 function updateItsOneToOneRelationBelongsTo(object) {
   return new Promise(async (resolve, reject) => {
-    for (const relation of loadedClasses[object.class].schema.relationships) {
+    for (const relation of loadedClasses[object.class].schema.modelSchema.relationships) {
       if (relation.oneToOne) {
         let result = [];
         if (object[`${relation.model.toLowerCase()}Id`]) {
@@ -269,6 +270,19 @@ function updateItsOneToOneRelationBelongsTo(object) {
   });
 }
 
+function runBeforeSaveHooks(object, hooks) {
+  return new Promise(async (resolve, reject) => {
+    for(let handlersFunc of hooks) {
+      try {
+        await handlersFunc.bind(object)();
+      } catch(err) {
+        reject(err);
+      }
+    }
+    resolve();
+  });
+}
+
 const mongoStaticsMethods = {
   create: function(object, runValidations = true) {
     return new Promise(async (resolve, reject) => {
@@ -278,12 +292,12 @@ const mongoStaticsMethods = {
        * Convert date strings to type Date
        */
       for (let attribute in { ...object }) {
-        if (loadedClasses[this.class].schema[attribute]) {
+        if (loadedClasses[this.class].schema.modelSchema[attribute]) {
           if (!(object[attribute] instanceof Date)) {
-            if (typeof(loadedClasses[object.class].schema[attribute]) == 'object') {
-              if (new loadedClasses[object.class].schema[attribute].type() instanceof Date) object[attribute] = new Date(stringToISOStringDate(object[attribute]));
+            if (typeof(loadedClasses[object.class].schema.modelSchema[attribute]) == 'object') {
+              if (new loadedClasses[object.class].schema.modelSchema[attribute].type() instanceof Date) object[attribute] = new Date(stringToISOStringDate(object[attribute]));
             } else {
-              if (new loadedClasses[object.class].schema[attribute]() instanceof Date) object[attribute] = new Date(stringToISOStringDate(object[attribute]));
+              if (new loadedClasses[object.class].schema.modelSchema[attribute]() instanceof Date) object[attribute] = new Date(stringToISOStringDate(object[attribute]));
             }
           }
         }
@@ -305,13 +319,18 @@ const mongoStaticsMethods = {
       // }
 
       /**
-       * Model handlers, used to validate something or change a value
+       * Model before save hooks, used to validate something or change a value
        * before saving
        */
-      if(object.handlers) {
-        for(let handlersFunc in object.handlers) {
-          await object.handlers[handlersFunc].bind(object)().catch(err => reject(err));
-        }
+      if(loadedClasses[object.class].schema.beforeSaveHooks.length > 0) {
+        await runBeforeSaveHooks(object, loadedClasses[object.class].schema.beforeSaveHooks);
+        // for(let handlersFunc of loadedClasses[object.class].schema.modelSchema.beforeSaveHooks) {
+        //   try {
+        //     await handlersFunc.bind(object)();
+        //   } catch(err) {
+        //     reject(err);
+        //   }
+        // }
       }
 
       stablishConnection().then(async client => {
@@ -338,7 +357,7 @@ const mongoStaticsMethods = {
                   return reject({name: err.name, message: err.errmsg});
                 }
 
-                if (loadedClasses[object.class].schema.relationships) {
+                if (loadedClasses[object.class].schema.modelSchema.relationships) {
                   await updateItsOneToOneRelationBelongsTo(object).catch(err => reject(err));
                 }
 
@@ -356,8 +375,8 @@ const mongoStaticsMethods = {
   },
   delete: function(object) {
     return new Promise(async (resolve, reject) => {
-      if (loadedClasses[object.class].schema.relationships) {
-        for (const relation of loadedClasses[object.class].schema.relationships) {
+      if (loadedClasses[object.class].schema.modelSchema.relationships) {
+        for (const relation of loadedClasses[object.class].schema.modelSchema.relationships) {
           if (relation.oneToOne && relation.dependentDestroy) {
             let result = [];
             if (object[`${relation.model.toLowerCase()}Id`]) {
@@ -529,13 +548,18 @@ const mongoObjectMethods = {
       // }
 
       /**
-       * Model handlers, used to validate something or change a value
+       * Model before save hooks, used to validate something or change a value
        * before saving
        */
-      if(this.handlers) {
-        for(let handlersFunc in this.handlers) {
-          await this.handlers[handlersFunc].bind(this)().catch(err => reject(err));
-        }
+      if(loadedClasses[this.class].schema.beforeSaveHooks.length > 0) {
+        await runBeforeSaveHooks(this, loadedClasses[this.class].schema.beforeSaveHooks);
+        // for(let handlersFunc of loadedClasses[object.class].schema.modelSchema.beforeSaveHooks) {
+        //   try {
+        //     await handlersFunc.bind(object)();
+        //   } catch(err) {
+        //     reject(err);
+        //   }
+        // }
       }
 
       stablishConnection().then(client => {
@@ -546,12 +570,12 @@ const mongoObjectMethods = {
          * Convert date strings to type Date
          */
         for (let attribute in { ...updated }) {
-          if (loadedClasses[this.class].schema[attribute]) {
+          if (loadedClasses[this.class].schema.modelSchema[attribute]) {
             if (!(updated[attribute] instanceof Date)) {
-              if (typeof(loadedClasses[this.class].schema[attribute]) == 'object') {
-                if (new loadedClasses[this.class].schema[attribute].type() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
+              if (typeof(loadedClasses[this.class].schema.modelSchema[attribute]) == 'object') {
+                if (new loadedClasses[this.class].schema.modelSchema[attribute].type() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
               } else {
-                if (new loadedClasses[this.class].schema[attribute]() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
+                if (new loadedClasses[this.class].schema.modelSchema[attribute]() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
               }
             }
           }
@@ -574,11 +598,11 @@ const mongoObjectMethods = {
 
             const updatedObj = new loadedClasses[this.class]({ ...this, ...updated });
 
-            if (loadedClasses[this.class].schema.belongsTo) {
+            if (loadedClasses[this.class].schema.modelSchema.belongsTo) {
               await updateAllOneToOneBelongsToReferences(updatedObj).catch(err => reject(err));
             }
 
-            if (loadedClasses[this.class].schema.relationships) {
+            if (loadedClasses[this.class].schema.modelSchema.relationships) {
               await updateItsOneToOneRelationBelongsTo(updatedObj).catch(err => reject(err));
             }
 
@@ -631,26 +655,294 @@ const mongoObjectMethods = {
   },
 }
 
-exports.Model = function(modelName, model, handlers) {
-  const obj = {};
-  loadedClasses[modelName] = function(params) {
-    for (let attribute in { ...model }) {
+// exports.Model = function(modelName, model, handlers) {
+//   const obj = {};
+//   loadedClasses[modelName] = function(params) {
+//     for (let attribute in { ...model }) {
+//       if (
+//         !obj[attribute] &&
+//         attribute != 'belongsTo' &&
+//         attribute != 'relationships' &&
+//         attribute != 'handlers'
+//       ) {
+//         if (typeof(model[attribute]) == 'function') {
+//           this[attribute] = model[attribute]();
+//         } else if(typeof(model[attribute]) == 'object') {
+//           if (new model[attribute].type() instanceof Date) {
+//             this[attribute] = model[attribute].default ? new model[attribute].type(stringToISOStringDate(model[attribute].default)) : model[attribute].type();
+//           } else {
+//             this[attribute] = model[attribute].default ? model[attribute].default : model[attribute].type();
+//           }
+//         } else {
+//           this[attribute] = model[attribute];
+//         }
+//       }
+//     }
+
+//     /**
+//      * Append id
+//      */
+//     this.id = ObjectId();
+
+//     /**
+//      * Append model relations
+//      */
+//     if (model.relationships) {
+//       for (const relation of model.relationships) {
+//         if (!relation.embeddable) {
+
+//           /**
+//            * This might be useful on an embeddable scenario
+//            */
+//           // this[relation.model.toLowerCase()] = relation.oneToOne ? new loadedClasses[relation.model]() : [new loadedClasses[relation.model]()]
+
+//           if (relation.oneToOne) {
+//             this[`${relation.model.toLowerCase()}Id`] = '';
+  
+//           } else {
+//             this[`${relation.model.toLowerCase()}Ids`] = [];
+//           }
+//         }
+//       }
+//     }
+
+//     /**
+//      * Append belonggings
+//      */
+//     if (model.belongsTo) {
+//       for (const relation of model.belongsTo) {
+//         this[`${relation.toLowerCase()}Id`] = '';
+//       }
+//     }
+
+//     /**
+//      * Append some Mongo helpers
+//      */
+//     for (const attribute in { ...mongoObjectMethods }) {
+//       if (!obj[attribute]) {
+//         Object.defineProperty(this, attribute, {
+//           enumerable: false,
+//           configurable: false,
+//           writable: false,
+//           value: mongoObjectMethods[attribute]
+//         });
+//       }
+//     }
+
+//     /**
+//      * The constructor params
+//      * when instantiating the object
+//      */
+//     if (!params) params = {};
+//     for(const param in { ...params }) {
+//       if (param != "id") this[param] = params[param];
+//       else this[param] = ObjectId(params[param]);
+//     }
+
+//     /**
+//      * Append the model handlres
+//      */
+//     Object.defineProperty(this, 'handlers', {
+//       enumerable: false,
+//       configurable: false,
+//       writable: false,
+//       value: handlers
+//     });
+
+//     /**
+//      * Setting the object's class
+//      */
+//     Object.defineProperty(this, 'class', {
+//       enumerable: false,
+//       configurable: false,
+//       writable: false,
+//       value: modelName
+//     });
+//   }
+
+//   /**
+//    * Append the model validations
+//    */
+//   loadedClasses[modelName].validations = {};
+//   if (model.validations) {
+//     loadedClasses[modelName].validations = model.validations
+//   }
+
+//   /**
+//    * Append some Mongo helpers
+//    */
+//   for (const attribute in { ...mongoStaticsMethods }) {
+//     if (!obj[attribute]) {
+//       loadedClasses[modelName][attribute] = mongoStaticsMethods[attribute];
+//     }
+//   }
+
+//   /**
+//    * Add the class name
+//    */
+//   loadedClasses[modelName]['class'] = modelName;
+
+//   /**
+//    * Append the model schema
+//    */
+//   loadedClasses[modelName].schema = model;
+
+//   return loadedClasses[modelName];
+// }
+
+exports.Schema = function(schema) {
+  let properties = {};
+  let required = [];
+  for (let schemaKey of Object.keys(schema)) {
+    if (
+      schemaKey != 'prototype' &&
+      schemaKey != 'statics'
+    ) {
+      const newPropertie = {};
       if (
-        !obj[attribute] &&
+        schemaKey != 'relationships' &&
+        schemaKey != 'belongsTo'
+      ) {
+        newPropertie[schemaKey] = {};
+        if (typeof(schema[schemaKey]) == 'object') {
+          if (schema[schemaKey].unique) {
+            indexes[key].push(schemaKey)
+          }
+          if (new schema[schemaKey].type() instanceof Date) {
+            newPropertie[schemaKey].bsonType = 'date';
+          } else {
+            const type = schema[schemaKey].type().constructor.name.toLowerCase()
+            switch (type) {
+              case 'number':
+                newPropertie[schemaKey].type = 'number';
+                break;
+              case 'boolean':
+                newPropertie[schemaKey].bsonType = 'bool';
+                break;
+              default:
+                newPropertie[schemaKey].bsonType = type
+            }
+          }
+          for (let key in schema[schemaKey]) {
+            if (key !== 'type' &&
+                key !== 'default' &&
+                key !== 'required') {
+              newPropertie[schemaKey][key] = schema[schemaKey][key];
+            }
+          }
+          if (schema[schemaKey].required) required.push(schemaKey);
+        } else if (new schema[schemaKey]() instanceof Date) {
+          newPropertie[schemaKey].bsonType = 'date';
+        } else {
+          const type = schema[schemaKey]().constructor.name.toLowerCase()
+          switch (type) {
+            case 'number':
+              newPropertie[schemaKey].type = 'number';
+              break;
+            case 'boolean':
+              newPropertie[schemaKey].bsonType = 'bool';
+              break;
+            default:
+              newPropertie[schemaKey].bsonType = type
+          }
+        }
+        properties[schemaKey] = newPropertie[schemaKey];
+      } else {
+        switch (schemaKey) {
+          case 'relationships':
+            for (const relation of schema.relationships) {
+              if (relation.oneToOne) {
+                properties[`${relation.model.toLowerCase()}Id`] = { bsonType: 'string' };
+                if (relation.required) {
+                  required.push(`${relation.model.toLowerCase()}Id`);
+                }
+              } else {
+                // properties[`${relation.model.toLowerCase()}Ids`] = { bsonType: ['string'] };
+                properties[`${relation.model.toLowerCase()}Ids`] = { 
+                  bsonType: 'array',
+                  uniqueItems: true,
+                  additionalProperties: false,
+                  items: {
+                    bsonType: 'string'
+                  }
+                };
+                if (relation.required) {
+                  required.push(`${relation.model.toLowerCase()}Ids`);
+                }
+              }
+            }
+            break;
+          case 'belongsTo':
+            for (const belongging of schema.belongsTo) {
+              properties[`${belongging.toLowerCase()}Id`] = { bsonType: 'string' };
+              let requestedModel = models.filter(model => model[belongging])[0];
+              let requestedModelRelations = (require(requestedModel[belongging]))[belongging].schema.modelSchema.relationships;
+
+              // if (
+              //   loadedClasses[belongging] &&
+              //   loadedClasses[belongging].schema.modelSchema.relationships.filter(relation => relation.model == model.class).length != 0 &&
+              //   loadedClasses[belongging].schema.modelSchema.relationships.filter(relation => relation.model == model.class)[0].required
+              // ) required.push(`${belongging.toLowerCase()}Id`);
+              // else if (
+              //   requestedModelRelations.filter(relation => relation.model == model.class).length != 0 &&
+              //   requestedModelRelations.filter(relation => relation.model == model.class).required
+              // ) required.push(`${belongging.toLowerCase()}Id`);
+            }
+            break;
+        }
+      }
+    }
+    // if (Object.keys(schema).indexOf(schemaKey) == Object.keys(schema).length - 1) {
+    // }
+  }
+  properties['id'] = { bsonType: 'objectId' };
+  properties['_id'] = { bsonType: 'objectId' };
+  properties['createdAt'] = { bsonType: 'date' };
+  properties['updatedAt'] = { bsonType: 'date' };
+  jsonSchema = {
+    bsonType: "object",
+    additionalProperties: false,
+    required,
+    properties,
+  };
+
+  const beforeSaveHooks = [];
+  function beforeSave(callback) {
+    beforeSaveHooks.push(callback);
+  }
+
+  newSchema = {
+    prototype: {},
+    static: {},
+    beforeSave,
+    beforeSaveHooks,
+    modelSchema: schema,
+    jsonSchema
+  };
+
+  return newSchema;
+}
+
+exports.Model = function(modelName, schema) {
+  const modelStructure = schema.modelSchema;
+  loadedClasses[modelName] = function(params) {
+    for (let attribute in { ...modelStructure }) {
+      if (
         attribute != 'belongsTo' &&
         attribute != 'relationships' &&
-        attribute != 'handlers'
+        attribute != 'prototype' &&
+        attribute != 'static'
       ) {
-        if (typeof(model[attribute]) == 'function') {
-          this[attribute] = model[attribute]();
-        } else if(typeof(model[attribute]) == 'object') {
-          if (new model[attribute].type() instanceof Date) {
-            this[attribute] = model[attribute].default ? new model[attribute].type(stringToISOStringDate(model[attribute].default)) : model[attribute].type();
+        if (typeof(modelStructure[attribute]) == 'function') {
+          this[attribute] = modelStructure[attribute]();
+        } else if(typeof(modelStructure[attribute]) == 'object') {
+          if (new modelStructure[attribute].type() instanceof Date) {
+            this[attribute] = modelStructure[attribute].default ? new modelStructure[attribute].type(stringToISOStringDate(modelStructure[attribute].default)) : modelStructure[attribute].type();
           } else {
-            this[attribute] = model[attribute].default ? model[attribute].default : model[attribute].type();
+            this[attribute] = modelStructure[attribute].default ? modelStructure[attribute].default : modelStructure[attribute].type();
           }
         } else {
-          this[attribute] = model[attribute];
+          this[attribute] = modelStructure[attribute];
         }
       }
     }
@@ -663,14 +955,14 @@ exports.Model = function(modelName, model, handlers) {
     /**
      * Append model relations
      */
-    if (model.relationships) {
-      for (const relation of model.relationships) {
+    if (modelStructure.relationships) {
+      for (const relation of modelStructure.relationships) {
         if (!relation.embeddable) {
 
           /**
            * This might be useful on an embeddable scenario
            */
-          // this[relation.model.toLowerCase()] = relation.oneToOne ? new loadedClasses[relation.model]() : [new loadedClasses[relation.model]()]
+          // this[relation.modelStructure.toLowerCase()] = relation.oneToOne ? new loadedClasses[relation.modelStructure]() : [new loadedClasses[relation.modelStructure]()]
 
           if (relation.oneToOne) {
             this[`${relation.model.toLowerCase()}Id`] = '';
@@ -685,8 +977,8 @@ exports.Model = function(modelName, model, handlers) {
     /**
      * Append belonggings
      */
-    if (model.belongsTo) {
-      for (const relation of model.belongsTo) {
+    if (modelStructure.belongsTo) {
+      for (const relation of modelStructure.belongsTo) {
         this[`${relation.toLowerCase()}Id`] = '';
       }
     }
@@ -695,14 +987,12 @@ exports.Model = function(modelName, model, handlers) {
      * Append some Mongo helpers
      */
     for (const attribute in { ...mongoObjectMethods }) {
-      if (!obj[attribute]) {
-        Object.defineProperty(this, attribute, {
-          enumerable: false,
-          configurable: false,
-          writable: false,
-          value: mongoObjectMethods[attribute]
-        });
-      }
+      Object.defineProperty(this, attribute, {
+        enumerable: false,
+        configurable: false,
+        writable: false,
+        value: mongoObjectMethods[attribute]
+      });
     }
 
     /**
@@ -716,14 +1006,16 @@ exports.Model = function(modelName, model, handlers) {
     }
 
     /**
-     * Append the model handlres
+     * Append the model methods
      */
-    Object.defineProperty(this, 'handlers', {
-      enumerable: false,
-      configurable: false,
-      writable: false,
-      value: handlers
-    });
+    for(const method in schema.prototype) {
+      Object.defineProperty(this, method, {
+        enumerable: false,
+        configurable: false,
+        writable: false,
+        value: schema.prototype[method]
+      });
+    }
 
     /**
      * Setting the object's class
@@ -737,21 +1029,23 @@ exports.Model = function(modelName, model, handlers) {
   }
 
   /**
-   * Append the model validations
-   */
-  loadedClasses[modelName].validations = {};
-  if (model.validations) {
-    loadedClasses[modelName].validations = model.validations
-  }
-
-  /**
    * Append some Mongo helpers
    */
   for (const attribute in { ...mongoStaticsMethods }) {
-    if (!obj[attribute]) {
-      loadedClasses[modelName][attribute] = mongoStaticsMethods[attribute];
-    }
+    loadedClasses[modelName][attribute] = mongoStaticsMethods[attribute];
   }
+
+  /**
+     * Append the model methods
+     */
+    for(const method in schema.static) {
+      Object.defineProperty(loadedClasses[modelName], method, {
+        enumerable: false,
+        configurable: false,
+        writable: false,
+        value: schema.static[method]
+      });
+    }
 
   /**
    * Add the class name
@@ -761,7 +1055,10 @@ exports.Model = function(modelName, model, handlers) {
   /**
    * Append the model schema
    */
-  loadedClasses[modelName].schema = model;
+  loadedClasses[modelName].schema = schema;
+
+  indexes[modelName] = [];
+  indexes[modelName].push('id');
 
   return loadedClasses[modelName];
 }

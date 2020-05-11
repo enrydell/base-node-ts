@@ -1,17 +1,19 @@
-const { Model } = require('@base/database');
+const { Model, Schema } = require('@base/database');
 
-exports.Phone = Model('Phone', {
+const PhoneSchema = Schema({
   phone: String,
 
-  belongsTo: [
-    'User'
-  ],
+  // belongsTo: [
+  //   'User'
+  // ],
 
-  relationships: [
-    {
-      model: 'Address',
-      embeddable: false,
-      oneToOne: true,
-    },
-  ]
+  // relationships: [
+  //   {
+  //     model: 'Address',
+  //     embeddable: false,
+  //     oneToOne: true,
+  //   },
+  // ]
 });
+
+exports.Phone = Model('Phone', PhoneSchema);
