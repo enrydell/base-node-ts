@@ -1,9 +1,41 @@
 const { environment } = require('@config/environments');
+let fs = require('fs');
+let path = require('path');
+const loggingDir = path.join(__dirname, '../../../.logs');
+
 
 /**
- * Some logging functions to make the system ready to log each part of the process
+ * Some append log functions to files
  */
+if(environment.envType == 'development') {
+  if(!fs.existsSync(loggingDir)) {
+    fs.mkdirSync(loggingDir);
+  }
+}
 
+function logToFile(string) {
+  fs.open(`${loggingDir}/${environment.envType}.log`, 'a', function(err, file) {
+    if(!err && file) {
+      fs.appendFile(file, `${string}\n`, function(err) {
+        if(!err) {
+          fs.close(file, function(err) {
+            if(err) {
+              console.log('Unable to close logging file');
+            }
+          });
+        } else {
+          console.log('Unable to append data to logging file');
+        }
+      });
+    } else {
+      console.log('Unable to open logging file');
+    }
+  });
+}
+
+/**
+ * Some useful console colors
+ */
 const colors = {
   Reset: "\x1b[0m",
   Bright: "\x1b[1m",
@@ -52,14 +84,19 @@ const logWarningDatesMessages = function(date) {
   return `[${date.toDateString()} ${date.toTimeString()}]`
 }
 
+/**
+ * Some logging functions to make the system ready to log each part of the process
+ */
 const logs = {
   dbConnected: _ => {
     const date = new Date();
     console.log(`${colors.FgGreen}${environment.envType == 'development' ? logWarningDatesMessages(date) : ''} Server:${colors.Reset} Connected to the Database`, colors.Reset);
+    logToFile(`${logWarningDatesMessages(date)} Server: Connected to the Database`);
   },
   serverStarted: env => {
     const date = new Date();
     console.log(`${colors.FgGreen}${environment.envType == 'development' ? logWarningDatesMessages(date) : ''} Server:${colors.Reset} Server is UP, port: ${env.port}, mode: ${env.getEnv()}`, colors.Reset);
+    logToFile(`${logWarningDatesMessages(date)} Server: Server is UP, port: ${env.port}, mode: ${env.getEnv()}`);
   },
   entryRequest: data => {
     console.log();
