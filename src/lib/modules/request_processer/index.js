@@ -1,8 +1,10 @@
+const { ObjectId } = require('mongodb');
 const { parse } = require("url");
 const { StringDecoder } = require("string_decoder");
 const { router } = require("../router");
 const { logs } = require("../logs");
 const { hash, status, json, isObjectEmpty } = require("../helpers");
+const { environment } = require('@config/environments');
 
 async function hashAllPasswords(json) {
   for (const key in json) {
@@ -14,6 +16,31 @@ async function hashAllPasswords(json) {
     };
   }
 };
+
+const prevLogFunction = console.log;
+
+function customizeConsoleLogging(req) {
+  // Create local variable which is bound to the log function of console.
+  var olog = prevLogFunction.bind(this);  
+  
+  // Override the log method (proxy the log method).  
+  // This is the code which captures the console.log.  
+  // All console.log will be passing through this log function
+  console.log = function() {
+    // Loop through all arguments to console.log
+    for(var i = 0; i < arguments.length; i++){   
+      if(typeof(arguments[i]) == 'string' && (arguments[i].includes(req.data.id) || arguments[i].includes('MongoDB'))) {
+        olog(arguments[i]);
+      } else {
+        if(environment.envType == 'development') {
+          olog(logs.logWarningDatesMessages(new Date()), `[${req.data.id}]`, arguments[i]);
+        } else {
+          olog(`[${req.data.id}]`, arguments[i]);
+        }
+      }
+    }
+  };
+}
 
 exports.processRequest = async function(req, res) {    
   // Get when the request was recieved
@@ -78,6 +105,9 @@ exports.processRequest = async function(req, res) {
 
     delete params['_method'];
 
+    // Generate request ID
+    const id = ObjectId();
+
     /**
      * The Helper.isValid method takes a plain text string and a hash to check if the string is valid against the hash,
      * so it is no longer needed to hash them in advance
@@ -86,6 +116,7 @@ exports.processRequest = async function(req, res) {
 
     // Build the Data object to send to the controller
     const data = {
+      id,
       date,
       httpMethod,
       method,
@@ -103,20 +134,25 @@ exports.processRequest = async function(req, res) {
     // Append the params object
     req.params = params;
 
-    // Logs the request that is been received
-    logs.entryRequest(data);
-
     // Get the right controller
-    const controllerExists = router.routeExists(`${req.data.method}:/${path}`, req);
-    const chosenRoute = router.getRoute(`${req.data.method}:/${path}`, req);
+    const controllerExists = router.routeExists(`${method}:/${path}`, req);
+    const chosenRoute = router.getRoute(`${method}:/${path}`, req);
     const controllerChosen = chosenRoute.controllerChosen;
 
+    // Append controller
+    req.data.controllerChosen = controllerChosen;
+
+    // customizeConsoleLogging(req);
+
+    // Logs the request that is been received
+    logs.entryRequest(req.data);
+
     // Logs the processing and run the route
-    await controllerExists ? logs.processingByControler(`${controllerChosen}`) : logs.controllerNotFound();
-    if (controllerExists && !isObjectEmpty(data.params)) await logs.displayParameters(data);
+    await controllerExists ? logs.processingByControler(req.data) : logs.controllerNotFound(req.data);
+    if (controllerExists && !isObjectEmpty(req.params)) await logs.displayParameters(req.data);
     await chosenRoute.routingFunction(req, res).catch(err => {
       if (err) res.status(err.statusCode).json(err.response);
     });
-    await logs.finishedProcessing(res.statusCode, data);
+    await logs.finishedProcessing(res.statusCode, req.data);
   });
 };

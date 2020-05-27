@@ -19,6 +19,9 @@ exports.UserController = class UserController {
 
   async index(req, res) {
     const users = await User.all();
+
+    console.log('OIOIOI');
+
     res.json(await User.mapUsers(users));
   };
 
@@ -99,8 +102,27 @@ exports.UserController = class UserController {
   }
         
   getHello(req, res) {
-    res.status(302).json();
-    // requests.get('http://localhost:3000/hello/henrique').then((response: any) => {
+    // res.status(302).json();
+    Promise.all([
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+      requests.get('http://localhost:3000/api/usuarios'),  
+    ]).then(_ => res.json());
+    // requests.get('http://localhost:3000/api/usuarios')
+    // .then(response => {
     //   return res.json(response);
     // });
   };
