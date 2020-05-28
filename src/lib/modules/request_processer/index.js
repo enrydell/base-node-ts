@@ -19,7 +19,7 @@ async function hashAllPasswords(json) {
 
 const prevLogFunction = console.log;
 
-function customizeConsoleLogging(req) {
+function customizeConsoleLogging() {
   // Create local variable which is bound to the log function of console.
   var olog = prevLogFunction.bind(this);  
   
@@ -29,14 +29,18 @@ function customizeConsoleLogging(req) {
   console.log = function() {
     // Loop through all arguments to console.log
     for(var i = 0; i < arguments.length; i++){   
-      if(typeof(arguments[i]) == 'string' && (arguments[i].includes(req.data.id) || arguments[i].includes('MongoDB'))) {
-        olog(arguments[i]);
-      } else {
-        if(environment.envType == 'development') {
-          olog(logs.logWarningDatesMessages(new Date()), `[${req.data.id}]`, arguments[i]);
+      if(this.data) {
+        if(typeof(arguments[i]) == 'string' && (arguments[i].includes(this.data.id) || arguments[i].includes('MongoDB'))) {
+          olog(arguments[i]);
         } else {
-          olog(`[${req.data.id}]`, arguments[i]);
+          if(environment.envType == 'development') {
+            olog(logs.logWarningDatesMessages(new Date()), `[${this.data.id}]`, arguments[i]);
+          } else {
+            olog(`[${this.data.id}]`, arguments[i]);
+          }
         }
+      } else {
+        olog(arguments[i]);
       }
     }
   };
@@ -142,7 +146,7 @@ exports.processRequest = async function(req, res) {
     // Append controller
     req.data.controllerChosen = controllerChosen;
 
-    // customizeConsoleLogging(req);
+    customizeConsoleLogging();
 
     // Logs the request that is been received
     logs.entryRequest(req.data);

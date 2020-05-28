@@ -5,12 +5,6 @@ const { Address } = require('../../models/address');
 const { Phone } = require('../../models/phone');
 
 exports.UserController = class UserController {
-  // constructor() {
-  //   this.beforeAction = {
-  //     'checkLogged': ['new'],
-  //     'setPermission': ['new']
-  //   }
-  // }
 
   beforeAction = {
     'checkLogged': ['new'],
@@ -20,7 +14,8 @@ exports.UserController = class UserController {
   async index(req, res) {
     const users = await User.all();
 
-    console.log('OIOIOI');
+    console.log.bind(req)('OIOIOI');
+    console.log({});
 
     res.json(await User.mapUsers(users));
   };
@@ -101,9 +96,8 @@ exports.UserController = class UserController {
     res.json();
   }
         
-  getHello(req, res) {
-    // res.status(302).json();
-    Promise.all([
+  async getHello(req, res) {
+    await Promise.all([
       requests.get('http://localhost:3000/api/usuarios'),  
       requests.get('http://localhost:3000/api/usuarios'),  
       requests.get('http://localhost:3000/api/usuarios'),  
@@ -121,9 +115,5 @@ exports.UserController = class UserController {
       requests.get('http://localhost:3000/api/usuarios'),  
       requests.get('http://localhost:3000/api/usuarios'),  
     ]).then(_ => res.json());
-    // requests.get('http://localhost:3000/api/usuarios')
-    // .then(response => {
-    //   return res.json(response);
-    // });
   };
 };
