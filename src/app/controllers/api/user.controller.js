@@ -14,8 +14,8 @@ exports.UserController = class UserController {
   async index(req, res) {
     const users = await User.all();
 
-    console.log.bind(req)('OIOIOI');
-    console.log({});
+    // console.log.bind(req)('OIOIOI');
+    // console.log({});
 
     res.json(await User.mapUsers(users));
   };

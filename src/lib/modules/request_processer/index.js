@@ -1,9 +1,8 @@
-const { ObjectId } = require('mongodb');
 const { parse } = require("url");
 const { StringDecoder } = require("string_decoder");
 const { router } = require("../router");
 const { logs } = require("../logs");
-const { hash, status, json, isObjectEmpty } = require("../helpers");
+const { hash, status, json, isObjectEmpty, UUID } = require("../helpers");
 const { environment } = require('@config/environments');
 
 async function hashAllPasswords(json) {
@@ -110,7 +109,7 @@ exports.processRequest = async function(req, res) {
     delete params['_method'];
 
     // Generate request ID
-    const id = ObjectId();
+    const id = UUID();
 
     /**
      * The Helper.isValid method takes a plain text string and a hash to check if the string is valid against the hash,

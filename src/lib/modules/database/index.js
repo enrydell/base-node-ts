@@ -324,13 +324,6 @@ const mongoStaticsMethods = {
        */
       if(loadedClasses[object.class].schema.beforeSaveHooks.length > 0) {
         await runBeforeSaveHooks(object, loadedClasses[object.class].schema.beforeSaveHooks);
-        // for(let handlersFunc of loadedClasses[object.class].schema.modelSchema.beforeSaveHooks) {
-        //   try {
-        //     await handlersFunc.bind(object)();
-        //   } catch(err) {
-        //     reject(err);
-        //   }
-        // }
       }
 
       stablishConnection().then(async client => {
@@ -338,7 +331,7 @@ const mongoStaticsMethods = {
         object['createdAt'] = date;
         object['updatedAt'] = date;
         if (!isRunningOnConsole()) logs.mongdodb(`INSERT ${this.class} ${JSON.stringify(object)}`);
-        db.collection(this.class).find({ id: ObjectId(this.id) }).toArray((err, result) => {
+        db.collection(this.class).find({ id: ObjectId(object.id) }).toArray((err, result) => {
           if (err) {
             client.close();
             return reject({name: err.name, message: err.errmsg});
@@ -553,13 +546,6 @@ const mongoObjectMethods = {
        */
       if(loadedClasses[this.class].schema.beforeSaveHooks.length > 0) {
         await runBeforeSaveHooks(this, loadedClasses[this.class].schema.beforeSaveHooks);
-        // for(let handlersFunc of loadedClasses[object.class].schema.modelSchema.beforeSaveHooks) {
-        //   try {
-        //     await handlersFunc.bind(object)();
-        //   } catch(err) {
-        //     reject(err);
-        //   }
-        // }
       }
 
       stablishConnection().then(client => {
