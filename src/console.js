@@ -38,7 +38,7 @@ async function startConsole() {
   // 3600000 milliseconds = 1 hour
   const day = 5 * 3600000;
   if (now.getTime() - birthtime.getTime() > day) {
-    fileSystem.writeFileSync(historyFile, '');
+    fileSystem.unlinkSync(historyFile);
   }
 
   /**

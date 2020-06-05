@@ -1,5 +1,4 @@
 const { Schema, Model } = require('@base/database');
-const { hash } = require('@base/helpers');
 const { Address } = require('./address');
 
 const UserSchema = Schema({
@@ -25,7 +24,12 @@ const UserSchema = Schema({
     type: Boolean,
     default: true
   },
-  password: String,
+  password: {
+    type: String,
+    validation: async function(value) {
+      if(value.length < 8) return { message: 'Senha precisa ter no mínimo 8 caracteres' };
+    }
+  },
   email: String,
 
   // relationships: [
@@ -45,13 +49,6 @@ const UserSchema = Schema({
 });
 
 UserSchema.beforeSave(function() {
-  return new Promise(async (resolve, reject) => {
-    this.password = await hash(this.password).catch(err => reject(err));
-    resolve();
-  });
-});
-
-UserSchema.beforeSave(function() {
   return new Promise(resolve => {
     this.cpfPlain = this.cpf.replace(/-|\.*/g, '');
     resolve();
@@ -68,7 +65,6 @@ UserSchema.prototype.map = async function() {
     income: this.income,
     active: this.active,
     email: this.email,
-    password: this.password,
     address: this.addressId ? await Address.findById(this.addressId) : {},
     phones: []
   }

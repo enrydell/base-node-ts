@@ -1,7 +1,9 @@
 const { environment } = require('@config/environments');
+const { application } = require('@config/application');
 let fs = require('fs');
 let path = require('path');
 const loggingDir = path.join(__dirname, '../../../.logs');
+const loggingFile = `${loggingDir}/${environment.envType}.log`;
 
 
 /**
@@ -13,8 +15,17 @@ if(environment.envType == 'development') {
   }
 }
 
+const { birthtime } = fs.statSync(loggingFile);
+const now = new Date();
+
+// 3600000 milliseconds == 1 hour
+const day = 24 * 3600000;
+if (now.getTime() - birthtime.getTime() > day) {
+  fs.unlinkSync(loggingFile);
+}
+
 function logToFile(string) {
-  fs.open(`${loggingDir}/${environment.envType}.log`, 'a', function(err, file) {
+  fs.open(loggingFile, 'a', function(err, file) {
     if(!err && file) {
       fs.appendFile(file, `${string}\n`, function(err) {
         if(!err) {
@@ -67,12 +78,12 @@ const colors = {
 function filterSensibleValues(json) {
   const newJson = {};
   for (const key in json) {
-    if (key.toString().includes('password')) {
+    if (application.filterOut.filter(filteredAttr => filteredAttr == key).length > 0) {
       newJson[key] = "[FILTERED]";
     } else {
       if (typeof(json[key]) == 'object') {
         newJson[key] = filterSensibleValues(json[key]);
-      } else if (!key.toString().includes('unhashedPassword')) {
+      } else {
         newJson[key] = json[key];
       }
     };
@@ -104,24 +115,29 @@ const logs = {
   entryRequest: data => {
     console.log();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(data.date) : ''} Router Started:${colors.Reset}${colors.Dim} [${data.id}] ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin} at ${data.date}${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(data.date)} Router Started: [${data.id}] ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin} at ${data.date}`);
   },
   processingByControler: data => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${data.id}] Processing by ${colors.Bright}${data.controllerChosen}()${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${data.id}] Processing by ${data.controllerChosen}()`);
   },
-  displayParameters: data => {
+  displayParameters: req => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${data.id}] Parameters => ${JSON.stringify(filterSensibleValues(data.params))}${colors.Reset}`);
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.data.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.data.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}`);
   },
   controllerNotFound: data => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${data.id}] The controller you were requesting was not found${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${data.id}] The controller you were requesting was not found`);
   },
   
   finishedProcessing: (httpCode, data) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Ended:${colors.Reset} ${colors.FgWhite}[${data.id}] Completed ${data.httpMethod} ${data.method} "/${data.path}" with a ${httpCode} in ${date.getMilliseconds() - data.date.getMilliseconds()}ms${colors.Reset}`);
-    console.log();
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Ended: [${data.id}] Completed ${data.httpMethod} ${data.method} "/${data.path}" with a ${httpCode} in ${date.getMilliseconds() - data.date.getMilliseconds()}ms`);
+    console.log('\n');
   },
 
   /**
@@ -136,14 +152,17 @@ const logs = {
   error: body => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}Error raised: ${body.message}${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: Error raised: ${body.message}`);
   },
   mongdodb: (action, isConsole) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} ${colors.FgWhite}${action}${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} MongoDB: ${action}`);
   },
   dbIndexes: indexes => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} Creating indexes ${JSON.stringify(indexes)}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} MongoDB: Creating indexes ${JSON.stringify(indexes)}`);
   }
 };
 

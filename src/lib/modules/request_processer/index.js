@@ -152,7 +152,7 @@ exports.processRequest = async function(req, res) {
 
     // Logs the processing and run the route
     await controllerExists ? logs.processingByControler(req.data) : logs.controllerNotFound(req.data);
-    if (controllerExists && !isObjectEmpty(req.params)) await logs.displayParameters(req.data);
+    if (controllerExists && !isObjectEmpty(req.params)) await logs.displayParameters(req);
     await chosenRoute.routingFunction(req, res).catch(err => {
       if (err) res.status(err.statusCode).json(err.response);
     });

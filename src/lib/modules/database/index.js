@@ -3,7 +3,7 @@ const packageJson = require('../../../../package.json');
 const { readdirSync } = require("fs");
 const { join } = require("path");
 const { logs } = require('../logs');
-const { isObjectEmpty, stringToISOStringDate } = require('../helpers');
+const { isObjectEmpty, stringToISOStringDate, hash, isValid } = require('../helpers');
 
 let db, dbName, isConsole, url = '', indexes = {};
 
@@ -283,6 +283,27 @@ function runBeforeSaveHooks(object, hooks) {
   });
 }
 
+function runModelValidations(object) {
+  return new Promise(async (resolve, reject) => {
+    for (let attribute in { ...object }) {
+      for (let key in { ...loadedClasses[object.class].schema.modelSchema}) {
+        if (attribute == key && typeof(loadedClasses[object.class].schema.modelSchema[key]) == 'object' && loadedClasses[object.class].schema.modelSchema[key].validation) {
+          let validated;
+          try {
+            validated = await loadedClasses[object.class].schema.modelSchema[key].validation(object[attribute]);
+          } catch(err) {
+            reject(err)
+          }
+          if(validated) {
+            reject(validated);
+          }
+        }
+      }
+    }
+    resolve();
+  })
+}
+
 const mongoStaticsMethods = {
   create: function(object, runValidations = true) {
     return new Promise(async (resolve, reject) => {
@@ -306,17 +327,13 @@ const mongoStaticsMethods = {
       /**
        * Model validations
        */
-      // if (runValidations) {
-      //   for (let attribute in { ...object }) {
-      //     if (loadedClasses[object.class].validations[attribute]) {
-      //       if (!loadedClasses[object.class].validations[attribute](object[attribute])) {
-      //         if(!isRunningOnConsole()) logs.error({ message: `${attribute.toUpperCase()} invalid` });
-      //         else console.log(`${attribute.toUpperCase()} invalid`);
-      //         return reject();
-      //       }
-      //     }
-      //   }
-      // }
+      if (runValidations) {
+        try {
+          await runModelValidations(object);
+        } catch(err) {
+          return reject(err);
+        }
+      }
 
       /**
        * Model before save hooks, used to validate something or change a value
@@ -528,17 +545,13 @@ const mongoObjectMethods = {
       /**
        * Model validations
        */
-      // if (runValidations) {
-      //   for (let attribute in { ...attributesToAdd }) {
-      //     if (loadedClasses[this.class].validations[attribute]) {
-      //       if (!loadedClasses[this.class].validations[attribute](attributesToAdd[attribute])) {
-      //         if(!isConsole) logs.error({ message: `${attribute.toUpperCase()} invalid` });
-      //         else console.log(`${attribute.toUpperCase()} invalid`);
-      //         return reject();
-      //       }
-      //     }
-      //   }
-      // }
+      if (runValidations) {
+        try {
+          await runModelValidations(object);
+        } catch(err) {
+          return reject(err);
+        }
+      }
 
       /**
        * Model before save hooks, used to validate something or change a value
@@ -810,9 +823,12 @@ exports.Schema = function(schema) {
             }
           }
           for (let key in schema[schemaKey]) {
-            if (key !== 'type' &&
+            if (
+                key !== 'type' &&
                 key !== 'default' &&
-                key !== 'required') {
+                key !== 'required' &&
+                key !== 'validation'
+              ) {
               newPropertie[schemaKey][key] = schema[schemaKey][key];
             }
           }
@@ -897,6 +913,13 @@ exports.Schema = function(schema) {
     beforeSaveHooks.push(callback);
   }
 
+  if(Object.keys(properties).filter(key => key == 'password').length > 0) beforeSave(function() {
+    return new Promise(async (resolve, reject) => {
+      this.password = await hash(this.password).catch(err => reject(err));
+      resolve();
+    });
+  });
+
   newSchema = {
     prototype: {},
     static: {},
@@ -980,6 +1003,18 @@ exports.Model = function(modelName, schema) {
         value: mongoObjectMethods[attribute]
       });
     }
+    
+    /**
+     * Append some useful functions
+     */
+    Object.defineProperty(this, 'isValidPassword', {
+      enumerable: false,
+      configurable: false,
+      writable: false,
+      value: async (password) => {
+        return await isValid(password, this.password);
+      }
+    });
 
     /**
      * The constructor params

@@ -56,8 +56,10 @@ exports.UserController = class UserController {
       // await phone.save();
       res.json(await u.map());
     } catch(e) {
-      console.log(e);
-      res.status(400).json({ message: 'Não foi possível salvar o usuário no momento' });
+      let message;
+      if (e.message) message = e.message;
+      else message = 'Não foi possível salvar o usuário no momento';
+      res.status(400).json({ message });
     }
   }
 
