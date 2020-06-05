@@ -23,5 +23,6 @@ Ver uma outra forma de gerar o token, não to seguro que a função que tenho va
 Checar se, dentro dos then/catch, os resolve/reject funcionam como esperado.
 
 Passar as validações do modelo pelo objeto antes de salvar, diminuindo os erros deixados para o banco e entregando mensagens de erro mais eficientes.
+Ta começado já, só falta ver se precisa de mais algo.
 
 Dar uma olhada como algumas infos são salvas na Request: https://api.rubyonrails.org/classes/ActionDispatch/Request.html
