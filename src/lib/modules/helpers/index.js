@@ -1,5 +1,5 @@
 const { logs } = require("../logs");
-const { createHmac } = require('crypto');
+const { createHmac, randomBytes } = require('crypto');
 const bcrypt = require('bcrypt');
 
 /**
@@ -17,6 +17,11 @@ function isObjectEmpty(object) {
 function stringToISOStringDate(date) {
   let [ dia, mes, ano ] = date.split('/');
   return `${ano}-${mes}-${dia}`;
+}
+
+function header(header, content) {
+  this.setHeader(header, content);
+  return this;
 }
 
 function status(httpCode) {
@@ -47,20 +52,21 @@ async function isValid(plainText, hash) {
 }
 
 function generateToken() {
-  const possibleChar = 'zxcvbnmasdfghjklqwertyuiop1234567890ZXCVBNMASDFGHJKLQWERTYUIOP!@#$%&*()';
-  let token = '';
-  for(let i = 1; i < 55; i++) {
-    token += possibleChar.charAt(Math.floor(Math.random() * possibleChar.length));
-  }
+  // const possibleChar = 'zxcvbnmasdfghjklqwertyuiop1234567890ZXCVBNMASDFGHJKLQWERTYUIOP!@#$%&*()';
+  // let token = '';
+  // for(let i = 1; i < 55; i++) {
+  //   token += possibleChar.charAt(Math.floor(Math.random() * possibleChar.length));
+  // }
+  const token = randomBytes(55).toString('hex');
   return token;
 }
 
 function UUID(){
   var dt = new Date().getTime();
   var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-      var r = (dt + Math.random()*16)%16 | 0;
-      dt = Math.floor(dt/16);
-      return (c=='x' ? r :(r&0x3|0x8)).toString(16);
+    var r = (dt + Math.random()*16)%16 | 0;
+    dt = Math.floor(dt/16);
+    return (c == 'x' ? r :(r&0x3|0x8)).toString(16);
   });
   return uuid;
 }
@@ -72,6 +78,7 @@ function UUID(){
 module.exports = {
   status,
   json,
+  header,
   hash,
   generateToken,
   isObjectEmpty,

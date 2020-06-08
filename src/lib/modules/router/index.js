@@ -51,7 +51,7 @@ function addRoute(type, endpoint, controller) {
               return resolve();
             } else {
               return reject({
-                statusCode: 404,
+                status: 404,
                 response: {
                   message: 'Action not found'
                 }
@@ -59,7 +59,7 @@ function addRoute(type, endpoint, controller) {
             };
           } else {
             return reject({
-              statusCode: 404,
+              status: 404,
               response: {
                 message: 'Controller not found'
               }
@@ -148,7 +148,7 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
   if (partOfRoute.startsWith(':')) {
     if (req !== null) {
       let needsToParse = false;
-      if (req.data.params == '') needsToParse = true;
+      if (req.params == '') needsToParse = true;
       if (!needsToParse) {
 
         // Attach the URL param to the URL params attribute
@@ -169,7 +169,7 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
 };
 
 function getRoute(endpoint, req) {
-  if (routes[endpoint] && endpoint.split(':')[0] == req.data.method) {
+  if (routes[endpoint] && endpoint.split(':')[0] == req.method) {
     return routes[endpoint];
   } else {
     let routeFound;
@@ -187,7 +187,7 @@ function getRoute(endpoint, req) {
         };
       };
     };
-    return routeFound ? (endpoint.split(':')[0] == req.data.method ? routes[routeFound] : routes['GET:notFound']) : routes['GET:notFound'];
+    return routeFound ? (endpoint.split(':')[0] == req.method ? routes[routeFound] : routes['GET:notFound']) : routes['GET:notFound'];
   };
 };
 
@@ -197,7 +197,7 @@ function getRoute(endpoint, req) {
 
 function routeExists(endpoint, req) {
   if (routes[endpoint]) {
-    if (endpoint.split(':')[0] == req.data.method) {
+    if (endpoint.split(':')[0] == req.method) {
       return true;
     } else {
       return false;
@@ -218,7 +218,7 @@ function routeExists(endpoint, req) {
         };
       };
     };
-    return routeFound && endpoint.split(':')[0] == req.data.method ? true : false;
+    return routeFound && endpoint.split(':')[0] == req.method ? true : false;
   };
 };
 
@@ -227,7 +227,7 @@ function routeExists(endpoint, req) {
  */
 
 get('notFound', (req, res) => {
-  res.status(404).json({ message: `${req.data.method} /${req.data.path} Not Found` });
+  res.status(404).json({ message: `${req.method} /${req.path} Not Found` });
 });
 
 /**

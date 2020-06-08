@@ -286,18 +286,67 @@ function runBeforeSaveHooks(object, hooks) {
 function runModelValidations(object) {
   return new Promise(async (resolve, reject) => {
     for (let attribute in { ...object }) {
+      let attributeExistsInClass = false;
       for (let key in { ...loadedClasses[object.class].schema.modelSchema}) {
-        if (attribute == key && typeof(loadedClasses[object.class].schema.modelSchema[key]) == 'object' && loadedClasses[object.class].schema.modelSchema[key].validation) {
-          let validated;
-          try {
-            validated = await loadedClasses[object.class].schema.modelSchema[key].validation(object[attribute]);
-          } catch(err) {
-            reject(err)
+        if (
+          attribute != 'id' &&
+          attribute != 'createdAt' &&
+          attribute != 'updatedAt'
+        ) {
+          if (attribute == key) {
+            attributeExistsInClass = true;
+            if (typeof(loadedClasses[object.class].schema.modelSchema[key]) != 'object') {
+              if (object[attribute] instanceof Date) {
+                if (!(new loadedClasses[object.class].schema.modelSchema[key]() instanceof Date)) {
+                  reject({
+                    message: `Attribute "${attribute}" mismatched declared type: ${typeof(loadedClasses[object.class].schema.modelSchema[key]())}`
+                  })
+                }
+              } else if (new loadedClasses[object.class].schema.modelSchema[key]() instanceof Date) {
+                reject({
+                  message: `Attribute "${attribute}" mismatched declared type: date`
+                })
+              } else if (typeof(object[attribute]) != typeof(loadedClasses[object.class].schema.modelSchema[key]())) {
+                reject({
+                  message: `Attribute "${attribute}" mismatched declared type: ${typeof(loadedClasses[object.class].schema.modelSchema[key]())}`
+                })
+              }
+            } else if (object[attribute] instanceof Date) {
+              if (!(new loadedClasses[object.class].schema.modelSchema[key].type() instanceof Date)) {
+                reject({
+                  message: `Attribute "${attribute}" mismatched declared type: ${typeof(loadedClasses[object.class].schema.modelSchema[key].type())}`
+                })
+              }
+            } else if (new loadedClasses[object.class].schema.modelSchema[key].type() instanceof Date) {
+              reject({
+                message: `Attribute "${attribute}" mismatched declared type: date`
+              })
+            } else if (typeof(object[attribute]) == typeof(loadedClasses[object.class].schema.modelSchema[key].type())) {
+              if (loadedClasses[object.class].schema.modelSchema[key].validation) {
+                let invalidReturn;
+                try {
+                  invalidReturn = await loadedClasses[object.class].schema.modelSchema[key].validation(object[attribute]);
+                } catch(err) {
+                  reject(err)
+                }
+                if(invalidReturn) {
+                  reject(invalidReturn);
+                }
+              }
+            } else {
+              reject({
+                message: `Attribute "${attribute}" mismatched declared type: ${typeof(loadedClasses[object.class].schema.modelSchema[key].type())}`
+              })
+            }
           }
-          if(validated) {
-            reject(validated);
-          }
+        } else {
+          attributeExistsInClass = true;
         }
+      }
+      if (!attributeExistsInClass) {
+        reject({
+          message: `Attribute "${attribute}" doesn't exist on class`
+        })
       }
     }
     resolve();
@@ -350,6 +399,7 @@ const mongoStaticsMethods = {
         if (!isRunningOnConsole()) logs.mongdodb(`INSERT ${this.class} ${JSON.stringify(object)}`);
         db.collection(this.class).find({ id: ObjectId(object.id) }).toArray((err, result) => {
           if (err) {
+            console.log(err);
             client.close();
             return reject({name: err.name, message: err.errmsg});
           }
@@ -403,12 +453,12 @@ const mongoStaticsMethods = {
       stablishConnection().then(client => {
         if (!isRunningOnConsole()) logs.mongdodb(`DELETE ${object.class} ${JSON.stringify({ id: object.id })}`);
         db.collection(this.class).deleteOne({ id: ObjectId(object.id) }, function(err, result) {
+          client.close();
           if (err) {
             console.log(err);
-            client.close();
             return reject({name: err.name, message: err.errmsg});
           }
-          client.close();
+          // client.close();
           resolve(true);
         });
       });
@@ -437,11 +487,12 @@ const mongoStaticsMethods = {
         stablishConnection().then(client => {
           if (!isRunningOnConsole() && logQuery) logs.mongdodb(`FIND ONE ${this.class} ${JSON.stringify({ id: ObjectId(id) })}`);
           db.collection(this.class).find({ id: ObjectId(id) }).toArray((err, result) => {
+            client.close();
             if (err) {
-              client.close();
+              console.log(err);
               return reject({name: err.name, message: err.errmsg});
             }
-            client.close();
+            // client.close();
             const objs = []
             for(const item of result) {
               delete item['_id'];
@@ -466,11 +517,12 @@ const mongoStaticsMethods = {
           }
           if (!isRunningOnConsole() && logQuery) logs.mongdodb(`FIND ${this.class} ${JSON.stringify(parsedExpression)}`);
           db.collection(this.class).find(parsedExpression).toArray((err, result) => {
+            client.close();
             if (err) {
-              client.close();
+              console.log(err);
               return reject({name: err.name, message: err.errmsg});
             }
-            client.close();
+            // client.close();
             const objs = []
             for(const item of result) {
               delete item['_id'];
@@ -489,11 +541,12 @@ const mongoStaticsMethods = {
       stablishConnection().then(client => {
         if (!isRunningOnConsole()) logs.mongdodb(`FIND ALL ${this.class}`);
         db.collection(this.class).find().toArray((err, result) => {
+          client.close();
           if (err) {
-            client.close();
+            console.log(err);
             return reject({name: err.name, message: err.errmsg});
           }
-          client.close();
+          // client.close();
           const objs = []
           for(const item of result) {
             delete item['_id'];
@@ -522,11 +575,12 @@ const mongoStaticsMethods = {
       stablishConnection().then(client => {
         if (!isRunningOnConsole()) logs.mongdodb(`ANY OF ${this.class} ${JSON.stringify(parsedExpression)}`);
         db.collection(this.class).find({ $or: parsedExpression }).toArray((err, result) => {
+          client.close();
           if (err) {
-            client.close();
+            console.log(err);
             return reject({name: err.name, message: err.errmsg});
           }
-          client.close();
+          // client.close();
           const objs = []
           for(const item of result) {
             delete item['_id'];
@@ -547,7 +601,7 @@ const mongoObjectMethods = {
        */
       if (runValidations) {
         try {
-          await runModelValidations(object);
+          await runModelValidations(new loadedClasses[this.class]({ ...this, ...attributesToAdd}));
         } catch(err) {
           return reject(err);
         }
@@ -589,8 +643,8 @@ const mongoObjectMethods = {
           },
           async (err, result) => {
             if (err) {
+              console.log('The object may not be in DB yet, please use .save() instead\n');
               console.log(err);
-              console.log('The object may not be in DB yet, please use .save() instead');
               client.close();
               return reject({name: err.name, message: err.errmsg});
             }
@@ -805,12 +859,13 @@ exports.Schema = function(schema) {
         newPropertie[schemaKey] = {};
         if (typeof(schema[schemaKey]) == 'object') {
           if (schema[schemaKey].unique) {
-            indexes[key].push(schemaKey)
+            indexes[key].push(schemaKey);
           }
           if (new schema[schemaKey].type() instanceof Date) {
             newPropertie[schemaKey].bsonType = 'date';
           } else {
-            const type = schema[schemaKey].type().constructor.name.toLowerCase()
+            // const type = schema[schemaKey].type().constructor.name.toLowerCase();
+            const type = typeof(schema[schemaKey].type());
             switch (type) {
               case 'number':
                 newPropertie[schemaKey].type = 'number';
@@ -819,7 +874,7 @@ exports.Schema = function(schema) {
                 newPropertie[schemaKey].bsonType = 'bool';
                 break;
               default:
-                newPropertie[schemaKey].bsonType = type
+                newPropertie[schemaKey].bsonType = type;
             }
           }
           for (let key in schema[schemaKey]) {
@@ -836,7 +891,8 @@ exports.Schema = function(schema) {
         } else if (new schema[schemaKey]() instanceof Date) {
           newPropertie[schemaKey].bsonType = 'date';
         } else {
-          const type = schema[schemaKey]().constructor.name.toLowerCase()
+          // const type = schema[schemaKey]().constructor.name.toLowerCase();
+          const type = typeof(schema[schemaKey]());
           switch (type) {
             case 'number':
               newPropertie[schemaKey].type = 'number';
@@ -845,7 +901,7 @@ exports.Schema = function(schema) {
               newPropertie[schemaKey].bsonType = 'bool';
               break;
             default:
-              newPropertie[schemaKey].bsonType = type
+              newPropertie[schemaKey].bsonType = type;
           }
         }
         properties[schemaKey] = newPropertie[schemaKey];

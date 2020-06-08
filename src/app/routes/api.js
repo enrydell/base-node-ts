@@ -8,6 +8,7 @@ router.del('/api/auth', 'AuthController.logout');
 
 // Routing list
 router.get('/api', 'UserController.getHello');
+router.get('/api/perfil', 'UserController.profile');
 router.del('/api/usuarios', 'UserController.deleteAll');
 router.get('/api/usuarios', 'UserController.index');
 router.get('/api/usuarios/:id', 'UserController.getUser');

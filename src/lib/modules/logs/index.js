@@ -114,8 +114,8 @@ const logs = {
   },
   entryRequest: data => {
     console.log();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(data.date) : ''} Router Started:${colors.Reset}${colors.Dim} [${data.id}] ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin} at ${data.date}${colors.Reset}`);
-    logToFile(`${logs.logWarningDatesMessages(data.date)} Router Started: [${data.id}] ${data.httpMethod} ${data.method} "/${data.path}" for ${data.origin} at ${data.date}`);
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(data.date) : ''} Router Started:${colors.Reset}${colors.Dim} [${data.id}] ${data.protocol} ${data.method} "/${data.path}" for ${data.origin} at ${data.date}${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(data.date)} Router Started: [${data.id}] ${data.protocol} ${data.method} "/${data.path}" for ${data.origin} at ${data.date}`);
   },
   processingByControler: data => {
     const date = new Date();
@@ -124,8 +124,8 @@ const logs = {
   },
   displayParameters: req => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.data.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
-    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.data.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}`);
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}`);
   },
   controllerNotFound: data => {
     const date = new Date();
@@ -135,8 +135,8 @@ const logs = {
   
   finishedProcessing: (httpCode, data) => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Ended:${colors.Reset} ${colors.FgWhite}[${data.id}] Completed ${data.httpMethod} ${data.method} "/${data.path}" with a ${httpCode} in ${date.getMilliseconds() - data.date.getMilliseconds()}ms${colors.Reset}`);
-    logToFile(`${logs.logWarningDatesMessages(date)} Router Ended: [${data.id}] Completed ${data.httpMethod} ${data.method} "/${data.path}" with a ${httpCode} in ${date.getMilliseconds() - data.date.getMilliseconds()}ms`);
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Ended:${colors.Reset} ${colors.FgWhite}[${data.id}] Completed ${data.protocol} ${data.method} "/${data.path}" with a ${httpCode} in ${date.getMilliseconds() - data.date.getMilliseconds()}ms${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Ended: [${data.id}] Completed ${data.protocol} ${data.method} "/${data.path}" with a ${httpCode} in ${date.getMilliseconds() - data.date.getMilliseconds()}ms`);
     console.log('\n');
   },
 
@@ -145,7 +145,7 @@ const logs = {
    */
   // finishedProcessing: (httpCode, data) => {
   //   const date = new Date();
-  //   console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Completed:${colors.Reset} ${colors.Dim}id=${colors.Reset}${colors.FgGreen}${data.id}${colors.Reset} ${colors.Dim}protocol=${colors.Reset}${colors.FgYellow}${data.httpMethod}${colors.Reset} ${colors.Dim}method=${colors.Reset}${colors.FgYellow}${data.method}${colors.Reset} ${colors.Dim}host=${colors.Reset}${colors.FgYellow}${data.origin}${colors.Reset} ${colors.Dim}endpoint=${colors.Reset}${colors.FgGreen}"/${data.path}"${colors.Reset} ${colors.Dim}status=${colors.Reset}${httpCode >= 200 && httpCode < 300 ? colors.FgGreen : (httpCode >= 301 && httpCode < 400 ? colors.FgYellow : colors.FgRed)}${httpCode}${colors.Reset} ${colors.Dim}elapsed=${colors.Reset}${colors.FgGreen}${date.getMilliseconds() - data.date.getMilliseconds()}ms${colors.Reset}`);
+  //   console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Completed:${colors.Reset} ${colors.Dim}id=${colors.Reset}${colors.FgGreen}${data.id}${colors.Reset} ${colors.Dim}protocol=${colors.Reset}${colors.FgYellow}${data.protocol}${colors.Reset} ${colors.Dim}method=${colors.Reset}${colors.FgYellow}${data.method}${colors.Reset} ${colors.Dim}host=${colors.Reset}${colors.FgYellow}${data.origin}${colors.Reset} ${colors.Dim}endpoint=${colors.Reset}${colors.FgGreen}"/${data.path}"${colors.Reset} ${colors.Dim}status=${colors.Reset}${httpCode >= 200 && httpCode < 300 ? colors.FgGreen : (httpCode >= 301 && httpCode < 400 ? colors.FgYellow : colors.FgRed)}${httpCode}${colors.Reset} ${colors.Dim}elapsed=${colors.Reset}${colors.FgGreen}${date.getMilliseconds() - data.date.getMilliseconds()}ms${colors.Reset}`);
   //   console.log();
   // },
 

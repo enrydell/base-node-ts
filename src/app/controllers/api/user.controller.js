@@ -7,6 +7,7 @@ const { Phone } = require('../../models/phone');
 exports.UserController = class UserController {
 
   beforeAction = {
+    'setUser': ['profile'],
     'checkLogged': ['new'],
     'setPermission': ['new']
   }
@@ -27,6 +28,10 @@ exports.UserController = class UserController {
     } else {
       res.status(404).json({ message: 'Usuário não encontrado' });
     }
+  }
+
+  async profile(req, res) {
+    res.json(await req.currentUser.map());
   }
 
   async new(req, res) {
@@ -68,7 +73,7 @@ exports.UserController = class UserController {
     if (u.length > 0) {
       try {
         await u[0].update(req.params);
-        res.json(u);
+        res.json(await User.mapUsers(u));
       } catch(e) {
         console.log(e);
         res.status(400).json({ message: 'Não foi possível atualizar o usuário no momento' });

@@ -31,6 +31,7 @@ const UserSchema = Schema({
     }
   },
   email: String,
+  token: String
 
   // relationships: [
   //   {

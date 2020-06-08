@@ -2,7 +2,7 @@ const { parse } = require("url");
 const { StringDecoder } = require("string_decoder");
 const { router } = require("../router");
 const { logs } = require("../logs");
-const { hash, status, json, isObjectEmpty, UUID } = require("../helpers");
+const { hash, status, json, header, isObjectEmpty, UUID } = require("../helpers");
 const { environment } = require('@config/environments');
 
 async function hashAllPasswords(json) {
@@ -50,13 +50,16 @@ exports.processRequest = async function(req, res) {
   const date = new Date();
 
   // Get the HTTP Headers
-  const headers = req.headers;
+  // const headers = req.headers;
+
+  // Get the IP Address
+  const ip = req.connection.remoteAddress;
 
   // Get the URL
   const parsedUrl = parse(req.url, true);
 
   // Get the HTTP style
-  const httpMethod = parsedUrl.protocol == null ? 'HTTP' : parsedUrl.protocol;
+  const protocol = parsedUrl.protocol == null ? 'HTTP' : parsedUrl.protocol;
 
   // Get the HTTP Verb
   let method = req.method.toUpperCase();
@@ -80,6 +83,7 @@ exports.processRequest = async function(req, res) {
   // Add some helper functions to the Response object
   res['status'] = status;
   res['json'] = json;
+  res['header'] = header;
 
   // When the request is fully received
   req.on('end', async () => {
@@ -109,7 +113,12 @@ exports.processRequest = async function(req, res) {
     delete params['_method'];
 
     // Generate request ID
-    const id = UUID();
+    let id;
+    if (req.headers['X-Request-Id']) {
+      id = req.headers['X-Request-Id'];
+    } else {
+      id = UUID();
+    }
 
     /**
      * The Helper.isValid method takes a plain text string and a hash to check if the string is valid against the hash,
@@ -121,15 +130,20 @@ exports.processRequest = async function(req, res) {
     const data = {
       id,
       date,
-      httpMethod,
+      protocol,
       method,
       origin,
-      headers,
-      path
+      path,
+      ip
     };
 
     // Add the parsed infos of the request to the request
-    req.data = data;
+    // req.data = data;
+
+    // Attach the data object onto the req object
+    for (const key in data) {
+      req[key] = data[key];
+    }
 
     // Add the object that will hold URL Params
     req.urlParams = {};
@@ -143,19 +157,19 @@ exports.processRequest = async function(req, res) {
     const controllerChosen = chosenRoute.controllerChosen;
 
     // Append controller
-    req.data.controllerChosen = controllerChosen;
+    req.controllerChosen = controllerChosen;
 
     customizeConsoleLogging();
 
     // Logs the request that is been received
-    logs.entryRequest(req.data);
+    logs.entryRequest(req);
 
     // Logs the processing and run the route
-    await controllerExists ? logs.processingByControler(req.data) : logs.controllerNotFound(req.data);
+    await controllerExists ? logs.processingByControler(req) : logs.controllerNotFound(req);
     if (controllerExists && !isObjectEmpty(req.params)) await logs.displayParameters(req);
     await chosenRoute.routingFunction(req, res).catch(err => {
-      if (err) res.status(err.statusCode).json(err.response);
+      if (err) res.status(err.status).json(err.response);
     });
-    await logs.finishedProcessing(res.statusCode, req.data);
+    await logs.finishedProcessing(res.statusCode, req);
   });
 };
