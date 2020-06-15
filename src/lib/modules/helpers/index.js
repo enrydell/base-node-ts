@@ -29,14 +29,27 @@ function status(httpCode) {
   return this;
 };
 
-function json(body = {}) {
-  const bodyString = JSON.stringify(this.statusCode == 404 ? (isObjectEmpty(body) ? { message: 'Not Found' } : body) : body);
+function json(body) {
+  const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
+  const bodyString = JSON.stringify(chunk);
   this.setHeader('Content-Type', 'application/json');
   this.end(bodyString);
   if (this.statusCode >= 400) {
     logs.error(isObjectEmpty(body) ? { message: 'Not Found' } : body);
+  } else {
+    logs.finishedProcessing(this.statusCode, this.req);
   };
+  return this;
 };
+
+// function json(body = {}) {
+//   const bodyString = JSON.stringify(this.statusCode == 404 ? (isObjectEmpty(body) ? { message: 'Not Found' } : body) : body);
+//   this.setHeader('Content-Type', 'application/json');
+//   this.end(bodyString);
+//   if (this.statusCode >= 400) {
+//     logs.error(isObjectEmpty(body) ? { message: 'Not Found' } : body);
+//   };
+// };
 
 // function hashDeprecated(value) {
 //   const secret = 'ThisIsAGiantVeryLongSecretToUseOnHashing';
@@ -52,11 +65,6 @@ async function isValid(plainText, hash) {
 }
 
 function generateToken() {
-  // const possibleChar = 'zxcvbnmasdfghjklqwertyuiop1234567890ZXCVBNMASDFGHJKLQWERTYUIOP!@#$%&*()';
-  // let token = '';
-  // for(let i = 1; i < 55; i++) {
-  //   token += possibleChar.charAt(Math.floor(Math.random() * possibleChar.length));
-  // }
   const token = randomBytes(55).toString('hex');
   return token;
 }

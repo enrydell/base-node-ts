@@ -56,8 +56,8 @@ UserSchema.beforeSave(function() {
   });
 });
 
-UserSchema.prototype.map = async function() {
-  return {
+UserSchema.prototype.map = function() {
+  user = {
     id: this.id,
     name: this.name,
     cpf: this.cpf,
@@ -66,13 +66,15 @@ UserSchema.prototype.map = async function() {
     income: this.income,
     active: this.active,
     email: this.email,
-    address: this.addressId ? await Address.findById(this.addressId) : {},
+    address: this.addressId ? Address.findById(this.addressId) : {},
     phones: []
   }
+  return user;
 }
 
-UserSchema.static.mapUsers = async function(array) { 
-  return Promise.all(array.map(item => item.map()));
+UserSchema.static.mapUsers = function(array) { 
+  // return Promise.all(array.map(item => item.map()));
+  return array.map(item => item.map());
 }
 
 exports.User = Model('User', UserSchema);

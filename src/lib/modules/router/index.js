@@ -19,7 +19,7 @@ function addRoute(type, endpoint, controller) {
   routes[`${type}:${endpoint}`] = {
     controllerChosen: controller,
     routingFunction: (req, res) => {
-      return new Promise(async (resolve,reject) => {
+      // return new Promise((resolve,reject) => {
         if (typeof(controller) == 'string') {
           const requestedController = controller.split('.')[0];
           const requestedAction = controller.split('.')[1];
@@ -30,16 +30,17 @@ function addRoute(type, endpoint, controller) {
             }
           }
           if (requestedControllerFile) {
-            const requestedEndpoint = new (await require(`${requestedControllerFile}`))[requestedController]();
+            const requestedEndpoint = new (require(`${requestedControllerFile}`))[requestedController]();
             if (requestedEndpoint && requestedEndpoint.beforeAction) {
               for (const key in requestedEndpoint.beforeAction) {
                 for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
                   if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
                     if (loadedMiddlewares[`${capitalize(key)}Middleware`]) {
                       try {
-                        await (await require(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key](req, res)
+                        (require(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key](req, res)
                       } catch (e) {
-                        return reject(e);
+                        // return reject(e);
+                        return e;
                       }
                     }
                   }
@@ -47,29 +48,41 @@ function addRoute(type, endpoint, controller) {
               }
             };
             if (requestedEndpoint && requestedEndpoint[requestedAction]) {
-              await requestedEndpoint[requestedAction](req, res);
-              return resolve();
+              return requestedEndpoint[requestedAction](req, res);
+              // return resolve();
             } else {
-              return reject({
+              return {
                 status: 404,
                 response: {
                   message: 'Action not found'
                 }
-              });
+              };
+              // return reject({
+              //   status: 404,
+              //   response: {
+              //     message: 'Action not found'
+              //   }
+              // });
             };
           } else {
-            return reject({
+            return {
               status: 404,
               response: {
                 message: 'Controller not found'
               }
-            });
+            };
+            // return reject({
+            //   status: 404,
+            //   response: {
+            //     message: 'Controller not found'
+            //   }
+            // });
           };
         } else {
-          controller(req, res);
-          return resolve();
+          return controller(req, res);
+          // return resolve();
         };
-      });
+      // });
     },
   };
 };

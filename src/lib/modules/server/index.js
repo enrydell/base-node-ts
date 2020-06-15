@@ -8,9 +8,10 @@ exports.Server = class Server {
     createServer((req, res) => {
 
       // Main function that process all requests
-      processRequest(req,res).catch(err => {
-        console.log(err);
-      });
+      processRequest(req,res);
+      // .catch(err => {
+      //   console.log(err);
+      // });
       
     }).listen(environment.port, () => {
       logs.serverStarted(environment);

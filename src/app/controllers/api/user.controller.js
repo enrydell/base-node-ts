@@ -8,17 +8,22 @@ exports.UserController = class UserController {
 
   beforeAction = {
     'setUser': ['profile'],
-    'checkLogged': ['new'],
-    'setPermission': ['new']
+    'checkLogged': ['new', 'index'],
+    'setPermission': ['new', 'index']
   }
 
-  async index(req, res) {
-    const users = await User.all();
-
+  index(req, res) {
+    // const users = User.all();
+    User.all().then(users => {
+      res.json(User.mapUsers(users));
+    });
     // console.log.bind(req)('OIOIOI');
     // console.log({});
 
-    res.json(await User.mapUsers(users));
+    // res.json(await User.mapUsers(users));
+    // res.json(User.mapUsers(users));
+
+    // res.json();
   };
 
   async getUser(req, res) {
@@ -103,24 +108,48 @@ exports.UserController = class UserController {
     res.json();
   }
         
-  async getHello(req, res) {
-    await Promise.all([
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-      requests.get('http://localhost:3000/api/usuarios'),  
-    ]).then(_ => res.json());
+  getHello(req, res) {
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    requests.get('http://localhost:3000/api/usuarios');
+    return {
+      status: 200,
+      response: {}
+    };
+
   };
+
+  // async getHello(req, res) {
+  //   await Promise.all([
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //   ]).then(_ => res.json());
+  // };
 };

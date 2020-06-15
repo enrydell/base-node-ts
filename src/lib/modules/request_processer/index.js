@@ -45,7 +45,10 @@ function customizeConsoleLogging() {
   };
 }
 
-exports.processRequest = async function(req, res) {    
+exports.processRequest = function(req, res) {   
+  res.req = req;
+  req.res = res;
+   
   // Get when the request was recieved
   const date = new Date();
 
@@ -86,7 +89,7 @@ exports.processRequest = async function(req, res) {
   res['header'] = header;
 
   // When the request is fully received
-  req.on('end', async () => {
+  req.on('end', () => {
     paramsAsString += paramsDecoder.end();
 
     // Convert the params to a JSON
@@ -165,11 +168,13 @@ exports.processRequest = async function(req, res) {
     logs.entryRequest(req);
 
     // Logs the processing and run the route
-    await controllerExists ? logs.processingByControler(req) : logs.controllerNotFound(req);
-    if (controllerExists && !isObjectEmpty(req.params)) await logs.displayParameters(req);
-    await chosenRoute.routingFunction(req, res).catch(err => {
-      if (err) res.status(err.status).json(err.response);
-    });
-    await logs.finishedProcessing(res.statusCode, req);
+    controllerExists ? logs.processingByControler(req) : logs.controllerNotFound(req);
+    if (controllerExists && !isObjectEmpty(req.params)) logs.displayParameters(req);
+    const result = chosenRoute.routingFunction(req, res)
+    // .catch(err => {
+    //   if (err) res.status(err.status).json(err.response);
+    // });
+    if (result) res.status(result.status).json(result.response);
+    // await logs.finishedProcessing(res.statusCode, req);
   });
 };
