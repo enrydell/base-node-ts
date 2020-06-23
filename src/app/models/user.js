@@ -30,8 +30,7 @@ const UserSchema = Schema({
       if(value.length < 8) return { message: 'Senha precisa ter no mínimo 8 caracteres' };
     }
   },
-  email: String,
-  token: String
+  email: String
 
   // relationships: [
   //   {

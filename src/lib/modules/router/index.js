@@ -19,37 +19,22 @@ function addRoute(type, endpoint, controller) {
   routes[`${type}:${endpoint}`] = {
     controllerChosen: controller,
     routingFunction: (req, res) => {
-      // return new Promise((resolve,reject) => {
-        if (typeof(controller) == 'string') {
-          const requestedController = controller.split('.')[0];
-          const requestedAction = controller.split('.')[1];
-          let requestedControllerFile = loadedControllers[requestedController];
-          for(const key in loadedControllers) {
-            if(endpoint.indexOf(key.toLowerCase()) > -1) {
-              requestedControllerFile = loadedControllers[key][requestedController];
-            }
+      if (typeof(controller) == 'string') {
+        const requestedController = controller.split('.')[0];
+        const requestedAction = controller.split('.')[1];
+        let requestedControllerFile = loadedControllers[requestedController];
+
+        for(const key in loadedControllers) {
+          if(endpoint.indexOf(key.toLowerCase()) > -1) {
+            requestedControllerFile = loadedControllers[key][requestedController];
           }
-          if (requestedControllerFile) {
-            const requestedEndpoint = new (require(`${requestedControllerFile}`))[requestedController]();
-            if (requestedEndpoint && requestedEndpoint.beforeAction) {
-              for (const key in requestedEndpoint.beforeAction) {
-                for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
-                  if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
-                    if (loadedMiddlewares[`${capitalize(key)}Middleware`]) {
-                      try {
-                        (require(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key](req, res)
-                      } catch (e) {
-                        // return reject(e);
-                        return e;
-                      }
-                    }
-                  }
-                }
-              }
-            };
+        }
+        if (requestedControllerFile) {
+          const requestedEndpoint = new (require(`${requestedControllerFile}`))[requestedController]();
+
+          function runEndpoint() {
             if (requestedEndpoint && requestedEndpoint[requestedAction]) {
               return requestedEndpoint[requestedAction](req, res);
-              // return resolve();
             } else {
               return {
                 status: 404,
@@ -57,32 +42,57 @@ function addRoute(type, endpoint, controller) {
                   message: 'Action not found'
                 }
               };
-              // return reject({
-              //   status: 404,
-              //   response: {
-              //     message: 'Action not found'
+            };
+          }
+
+          if (requestedEndpoint && requestedEndpoint.beforeAction) {
+            const middlewares = [];
+            // for (const key in requestedEndpoint.beforeAction) {
+              // for (let index = 0; index < requestedEndpoint.beforeAction[key].length;) {
+              //   if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
+              //     if (loadedMiddlewares[`${capitalize(key)}Middleware`]) {
+              //       try {
+              //         const response = (require(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key](req, res, () => {
+              //           console.log(index)
+              //           index++;
+              //         });
+              //         if(response) return response;
+              //       } catch (e) {
+              //         return e;
+              //       }
+              //     } else {
+              //       index++;
+              //     }
               //   }
-              // });
-            };
-          } else {
-            return {
-              status: 404,
-              response: {
-                message: 'Controller not found'
+              // }
+            // }
+            for (const key in requestedEndpoint.beforeAction) {
+              for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
+                if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
+                  middlewares.push((require(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key]);
+                }
               }
-            };
-            // return reject({
-            //   status: 404,
-            //   response: {
-            //     message: 'Controller not found'
-            //   }
-            // });
+            }
+            const middlewaresStack = middlewares.reduceRight((next, middleware) => fn => {
+              return middleware(req, res, next);
+            }, () => {
+              return runEndpoint();
+            });
+            return middlewaresStack();
+          } else {
+            return runEndpoint();
           };
         } else {
-          return controller(req, res);
-          // return resolve();
+          return {
+            status: 404,
+            response: {
+              message: 'Controller not found'
+            }
+          };
         };
-      // });
+      } else {
+        return controller(req, res);
+      };
     },
   };
 };
@@ -164,7 +174,7 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
       if (req.params == '') needsToParse = true;
       if (!needsToParse) {
 
-        // Attach the URL param to the URL params attribute
+        // Attach the URL param to the urlParams attribute
         req.urlParams[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
 
       } else {

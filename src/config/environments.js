@@ -21,4 +21,4 @@ const environments = {
 
 const chosenEnvironment = process.env.NODE_ENV == 'production' ? 'production' : (process.env.NODE_ENV == 'homolog' ? 'homolog' : 'development');
 environments[chosenEnvironment]['getEnv'] = () => chosenEnvironment.toUpperCase();
-exports.environment = environments[chosenEnvironment];
+module.exports = environments[chosenEnvironment];

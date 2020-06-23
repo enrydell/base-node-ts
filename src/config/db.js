@@ -1,4 +1,4 @@
-const { environment } = require('./environments');
+const environment = require('./environments');
 
 const db = {
   development: {
@@ -12,4 +12,4 @@ const db = {
   }
 }
 
-exports.db = db[environment.envType];
+module.exports = db[environment.envType];

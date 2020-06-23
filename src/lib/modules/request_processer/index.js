@@ -4,17 +4,7 @@ const { router } = require("../router");
 const { logs } = require("../logs");
 const { hash, status, json, header, isObjectEmpty, UUID } = require("../helpers");
 const { environment } = require('@config/environments');
-
-async function hashAllPasswords(json) {
-  for (const key in json) {
-    if (key.toString().includes('password')) {
-      json['unhashedPassword'] = json[key];
-      json['password'] = await hash(json[key]);
-    } else if (typeof(json[key]) == 'object') {
-      await hashAllPasswords(json[key]);
-    };
-  }
-};
+const { ServerResponse } = require('http');
 
 const prevLogFunction = console.log;
 
@@ -116,18 +106,9 @@ exports.processRequest = function(req, res) {
     delete params['_method'];
 
     // Generate request ID
-    let id;
-    if (req.headers['X-Request-Id']) {
-      id = req.headers['X-Request-Id'];
-    } else {
-      id = UUID();
-    }
-
-    /**
-     * The Helper.isValid method takes a plain text string and a hash to check if the string is valid against the hash,
-     * so it is no longer needed to hash them in advance
-     */
-    // await hashAllPasswords(params);
+    let id = UUID();
+    req.headers['x-request-id'] = id;
+    res.setHeader('x-request-id', id);
 
     // Build the Data object to send to the controller
     const data = {
@@ -170,11 +151,8 @@ exports.processRequest = function(req, res) {
     // Logs the processing and run the route
     controllerExists ? logs.processingByControler(req) : logs.controllerNotFound(req);
     if (controllerExists && !isObjectEmpty(req.params)) logs.displayParameters(req);
-    const result = chosenRoute.routingFunction(req, res)
-    // .catch(err => {
-    //   if (err) res.status(err.status).json(err.response);
-    // });
-    if (result) res.status(result.status).json(result.response);
-    // await logs.finishedProcessing(res.statusCode, req);
+    const result = chosenRoute.routingFunction(req, res);
+    if (result && !(result instanceof ServerResponse)) res.status(result.status || 200).json(result.response);
+    // logs.finishedProcessing(res.statusCode, req);
   });
 };

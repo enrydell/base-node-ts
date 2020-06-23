@@ -1,20 +1,28 @@
-exports.checkLogged = function(req, res) {
-  // return new Promise((resolve, reject) => {
-    req.user = {};
-    req.user.type = 'Common';
-    // console.log(req.user)
-    // for(let i = 0; i < 10000000; i++) {
-    //   if(i % 10 == 0) console.log(i)
-    // }
-    // if (req.user.type != 'Admin') {
-      // res.status(400).json({ message: 'Login required' });
-    //   return reject({
-    //     statusCode: 400,
-    //     response: {
-    //       message: 'Login required'
-    //     }
-    //   })
-    // }
-    // return resolve();
-  // });
+const jwt = require('jsonwebtoken');
+const secrets = require('@config/secrets');
+const application = require('@config/application');
+
+exports.checkLogged = function(req, res, next) {
+  if (req.headers['x-access-token']) {
+    try {
+      const verified = jwt.verify(req.headers['x-access-token'], secrets.JWT_PUBLIC_KEY, application.jwtVerifyOptions);
+      res.setHeader('x-access-token', req.headers['x-access-token']);
+      req.userId = verified.id;
+      next();
+    } catch (e) {
+      return {
+        status: 401,
+        response: {
+          message: 'Please, login first'
+        }
+      }
+    }
+  } else {
+    return {
+      status: 401,
+      response: {
+        message: 'Token not provided'
+      }
+    }
+  }
 }

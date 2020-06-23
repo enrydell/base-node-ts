@@ -12,43 +12,23 @@ const get = (url, options = {
   }
 }) => {
   return new Promise((resolve, reject) => {
-    // if (url.split('//')[0] == 'http:') {
-      http.get(url, options, res => {
-        const { statusCode } = res;
-        let body = '';
-        res.on('data', data => {
-          body += paramsDecoder.write(data);
-        });
-        res.on('end', () => {
-          body += paramsDecoder.end();
-          if(statusCode == 200) {
-            return resolve(JSON.parse(body));
-          } else {
-            return reject(JSON.parse(body));
-          };
-        });
-      }).on('error', err => {
-        return reject(err);
+    http.get(url, options, res => {
+      const { statusCode } = res;
+      let body = '';
+      res.on('data', data => {
+        body += paramsDecoder.write(data);
       });
-    // } else {
-    //   https.get(url, options, res => {
-    //     const { statusCode } = res;
-    //     let body = '';
-    //     res.on('data', data => {
-    //       body += paramsDecoder.write(data);
-    //     });
-    //     res.on('end', () => {
-    //       body += paramsDecoder.end();
-    //       if(statusCode == 200) {
-    //         return resolve(JSON.parse(body));
-    //       } else {
-    //         return reject(JSON.parse(body));
-    //       };
-    //     });
-    //   }).on('error', err => {
-    //     return reject(err);
-    //   });
-    // };
+      res.on('end', () => {
+        body += paramsDecoder.end();
+        if(statusCode == 200) {
+          return resolve(JSON.parse(body));
+        } else {
+          return reject(JSON.parse(body));
+        };
+      });
+    }).on('error', err => {
+      return reject(err);
+    });
   });
 };
 
@@ -60,37 +40,20 @@ const post = (url, body, options = {
   }
 }) => {
   return new Promise((resolve, reject) => {
-    // if (url.split('//')[0] == 'http:') {
-      const req = http.request(url, options, res => {
-        let body = '';
-        res.on('data', data => {
-          body += paramsDecoder.write(data);
-        });
-        res.on('end', () => {
-          body += paramsDecoder.end();
-          return resolve(JSON.parse(body));
-        });
-        return }).on('error', err => {
-        return reject(err);
+    const req = http.request(url, options, res => {
+      let body = '';
+      res.on('data', data => {
+        body += paramsDecoder.write(data);
       });
-      req.write(JSON.stringify(body));
-      req.end();
-    // } else {
-    //   const req = https.request(url, options, res => {
-    //     let body = '';
-    //     res.on('data', data => {
-    //       body += paramsDecoder.write(data);
-    //     });
-    //     res.on('end', () => {
-    //       body += paramsDecoder.end();
-    //       return resolve(JSON.parse(body));
-    //     });
-    //     return }).on('error', err => {
-    //     return reject(err);
-    //   });
-    //   req.write(JSON.stringify(body));
-    //   req.end();
-    // };
+      res.on('end', () => {
+        body += paramsDecoder.end();
+        return resolve(JSON.parse(body));
+      });
+      return }).on('error', err => {
+      return reject(err);
+    });
+    req.write(JSON.stringify(body));
+    req.end();
   });
 };
 

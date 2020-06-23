@@ -29,13 +29,13 @@ function status(httpCode) {
   return this;
 };
 
-function json(body) {
+function json(body = {}) {
   const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
   const bodyString = JSON.stringify(chunk);
   this.setHeader('Content-Type', 'application/json');
   this.end(bodyString);
   if (this.statusCode >= 400) {
-    logs.error(isObjectEmpty(body) ? { message: 'Not Found' } : body);
+    logs.error(this, isObjectEmpty(body) ? { message: 'Not Found' } : body);
   } else {
     logs.finishedProcessing(this.statusCode, this.req);
   };
@@ -50,11 +50,6 @@ function json(body) {
 //     logs.error(isObjectEmpty(body) ? { message: 'Not Found' } : body);
 //   };
 // };
-
-// function hashDeprecated(value) {
-//   const secret = 'ThisIsAGiantVeryLongSecretToUseOnHashing';
-//   return createHmac('sha256', secret).update(value).digest('hex');
-// }
 
 async function hash(value) {
   return await bcrypt.hash(value, 8);

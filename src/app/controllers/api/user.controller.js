@@ -7,9 +7,13 @@ const { Phone } = require('../../models/phone');
 exports.UserController = class UserController {
 
   beforeAction = {
+    'checkLogged': ['profile'],
     'setUser': ['profile'],
-    'checkLogged': ['new', 'index'],
     'setPermission': ['new', 'index']
+  }
+
+  profile(req, res) {
+    res.json(req.currentUser.map());
   }
 
   index(req, res) {
@@ -33,10 +37,6 @@ exports.UserController = class UserController {
     } else {
       res.status(404).json({ message: 'Usuário não encontrado' });
     }
-  }
-
-  async profile(req, res) {
-    res.json(await req.currentUser.map());
   }
 
   async new(req, res) {
