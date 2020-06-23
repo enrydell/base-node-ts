@@ -17,3 +17,5 @@ Ver como ficarão os one-to-many, many-to-many e one-to-one. Rever um pouco o m�
 100% ainda. Pesquisar o que são os indexes do MongoDB.
 
 Falta terminar a documentação do database e fazer a do controllers_loader.
+
+Talvez pôr um blacklist de JWT tokens por conta do logout, já que não há outra forma de invalidar um token sem que ele expire.
