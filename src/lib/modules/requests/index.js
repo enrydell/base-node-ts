@@ -2,7 +2,6 @@ const http = require("http");
 const https = require("https");
 const { StringDecoder } = require("string_decoder");
 
-
 const paramsDecoder = new StringDecoder('utf-8');
 
 const get = (url, options = {

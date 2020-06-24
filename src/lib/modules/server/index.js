@@ -8,7 +8,7 @@ module.exports = class Server {
     createServer((req, res) => {
 
       // Main function that process all requests
-      requestProcesser(req,res);
+      requestProcesser(req, res);
       
     }).listen(environment.port, () => {
       logs.serverStarted(environment);

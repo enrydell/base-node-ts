@@ -1,5 +1,5 @@
 const logs = require("../logs");
-const { createHmac, randomBytes } = require('crypto');
+const { randomBytes } = require('crypto');
 const bcrypt = require('bcrypt');
 
 /**

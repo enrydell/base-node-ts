@@ -91,18 +91,18 @@ function del(endpoint, ...handlers) {
 function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
   if (partOfRoute.startsWith(':')) {
     if (req !== null) {
-      let needsToParse = false;
-      if (req.params == '') needsToParse = true;
-      if (!needsToParse) {
+      // let needsToParse = false;
+      // if (req.params == '') needsToParse = true;
+      // if (!needsToParse) {
 
         // Attach the URL param to the urlParams attribute
         req.urlParams[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
 
-      } else {
-        const param = new Object();
-        param[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
-        req.urlParams = param;
-      };
+      // } else {
+      //   const param = new Object();
+      //   param[partOfRoute.replace(/:/, '')] = partOfEndpointRequested;
+      //   req.urlParams = param;
+      // };
     };
     return true;
   } else if(partOfRoute == partOfEndpointRequested) {

@@ -1,5 +1,4 @@
 const environment = require('@config/environments');
-const application = require('@config/application');
 let fs = require('fs');
 let path = require('path');
 const loggingDir = path.join(__dirname, '../../../.logs');
@@ -125,15 +124,9 @@ const logs = {
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Processing by ${req.controllerChosen}()`);
   },
   displayParameters: req => {
-    let params;
-    if(application.manipulateParamsLogging) {
-      params = application.manipulateParamsLogging(req.params);
-    } else {
-      params = req.params;
-    }
     const date = req.date;
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(params))}${colors.Reset}`);
-    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(params))}`);
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}`);
   },
   controllerNotFound: req => {
     const date = new Date();

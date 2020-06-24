@@ -8,11 +8,11 @@ module.exports = {
   filterOut: ['password'],
 
   /**
-   * If you need to do something to the params before showing them in the logs,
+   * If you need to do something to the params before processing them,
    * like decrypting them.
    * But, the params listed above will still be filtered out.
    */
-  manipulateParamsLogging: function(params) {
+  manipulateParams: function(params) {
     return params;
   },
 

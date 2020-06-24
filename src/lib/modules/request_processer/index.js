@@ -6,6 +6,7 @@ const auth = require('../auth');
 const { status, json, header, isObjectEmpty, UUID } = require("../helpers");
 const environment = require('@config/environments');
 const { ServerResponse } = require('http');
+const application = require('@config/application');
 
 const prevLogFunction = console.log;
 
@@ -155,6 +156,9 @@ module.exports = function(req, res) {
     req.urlParams = {};
 
     // Append the params object
+    if(application.manipulateParams) {
+      params = application.manipulateParams(params);
+    }
     req.params = params;
 
     // Get the right controller
