@@ -57,7 +57,7 @@ const post = (url, body, options = {
   });
 };
 
-exports.requests = {
+module.exports = {
   get,
   post
 };

@@ -1,4 +1,4 @@
-const { logs } = require("../logs");
+const logs = require("../logs");
 const { createHmac, randomBytes } = require('crypto');
 const bcrypt = require('bcrypt');
 
@@ -32,7 +32,8 @@ function status(httpCode) {
 function json(body = {}) {
   const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
   const bodyString = JSON.stringify(chunk);
-  this.setHeader('Content-Type', 'application/json');
+  this.header('Content-Type', 'application/json');
+  this.header('x-access-token', this.req.headers['x-access-token'] || null);
   this.end(bodyString);
   if (this.statusCode >= 400) {
     logs.error(this, isObjectEmpty(body) ? { message: 'Not Found' } : body);
@@ -41,15 +42,6 @@ function json(body = {}) {
   };
   return this;
 };
-
-// function json(body = {}) {
-//   const bodyString = JSON.stringify(this.statusCode == 404 ? (isObjectEmpty(body) ? { message: 'Not Found' } : body) : body);
-//   this.setHeader('Content-Type', 'application/json');
-//   this.end(bodyString);
-//   if (this.statusCode >= 400) {
-//     logs.error(isObjectEmpty(body) ? { message: 'Not Found' } : body);
-//   };
-// };
 
 async function hash(value) {
   return await bcrypt.hash(value, 8);

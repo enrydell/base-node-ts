@@ -2,7 +2,7 @@ const { MongoClient, ObjectId } = require('mongodb');
 const packageJson = require('../../../../package.json');
 const { readdirSync } = require("fs");
 const { join } = require("path");
-const { logs } = require('../logs');
+const logs = require('../logs');
 const { isObjectEmpty, stringToISOStringDate, hash, isValid } = require('../helpers');
 
 let db, dbName, isConsole, url = '', indexes = {};
@@ -65,7 +65,7 @@ async function createValidations(db) {
         // let modelSchema = {};
         // let properties = {};
         // let required = [];
-        const model = importedClass[key];
+        const model = importedClass;
         // for (let schemaKey of Object.keys(model.schema)) {
         //   if (schemaKey != 'handlers') {
         //     const newPropertie = {};
@@ -199,7 +199,7 @@ function stablishConnection() {
   });
 }
 
-exports.dbConnect = function(mongoURL, isOnConsole = false) {
+function connect(mongoURL, isOnConsole = false) {
   url = mongoURL;
   isConsole = isOnConsole;
   return new Promise((resolve, reject) => {
@@ -492,13 +492,16 @@ const mongoStaticsMethods = {
               console.log(err);
               return reject({name: err.name, message: err.errmsg});
             }
-            // client.close();
-            const objs = []
-            for(const item of result) {
-              delete item['_id'];
-              if (item) objs.push(new loadedClasses[this.class](item))
+            if (result.length > 0) {
+              const objs = []
+              for(const item of result) {
+                delete item['_id'];
+                if (item) objs.push(new loadedClasses[this.class](item))
+              }
+              resolve(objs[0]);
+            } else {
+              reject('Not found');
             }
-            resolve(objs[0]);
           });
         });
       } else {
@@ -843,7 +846,7 @@ const mongoObjectMethods = {
 //   return loadedClasses[modelName];
 // }
 
-exports.Schema = function(schema) {
+function Schema(schema) {
   let properties = {};
   let required = [];
   for (let schemaKey of Object.keys(schema)) {
@@ -988,7 +991,7 @@ exports.Schema = function(schema) {
   return newSchema;
 }
 
-exports.Model = function(modelName, schema) {
+function Model(modelName, schema) {
   const modelStructure = schema.modelSchema;
   loadedClasses[modelName] = function(params) {
     for (let attribute in { ...modelStructure }) {
@@ -1138,4 +1141,10 @@ exports.Model = function(modelName, schema) {
   indexes[modelName].push('id');
 
   return loadedClasses[modelName];
+}
+
+module.exports = {
+  connect,
+  Schema,
+  Model
 }

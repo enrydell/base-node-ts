@@ -18,4 +18,6 @@ Ver como ficarão os one-to-many, many-to-many e one-to-one. Rever um pouco o m�
 
 Falta terminar a documentação do database e fazer a do controllers_loader.
 
-Talvez pôr um blacklist de JWT tokens por conta do logout, já que não há outra forma de invalidar um token sem que ele expire.
+Talvez pôr um blacklist de JWT por conta do logout, já que não há outra forma de invalidar um token sem que ele expire.
+
+Escrever a documentação do módulo de autenticação.

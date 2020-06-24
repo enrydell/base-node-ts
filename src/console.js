@@ -1,9 +1,9 @@
 require('module-alias/register');
 const repl = require('repl');
-const { dbConnect } = require('@base/database');
+const database = require('@base/database');
 const fileSystem = require('fs');
 const path = require('path');
-const { db } = require('@config/db');
+const db = require('@config/db');
 
 async function startConsole() {
   /**
@@ -29,23 +29,27 @@ async function startConsole() {
     })
   })
 
-  const { birthtime } = fileSystem.statSync(path.join(__dirname, 'lib/.console_history'));
-  const now = new Date();
-
   const historyFile = path.join(__dirname, 'lib/.console_history');
-  let history = fileSystem.readFileSync(historyFile);
+  let history;
 
-  // 3600000 milliseconds = 1 hour
-  const day = 5 * 3600000;
-  if (now.getTime() - birthtime.getTime() > day) {
-    fileSystem.unlinkSync(historyFile);
+  if(fileSystem.existsSync(historyFile)) {
+    const { birthtime } = fileSystem.statSync(historyFile);
+    const now = new Date();
+
+    history = fileSystem.readFileSync(historyFile);
+  
+    // 3600000 milliseconds = 1 hour
+    const day = 5 * 3600000;
+    if (now.getTime() - birthtime.getTime() > day) {
+      fileSystem.unlinkSync(historyFile);
+    }
   }
 
   /**
    * The connection to the database is created
    * and the REPL server is started
    */
-  await dbConnect(db.url, true).then(_ => {
+  await database.connect(db.url, true).then(_ => {
     console.log('quit(), exit() or Ctrl+C to quit the application');
     console.log('.editor to enter Editor mode. Useful to treat the console more like an IDE');
     console.log();
@@ -54,7 +58,7 @@ async function startConsole() {
       prompt: 'DBConsole > ',
     });
 
-    history.toString()
+    if(history) history.toString()
     .split('\n')
     .reverse()
     .filter(line => line.trim())
@@ -62,7 +66,7 @@ async function startConsole() {
 
     
     models.forEach(model => {
-      replServer.context[`${model.model}`] = (require(model.path))[model.model];
+      replServer.context[`${model.model}`] = require(model.path);
     });
 
     function endConsole() {

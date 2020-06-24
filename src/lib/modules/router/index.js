@@ -1,24 +1,22 @@
 const { loadControllers } = require("../controllers_loader");
-const { loadMiddlewares } = require('../middlewares_loader');
 
 const loadedControllers = loadControllers();
-const loadedMiddlewares = loadMiddlewares();
 
-const routes = new Object();
-
-const capitalize = s => {
-  if (typeof s !== 'string') return '';
-  return s.charAt(0).toUpperCase() + s.slice(1);
-};
+const routes = {};
+const middlewares = [];
 
 /**
  * HTTP Methods accepted
  */
 
-function addRoute(type, endpoint, controller) {
+function addRoute(type, endpoint, ...handlers) {
+  const controller = handlers[handlers.length - 1];
+  handlers.pop();
+  handlers = [...middlewares, ...handlers];
   routes[`${type}:${endpoint}`] = {
     controllerChosen: controller,
-    routingFunction: (req, res) => {
+    endpointMiddlewares: handlers,
+    routingFunction: function(req, res) {
       if (typeof(controller) == 'string') {
         const requestedController = controller.split('.')[0];
         const requestedAction = controller.split('.')[1];
@@ -30,7 +28,7 @@ function addRoute(type, endpoint, controller) {
           }
         }
         if (requestedControllerFile) {
-          const requestedEndpoint = new (require(`${requestedControllerFile}`))[requestedController]();
+          const requestedEndpoint = require(`${requestedControllerFile}`);
 
           function runEndpoint() {
             if (requestedEndpoint && requestedEndpoint[requestedAction]) {
@@ -45,43 +43,12 @@ function addRoute(type, endpoint, controller) {
             };
           }
 
-          if (requestedEndpoint && requestedEndpoint.beforeAction) {
-            const middlewares = [];
-            // for (const key in requestedEndpoint.beforeAction) {
-              // for (let index = 0; index < requestedEndpoint.beforeAction[key].length;) {
-              //   if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
-              //     if (loadedMiddlewares[`${capitalize(key)}Middleware`]) {
-              //       try {
-              //         const response = (require(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key](req, res, () => {
-              //           console.log(index)
-              //           index++;
-              //         });
-              //         if(response) return response;
-              //       } catch (e) {
-              //         return e;
-              //       }
-              //     } else {
-              //       index++;
-              //     }
-              //   }
-              // }
-            // }
-            for (const key in requestedEndpoint.beforeAction) {
-              for (let index = 0; index < requestedEndpoint.beforeAction[key].length; index++) {
-                if (requestedEndpoint.beforeAction[key][index] == requestedAction) {
-                  middlewares.push((require(loadedMiddlewares[`${capitalize(key)}Middleware`]))[key]);
-                }
-              }
-            }
-            const middlewaresStack = middlewares.reduceRight((next, middleware) => fn => {
-              return middleware(req, res, next);
-            }, () => {
-              return runEndpoint();
-            });
-            return middlewaresStack();
-          } else {
+          const middlewaresStack = this.endpointMiddlewares.reduceRight((next, middleware) => fn => {
+            return middleware(req, res, next);
+          }, () => {
             return runEndpoint();
-          };
+          });
+          return middlewaresStack();
         } else {
           return {
             status: 404,
@@ -97,70 +64,24 @@ function addRoute(type, endpoint, controller) {
   };
 };
 
-/**
- * This is for when adding the middleware through the routes file
- */
-// function addRoute(type, endpoint, controller, middleware = () => {}) {
-//   routes[`${type}:${endpoint}`] = {
-//     controllerChosen: controller,
-//     routingFunction: (req, res) => {
-//       return new Promise( async (resolve,reject) => {
-//         if (typeof(controller) == 'string') {
-//           const middlewareSucceeded = middleware ? await middleware(req, res) : { statusCode: 200, response: {} };
-//           if(middlewareSucceeded.statusCode == 200) {
-//             const requestedController = controller.split('.')[0];
-//             const requestedAction = controller.split('.')[1];
-//             if(loadedControllers[requestedController]) {
-//               const requestedEndpoint = new (await require(`${loadedControllers[requestedController]}`))[requestedController]();
-//               if (requestedEndpoint && requestedEndpoint[requestedAction]) {
-//                 requestedEndpoint[requestedAction](req, res);
-//                 return resolve();
-//               } else {
-//                 return reject({
-//                   statusCode: 404,
-//                   response: {
-//                     message: 'Action not found'
-//                   }
-//                 });
-//               };
-//             } else {
-//               return reject({
-//                 statusCode: 404,
-//                 response: {
-//                   message: 'Controller not found'
-//                 }
-//               });
-//             };
-//           } else {
-//             return reject(middlewareSucceeded);
-//           };
-//         } else {
-//           controller(req, res);
-//           return resolve();
-//         };
-//       });
-//     },
-//   };
-// };
-
-function get(endpoint, controller) {
-  addRoute('GET', endpoint, controller);
+function get(endpoint, ...handlers) {
+  addRoute('GET', endpoint, ...handlers);
 };
 
-function post(endpoint, controller) {
-  addRoute('POST', endpoint, controller);
+function post(endpoint, ...handlers) {
+  addRoute('POST', endpoint, ...handlers);
 };
 
-function put(endpoint, controller) {
-  addRoute('PUT', endpoint, controller);
+function put(endpoint, ...handlers) {
+  addRoute('PUT', endpoint, ...handlers);
 };
 
-function patch(endpoint, controller) {
-  addRoute('PATCH', endpoint, controller);
+function patch(endpoint, ...handlers) {
+  addRoute('PATCH', endpoint, ...handlers);
 };
 
-function del(endpoint, controller) {
-  addRoute('DELETE', endpoint, controller);
+function del(endpoint, ...handlers) {
+  addRoute('DELETE', endpoint, ...handlers);
 };
 
 /**
@@ -254,10 +175,21 @@ get('notFound', (req, res) => {
 });
 
 /**
+ * Functions to manipulate the middlewares pipeline
+ */
+function use(...middleware) {
+  middlewares.concat(middleware);
+}
+
+function group(endpoints, ...middleware) {
+  endpoints(middleware);
+}
+
+/**
  * Exporting the data
  */
 
-exports.router = {
+module.exports = {
   get,
   post,
   put,
@@ -265,5 +197,7 @@ exports.router = {
   del,
   getRoute,
   routeExists,
-  routes
+  routes,
+  use,
+  group
 };

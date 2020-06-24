@@ -16,4 +16,4 @@ const PhoneSchema = Schema({
   // ]
 });
 
-exports.Phone = Model('Phone', PhoneSchema);
+module.exports = Model('Phone', PhoneSchema);

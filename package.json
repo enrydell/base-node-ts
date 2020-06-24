@@ -23,7 +23,9 @@
   "homepage": "https://gitlab.com/henriquedell/base-node#readme",
   "_moduleAliases": {
     "@base": "src/lib/modules",
-    "@config": "src/config"
+    "@config": "src/config",
+    "@app": "src/app",
+    "@helpers": "src/helpers"
   },
   "dependencies": {
     "bcrypt": "^4.0.1",

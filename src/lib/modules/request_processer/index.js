@@ -1,9 +1,10 @@
 const { parse } = require("url");
 const { StringDecoder } = require("string_decoder");
-const { router } = require("../router");
-const { logs } = require("../logs");
-const { hash, status, json, header, isObjectEmpty, UUID } = require("../helpers");
-const { environment } = require('@config/environments');
+const router = require("../router");
+const logs = require("../logs");
+const auth = require('../auth');
+const { status, json, header, isObjectEmpty, UUID } = require("../helpers");
+const environment = require('@config/environments');
 const { ServerResponse } = require('http');
 
 const prevLogFunction = console.log;
@@ -35,9 +36,30 @@ function customizeConsoleLogging() {
   };
 }
 
-exports.processRequest = function(req, res) {   
+module.exports = function(req, res) {   
   res.req = req;
   req.res = res;
+
+  req.login = function(user, callback) {
+    try {
+      auth.signIn(user, this);
+      callback(false);
+    } catch(e) {
+      callback(e);
+    }
+  }
+
+  req.logout = function() {
+    auth.logOut(this);
+  }
+
+  req.verify = function(token) {
+    return auth.verify(token);
+  }
+
+  req.retrieveUserID = function(callback) {
+    auth.retrieveUserID.bind(req)(callback);
+  }
    
   // Get when the request was recieved
   const date = new Date();
@@ -108,7 +130,7 @@ exports.processRequest = function(req, res) {
     // Generate request ID
     let id = UUID();
     req.headers['x-request-id'] = id;
-    res.setHeader('x-request-id', id);
+    res.header('x-request-id', id);
 
     // Build the Data object to send to the controller
     const data = {

@@ -1,9 +1,13 @@
 const { readdirSync, lstatSync } = require("fs");
 const { join } = require("path");
 
-const capitalize = (s) => {
+const capitalize = s => {
   if (typeof s !== 'string') return '';
-  return s.charAt(0).toUpperCase() + s.slice(1);
+  let capitalized = '';
+  s.split('_').forEach(part => {
+    capitalized += part.charAt(0).toUpperCase() + part.slice(1)
+  })
+  return capitalized;
 };
 
 let controllers = {};

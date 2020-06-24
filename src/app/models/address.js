@@ -10,4 +10,4 @@ const AddressSchema = Schema({
   // ]
 });
 
-exports.Address = Model('Address', AddressSchema);
+module.exports = Model('Address', AddressSchema);

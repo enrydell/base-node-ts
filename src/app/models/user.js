@@ -1,5 +1,5 @@
 const { Schema, Model } = require('@base/database');
-const { Address } = require('./address');
+const Address = require('./address');
 
 const UserSchema = Schema({
   name: String,
@@ -76,4 +76,4 @@ UserSchema.static.mapUsers = function(array) {
   return array.map(item => item.map());
 }
 
-exports.User = Model('User', UserSchema);
+module.exports = Model('User', UserSchema);

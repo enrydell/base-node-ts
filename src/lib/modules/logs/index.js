@@ -162,7 +162,7 @@ const logs = {
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${res.getHeader('x-request-id')}] Error raised: ${body.message}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${res.getHeader('x-request-id')}] Error raised: ${body.message}`);
   },
-  mongdodb: (action, isConsole) => {
+  mongdodb: (action) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} ${colors.FgWhite}${action}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} MongoDB: ${action}`);
@@ -178,4 +178,4 @@ const logs = {
  * Exporting the data
  */
 
-exports.logs = logs;
+module.exports = logs;
