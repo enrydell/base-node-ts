@@ -1,6 +1,6 @@
-const { loadControllers } = require("../controllers_loader");
+// const { loadControllers } = require("../controllers_loader");
 
-const loadedControllers = loadControllers();
+// const loadedControllers = loadControllers();
 
 const routes = {};
 const middlewares = [];
@@ -17,49 +17,55 @@ function addRoute(type, endpoint, ...handlers) {
     controllerChosen: controller,
     endpointMiddlewares: handlers,
     routingFunction: function(req, res) {
-      if (typeof(controller) == 'string') {
-        const requestedController = controller.split('.')[0];
-        const requestedAction = controller.split('.')[1];
-        let requestedControllerFile = loadedControllers[requestedController];
-
-        for(const key in loadedControllers) {
-          if(endpoint.indexOf(key.toLowerCase()) > -1) {
-            requestedControllerFile = loadedControllers[key][requestedController];
-          }
-        }
-        if (requestedControllerFile) {
-          const requestedEndpoint = require(`${requestedControllerFile}`);
-
-          function runEndpoint() {
-            if (requestedEndpoint && requestedEndpoint[requestedAction]) {
-              return requestedEndpoint[requestedAction](req, res);
-            } else {
-              return {
-                status: 404,
-                response: {
-                  message: 'Action not found'
-                }
-              };
-            };
-          }
-
-          const middlewaresStack = this.endpointMiddlewares.reduceRight((next, middleware) => fn => {
-            return middleware(req, res, next);
-          }, () => {
-            return runEndpoint();
-          });
-          return middlewaresStack();
-        } else {
-          return {
-            status: 404,
-            response: {
-              message: 'Controller not found'
-            }
-          };
-        };
-      } else {
+      const middlewaresStack = this.endpointMiddlewares.reduceRight((next, middleware) => fn => {
+        return middleware(req, res, next);
+      }, () => {
         return controller(req, res);
-      };
+      });
+      return middlewaresStack();
+      // if (typeof(controller) == 'string') {
+      //   const requestedController = controller.split('.')[0];
+      //   const requestedAction = controller.split('.')[1];
+      //   let requestedControllerFile = loadedControllers[requestedController];
+
+      //   for(const key in loadedControllers) {
+      //     if(endpoint.indexOf(key.toLowerCase()) > -1) {
+      //       requestedControllerFile = loadedControllers[key][requestedController];
+      //     }
+      //   }
+      //   if (requestedControllerFile) {
+      //     const requestedEndpoint = require(`${requestedControllerFile}`);
+
+      //     function runEndpoint() {
+      //       if (requestedEndpoint && requestedEndpoint[requestedAction]) {
+      //         return requestedEndpoint[requestedAction](req, res);
+      //       } else {
+      //         return {
+      //           status: 404,
+      //           response: {
+      //             message: 'Action not found'
+      //           }
+      //         };
+      //       };
+      //     }
+
+      //     const middlewaresStack = this.endpointMiddlewares.reduceRight((next, middleware) => fn => {
+      //       return middleware(req, res, next);
+      //     }, () => {
+      //       return runEndpoint();
+      //     });
+      //     return middlewaresStack();
+      //   } else {
+      //     return {
+      //       status: 404,
+      //       response: {
+      //         message: 'Controller not found'
+      //       }
+      //     };
+      //   };
+      // } else {
+      //   return controller(req, res);
+      // };
     },
   };
 };

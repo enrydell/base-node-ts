@@ -1,4 +1,5 @@
 const environment = require('@config/environments');
+const application = require('@config/application');
 let fs = require('fs');
 let path = require('path');
 const loggingDir = path.join(__dirname, '../../../.logs');
@@ -115,17 +116,19 @@ const logs = {
   },
   entryRequest: req => {
     console.log();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(req.date) : ''} Router Started:${colors.Reset}${colors.Dim} [${req.id}] ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}${colors.Reset}`);
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(req.date) : ''} Router Started:${colors.Reset}${colors.FgWhite} [${req.id}] Started ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(req.date)} Router Started: [${req.id}] ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}`);
   },
   processingByControler: req => {
-    const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Processing by ${colors.Bright}${req.controllerChosen}()${colors.Reset}`);
-    logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Processing by ${req.controllerChosen}()`);
+    if (req.controllerChosen.name) {
+      const date = new Date();
+      console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Processing by ${colors.Bright}${req.controllerChosen.name}()${colors.Reset}`);
+      logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Processing by ${req.controllerChosen.name}()`);
+    }
   },
   displayParameters: req => {
-    const date = req.date;
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
+    const date = new Date();
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Parameters: ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}`);
   },
   controllerNotFound: req => {
@@ -136,8 +139,8 @@ const logs = {
   
   finishedProcessing: (httpCode, req) => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Ended:${colors.Reset} ${colors.FgWhite}[${req.id}] Completed ${req.protocol} ${req.method} "/${req.path}" with a ${httpCode} in ${date.getMilliseconds() - req.date.getMilliseconds()}ms${colors.Reset}`);
-    logToFile(`${logs.logWarningDatesMessages(date)} Router Ended: [${req.id}] Completed ${req.protocol} ${req.method} "/${req.path}" with a ${httpCode} in ${date.getMilliseconds() - req.date.getMilliseconds()}ms`);
+    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Ended:${colors.Reset} ${colors.FgWhite}[${req.id}] Completed ${req.protocol} ${req.method} "/${req.path}" with ${httpCode} in ${date.getMilliseconds() - req.date.getMilliseconds()}ms${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Ended: [${req.id}] Completed ${req.protocol} ${req.method} "/${req.path}" with ${httpCode} in ${date.getMilliseconds() - req.date.getMilliseconds()}ms`);
     console.log('\n');
   },
 
