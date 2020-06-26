@@ -12,4 +12,4 @@ const db = {
   }
 }
 
-module.exports = db[environment.envType];
+module.exports = db[environment.getEnv()];

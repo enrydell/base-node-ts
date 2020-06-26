@@ -3,13 +3,13 @@ const application = require('@config/application');
 let fs = require('fs');
 let path = require('path');
 const loggingDir = path.join(__dirname, '../../../.logs');
-const loggingFile = `${loggingDir}/${environment.envType}.log`;
+const loggingFile = `${loggingDir}/${environment.getEnv()}.log`;
 
 
 /**
  * Some append log functions to files
  */
-if(environment.envType == 'development') {
+if(environment.getEnv() == 'development') {
   if(!fs.existsSync(loggingDir)) {
     fs.mkdirSync(loggingDir);
   }
@@ -106,41 +106,41 @@ const logs = {
   },
   dbConnected: _ => {
     const date = new Date();
-    console.log(`${colors.FgGreen}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Server:${colors.Reset} Connected to the Database`);
+    console.log(`${colors.FgGreen}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Server:${colors.Reset} Connected to the Database`);
     logToFile(`${logs.logWarningDatesMessages(date)} Server: Connected to the Database`);
   },
   serverStarted: env => {
     const date = new Date();
-    console.log(`${colors.FgGreen}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Server:${colors.Reset} Server is UP, port: ${env.port}, mode: ${env.getEnv()}`);
-    logToFile(`${logs.logWarningDatesMessages(date)} Server: Server is UP, port: ${env.port}, mode: ${env.getEnv()}`);
+    console.log(`${colors.FgGreen}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Server:${colors.Reset} Server is UP, port: ${env.port}, mode: ${env.getEnv().toUpperCase()}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Server: Server is UP, port: ${env.port}, mode: ${env.getEnv().toUpperCase()}`);
   },
   entryRequest: req => {
     console.log();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(req.date) : ''} Router Started:${colors.Reset}${colors.FgWhite} [${req.id}] Started ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}${colors.Reset}`);
+    console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(req.date) : ''} Router Started:${colors.Reset}${colors.FgWhite} [${req.id}] Started ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(req.date)} Router Started: [${req.id}] ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}`);
   },
   processingByControler: req => {
     if (req.controllerChosen.name) {
       const date = new Date();
-      console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Processing by ${colors.Bright}${req.controllerChosen.name}()${colors.Reset}`);
+      console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Processing by ${colors.Bright}${req.controllerChosen.name}()${colors.Reset}`);
       logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Processing by ${req.controllerChosen.name}()`);
     }
   },
   displayParameters: req => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Parameters: ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
+    console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Parameters: ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}`);
   },
   controllerNotFound: req => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] The controller you were requesting was not found${colors.Reset}`);
+    console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] The controller you were requesting was not found${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] The controller you were requesting was not found`);
   },
   
-  finishedProcessing: (httpCode, req) => {
+  finishedProcessing: res => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Ended:${colors.Reset} ${colors.FgWhite}[${req.id}] Completed ${req.protocol} ${req.method} "/${req.path}" with ${httpCode} in ${date.getMilliseconds() - req.date.getMilliseconds()}ms${colors.Reset}`);
-    logToFile(`${logs.logWarningDatesMessages(date)} Router Ended: [${req.id}] Completed ${req.protocol} ${req.method} "/${req.path}" with ${httpCode} in ${date.getMilliseconds() - req.date.getMilliseconds()}ms`);
+    console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Ended:${colors.Reset} ${colors.FgWhite}[${res.req.id}] Completed ${res.req.protocol} ${res.req.method} "/${res.req.path}" with ${res.statusCode} ${res.statusMessage} in ${date.getMilliseconds() - res.req.date.getMilliseconds()}ms${colors.Reset}`);
+    logToFile(`${logs.logWarningDatesMessages(date)} Router Ended: [${res.req.id}] Completed ${res.req.protocol} ${res.req.method} "/${res.req.path}" with ${res.statusCode} ${res.statusMessage} in ${date.getMilliseconds() - res.req.date.getMilliseconds()}ms`);
     console.log('\n');
   },
 
@@ -149,23 +149,23 @@ const logs = {
    */
   // finishedProcessing: (httpCode, data) => {
   //   const date = new Date();
-  //   console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Completed:${colors.Reset} ${colors.Dim}id=${colors.Reset}${colors.FgGreen}${data.id}${colors.Reset} ${colors.Dim}protocol=${colors.Reset}${colors.FgYellow}${data.protocol}${colors.Reset} ${colors.Dim}method=${colors.Reset}${colors.FgYellow}${data.method}${colors.Reset} ${colors.Dim}host=${colors.Reset}${colors.FgYellow}${data.origin}${colors.Reset} ${colors.Dim}endpoint=${colors.Reset}${colors.FgGreen}"/${data.path}"${colors.Reset} ${colors.Dim}status=${colors.Reset}${httpCode >= 200 && httpCode < 300 ? colors.FgGreen : (httpCode >= 301 && httpCode < 400 ? colors.FgYellow : colors.FgRed)}${httpCode}${colors.Reset} ${colors.Dim}elapsed=${colors.Reset}${colors.FgGreen}${date.getMilliseconds() - data.date.getMilliseconds()}ms${colors.Reset}`);
+  //   console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Completed:${colors.Reset} ${colors.Dim}id=${colors.Reset}${colors.FgGreen}${data.id}${colors.Reset} ${colors.Dim}protocol=${colors.Reset}${colors.FgYellow}${data.protocol}${colors.Reset} ${colors.Dim}method=${colors.Reset}${colors.FgYellow}${data.method}${colors.Reset} ${colors.Dim}host=${colors.Reset}${colors.FgYellow}${data.origin}${colors.Reset} ${colors.Dim}endpoint=${colors.Reset}${colors.FgGreen}"/${data.path}"${colors.Reset} ${colors.Dim}status=${colors.Reset}${httpCode >= 200 && httpCode < 300 ? colors.FgGreen : (httpCode >= 301 && httpCode < 400 ? colors.FgYellow : colors.FgRed)}${httpCode}${colors.Reset} ${colors.Dim}elapsed=${colors.Reset}${colors.FgGreen}${date.getMilliseconds() - data.date.getMilliseconds()}ms${colors.Reset}`);
   //   console.log();
   // },
 
   error: (res, body) => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${res.getHeader('x-request-id')}] Error raised: ${body.message}${colors.Reset}`);
+    console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${res.getHeader('x-request-id')}] Error raised: ${body.message}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${res.getHeader('x-request-id')}] Error raised: ${body.message}`);
   },
   mongdodb: (action) => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} ${colors.FgWhite}${action}${colors.Reset}`);
+    console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} ${colors.FgWhite}${action}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} MongoDB: ${action}`);
   },
   dbIndexes: indexes => {
     const date = new Date();
-    console.log(`${colors.FgYellow}${environment.envType == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} Creating indexes ${JSON.stringify(indexes)}`);
+    console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} Creating indexes ${JSON.stringify(indexes)}`);
     logToFile(`${logs.logWarningDatesMessages(date)} MongoDB: Creating indexes ${JSON.stringify(indexes)}`);
   }
 };

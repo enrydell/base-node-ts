@@ -9,7 +9,7 @@ module.exports = function(req, res, next) {
         res.status(404).json({ message: 'Usuário não encontrado' });
       });
     } else {
-      res.status(400).json({ message: 'Houve um problema com sua solicitação, tente novamente mais tarde' });
+      res.status(401).json({ message: 'Por favor, faça o login' });
     }
   });
 }

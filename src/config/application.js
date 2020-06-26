@@ -32,4 +32,19 @@ module.exports = {
     expiresIn,
     algorithm: [algorithm]
   },
+
+  /**
+   * Application Mailer general config
+   */
+  mailerConfig: {
+    from: '"You" <your@email.com.br>',
+    host: 'smtp.gmail.com',
+    port: 587,
+    secure: false,
+    auth: {
+      user: 'your@email.com.br',
+      pass: 'yourpassword'
+    },
+    devSend: false
+  }
 }

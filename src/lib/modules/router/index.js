@@ -17,12 +17,22 @@ function addRoute(type, endpoint, ...handlers) {
     controllerChosen: controller,
     endpointMiddlewares: handlers,
     routingFunction: function(req, res) {
-      const middlewaresStack = this.endpointMiddlewares.reduceRight((next, middleware) => fn => {
-        return middleware(req, res, next);
-      }, () => {
-        return controller(req, res);
+      const middlewaresStack = this.endpointMiddlewares.reduceRight((next, middleware) => async fn => {
+        try {
+          await middleware(req, res, next);
+        } catch(e) {
+          console.log.bind(req)(e);
+          res.status(500).json({ message: 'Internal Error' });
+        }
+      }, async () => {
+        try {
+          await controller(req, res);
+        } catch(e) {
+          console.log.bind(req)(e);
+          res.status(500).json({ message: 'Internal Error' });
+        }
       });
-      return middlewaresStack();
+      middlewaresStack();
       // if (typeof(controller) == 'string') {
       //   const requestedController = controller.split('.')[0];
       //   const requestedAction = controller.split('.')[1];

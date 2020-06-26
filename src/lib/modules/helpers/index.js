@@ -33,13 +33,12 @@ function json(body = {}) {
   const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
   const bodyString = JSON.stringify(chunk);
   this.header('Content-Type', 'application/json');
-  this.header('x-access-token', this.req.headers['x-access-token'] || null);
+  this.header('authorization', this.req.headers['authorization'] || null);
   this.end(bodyString);
   if (this.statusCode >= 400) {
     logs.error(this, isObjectEmpty(body) ? { message: 'Not Found' } : body);
-  } else {
-    logs.finishedProcessing(this.statusCode, this.req);
-  };
+  }
+  logs.finishedProcessing(this);
   return this;
 };
 

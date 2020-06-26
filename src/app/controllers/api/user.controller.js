@@ -3,6 +3,7 @@ const { stringToISOStringDate } = require('@base/helpers');
 const User = require('../../models/user');
 const Address = require('../../models/address');
 const Phone = require('../../models/phone');
+const mailer = require('@helpers/mailers/application.mailer');
 
 module.exports = {
 
@@ -26,9 +27,6 @@ module.exports = {
   },
 
   async new(req, res) {
-    // u.birthDate = new Date(stringToISOStringDate(req.params.birthDate))
-
-
     const u = new User(req.params);
     // const u = (await User.where({ id: '5e8ca2358d0aa50a560aa399' }))[0];
     // const address = new Address({
@@ -50,13 +48,17 @@ module.exports = {
       await u.save();
       // await address.update({ userId: u.id });
       // await phone.save();
-      res.json(await u.map());
+      mailer.signup(u);
+      res.json(u.map());
     } catch(e) {
       let message;
       if (e.message) message = e.message;
       else message = 'Não foi possível salvar o usuário no momento';
       res.status(400).json({ message });
-    }
+    } 
+    // finally {
+    //   mailer.signup(u);
+    // }
   },
 
   async update(req, res) {

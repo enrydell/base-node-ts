@@ -24,7 +24,7 @@ function customizeConsoleLogging() {
         if(typeof(arguments[i]) == 'string' && (arguments[i].includes(this.data.id) || arguments[i].includes('MongoDB'))) {
           olog(arguments[i]);
         } else {
-          if(environment.envType == 'development') {
+          if(environment.getEnv() == 'development') {
             olog(logs.logWarningDatesMessages(new Date()), `[${this.data.id}]`, arguments[i]);
           } else {
             olog(`[${this.data.id}]`, arguments[i]);
@@ -145,7 +145,7 @@ module.exports = function(req, res) {
     };
 
     // Add the parsed infos of the request to the request
-    // req.data = data;
+    req.data = data;
 
     // Attach the data object onto the req object
     for (const key in data) {
@@ -177,8 +177,9 @@ module.exports = function(req, res) {
     // Logs the processing and run the route
     controllerExists ? logs.processingByControler(req) : logs.controllerNotFound(req);
     if (controllerExists && !isObjectEmpty(req.params)) logs.displayParameters(req);
-    const result = chosenRoute.routingFunction(req, res);
-    if (result && !(result instanceof ServerResponse)) res.status(result.status || 200).json(result.response);
-    // logs.finishedProcessing(res.statusCode, req);
+    chosenRoute.routingFunction(req, res);
+    // const result = chosenRoute.routingFunction(req, res);
+    // if (result && !(result instanceof ServerResponse)) res.status(result.status || 200).json(result.response);
+    // logs.finishedProcessing(res);
   });
 };

@@ -75,8 +75,14 @@ async function startConsole() {
       process.exit();
     }
 
-    replServer.context.exit = endConsole;
-    replServer.context.quit = endConsole;
+    replServer.context.exit = () => {
+      replServer.lines.push('exit()');
+      endConsole();
+    };
+    replServer.context.quit = () => {
+      replServer.lines.push('quit()');
+      endConsole();
+    };
   }).catch((err) => {
     console.log('\n');
     console.error(`${err}`);
