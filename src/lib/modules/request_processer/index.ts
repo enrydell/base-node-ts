@@ -1,12 +1,12 @@
-const { parse } = require("url");
-const { StringDecoder } = require("string_decoder");
-const router = require("../router");
-const logs = require("../logs");
-const auth = require('../auth');
-const { status, json, header, isObjectEmpty, UUID } = require("../helpers");
-const environment = require('@config/environments');
-const { ServerResponse } = require('http');
-const application = require('@config/application');
+import { parse } from "url";
+import { StringDecoder } from "string_decoder";
+import router from "../router";
+import logs from "../logs";
+import auth from '../auth';
+import { status, json, header, isObjectEmpty, UUID } from "../helpers";
+import environment from '@config/environments';
+import application from '@config/application';
+import { Request, Response } from '../typings';
 
 const prevLogFunction = console.log;
 
@@ -37,7 +37,7 @@ function customizeConsoleLogging() {
   };
 }
 
-module.exports = function(req, res) {   
+export default function(req: Request, res: Response) {   
   res.req = req;
   req.res = res;
 

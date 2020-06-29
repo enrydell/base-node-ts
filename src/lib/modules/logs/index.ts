@@ -1,7 +1,7 @@
-const environment = require('@config/environments');
-const application = require('@config/application');
-let fs = require('fs');
-let path = require('path');
+import environment from '@config/environments';
+import application from '@config/application';
+import fs from 'fs';
+import path from 'path';
 const loggingDir = path.join(__dirname, '../../../.logs');
 const loggingFile = `${loggingDir}/${environment.getEnv()}.log`;
 
@@ -174,4 +174,4 @@ const logs = {
  * Exporting the data
  */
 
-module.exports = logs;
+export default logs;

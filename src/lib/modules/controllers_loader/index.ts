@@ -1,5 +1,5 @@
-const { readdirSync, lstatSync } = require("fs");
-const { join } = require("path");
+import { readdirSync, lstatSync } from "fs";
+import { join } from "path";
 
 const capitalize = s => {
   if (typeof s !== 'string') return '';
@@ -12,11 +12,6 @@ const capitalize = s => {
 
 let controllers = {};
 const controllersDirectory = join(__dirname, `../../../app/controllers`);
-
-exports.loadControllers = function() {
-  controllers = loadDirectory(controllersDirectory);
-  return controllers;
-};
 
 function loadDirectory(controllersDirectory, parent = {}) {
   const files = readdirSync(controllersDirectory);
@@ -32,3 +27,8 @@ function loadDirectory(controllersDirectory, parent = {}) {
   });
   return parent;
 }
+
+export default function loadControllers() {
+  controllers = loadDirectory(controllersDirectory);
+  return controllers;
+};

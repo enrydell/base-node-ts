@@ -1,6 +1,6 @@
-const logs = require("../logs");
-const { randomBytes } = require('crypto');
-const bcrypt = require('bcrypt');
+import logs from "../logs";
+import { randomBytes } from 'crypto';
+import bcrypt from 'bcrypt';
 
 /**
  * Some functions to extend objects funcionalities
@@ -69,7 +69,7 @@ function UUID(){
  * Exporting the data
  */
 
-module.exports = {
+export {
   status,
   json,
   header,

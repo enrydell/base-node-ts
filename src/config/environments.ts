@@ -2,7 +2,7 @@
  * Environment configuration
  */
 
-const environments = {
+const environments: Object = {
   development: {
     port: 3000
   },
@@ -18,4 +18,5 @@ const environments = {
 
 const chosenEnvironment = process.env.NODE_ENV == 'production' ? 'production' : (process.env.NODE_ENV == 'homolog' ? 'homolog' : 'development');
 environments[chosenEnvironment]['getEnv'] = () => chosenEnvironment;
-module.exports = environments[chosenEnvironment];
+
+export default environments[chosenEnvironment];

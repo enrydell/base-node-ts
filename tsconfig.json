@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "lib": [ "es2015" ],
+    "strict": true,
+    "sourceMap": true,
+    "moduleResolution": "node",
+    "paths": {
+      "@base/*": ["src/lib/modules/*"],
+      "@config/*": ["src/config/*"],
+      "@app/*": ["src/app/*"],
+      "@helpers/*": ["src/helpers/*"],
+    },
+    "outDir": "./dist/",
+    "noImplicitAny": true,
+    "module": "es6",
+    "target": "es5",
+    "jsx": "react",
+    "allowJs": true
+  }
+}

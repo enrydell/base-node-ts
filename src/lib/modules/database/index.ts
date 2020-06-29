@@ -1,9 +1,9 @@
-const { MongoClient, ObjectId } = require('mongodb');
-const packageJson = require('../../../../package.json');
-const { readdirSync } = require("fs");
-const { join } = require("path");
-const logs = require('../logs');
-const { isObjectEmpty, stringToISOStringDate, hash, isValid } = require('../helpers');
+import { MongoClient, ObjectId } from 'mongodb';
+import packageJson from '../../../../package.json';
+import { readdirSync } from "fs";
+import { join } from "path";
+import logs from '../logs';
+import { isObjectEmpty, stringToISOStringDate, hash, isValid } from '../helpers';
 
 let db, dbName, isConsole, url = '', indexes = {};
 
@@ -1141,10 +1141,10 @@ function Model(modelName, schema) {
   indexes[modelName].push('id');
 
   return loadedClasses[modelName];
-}
+};
 
-module.exports = {
+export {
   connect,
   Schema,
   Model
-}
+};

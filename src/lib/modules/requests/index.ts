@@ -1,10 +1,10 @@
-const http = require("http");
-const https = require("https");
-const { StringDecoder } = require("string_decoder");
+import * as http from "http";
+import * as https from "https";
+import { StringDecoder } from "string_decoder";
 
 const paramsDecoder = new StringDecoder('utf-8');
 
-const get = (url, options = {
+const get = (url: string, options = {
   protocol: url.split('//')[0],
   headers: {
     'Content-Type': 'application/json'
@@ -31,7 +31,7 @@ const get = (url, options = {
   });
 };
 
-const post = (url, body, options = {
+const post = (url: string, body: Object, options = {
   protocol: url.split('//')[0],
   method: 'POST',
   headers: {
@@ -56,7 +56,7 @@ const post = (url, body, options = {
   });
 };
 
-module.exports = {
+export {
   get,
   post
 };

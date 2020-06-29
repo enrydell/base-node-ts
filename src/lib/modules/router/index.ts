@@ -1,23 +1,24 @@
-// const { loadControllers } = require("../controllers_loader");
+import { Request, Response } from '../typings';
 
+// const { loadControllers } = require("../controllers_loader");
 // const loadedControllers = loadControllers();
 
-const routes = {};
-const middlewares = [];
+const routes: Object = {};
+const middlewares: Function[] = [];
 
 /**
  * HTTP Methods accepted
  */
 
-function addRoute(type, endpoint, ...handlers) {
+function addRoute(type: string, endpoint: string, ...handlers: Function[]) {
   const controller = handlers[handlers.length - 1];
   handlers.pop();
   handlers = [...middlewares, ...handlers];
   routes[`${type}:${endpoint}`] = {
     controllerChosen: controller,
     endpointMiddlewares: handlers,
-    routingFunction: function(req, res) {
-      const middlewaresStack = this.endpointMiddlewares.reduceRight((next, middleware) => async fn => {
+    routingFunction: function(req: Request, res: Response) {
+      const middlewaresStack = this.endpointMiddlewares.reduceRight((next: Function, middleware: Function) => async (fn: Function) => {
         try {
           await middleware(req, res, next);
         } catch(e) {
@@ -80,23 +81,23 @@ function addRoute(type, endpoint, ...handlers) {
   };
 };
 
-function get(endpoint, ...handlers) {
+function get(endpoint: string, ...handlers: Function[]) {
   addRoute('GET', endpoint, ...handlers);
 };
 
-function post(endpoint, ...handlers) {
+function post(endpoint: string, ...handlers: Function[]) {
   addRoute('POST', endpoint, ...handlers);
 };
 
-function put(endpoint, ...handlers) {
+function put(endpoint: string, ...handlers: Function[]) {
   addRoute('PUT', endpoint, ...handlers);
 };
 
-function patch(endpoint, ...handlers) {
+function patch(endpoint: string, ...handlers: Function[]) {
   addRoute('PATCH', endpoint, ...handlers);
 };
 
-function del(endpoint, ...handlers) {
+function del(endpoint: string, ...handlers: Function[]) {
   addRoute('DELETE', endpoint, ...handlers);
 };
 
@@ -104,7 +105,7 @@ function del(endpoint, ...handlers) {
  * Function to retrieve the requested route
  */
 
-function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
+function checkEachPartOfRoute(req: Request | null, partOfRoute: string, partOfEndpointRequested: string) {
   if (partOfRoute.startsWith(':')) {
     if (req !== null) {
       // let needsToParse = false;
@@ -128,7 +129,7 @@ function checkEachPartOfRoute(req, partOfRoute, partOfEndpointRequested) {
   };
 };
 
-function getRoute(endpoint, req) {
+function getRoute(endpoint: string, req: Request) {
   if (routes[endpoint] && endpoint.split(':')[0] == req.method) {
     return routes[endpoint];
   } else {
@@ -155,7 +156,7 @@ function getRoute(endpoint, req) {
  * Function that checks if the requested route exists
  */
 
-function routeExists(endpoint, req) {
+function routeExists(endpoint: string, req: Request) {
   if (routes[endpoint]) {
     if (endpoint.split(':')[0] == req.method) {
       return true;
@@ -186,18 +187,18 @@ function routeExists(endpoint, req) {
  * Auto-route if no other is found
  */
 
-get('notFound', (req, res) => {
+get('notFound', (req: Request, res: Response) => {
   res.status(404).json({ message: `${req.method} /${req.path} Not Found` });
 });
 
 /**
  * Functions to manipulate the middlewares pipeline
  */
-function use(...middleware) {
+function use(...middleware: Function[]) {
   middlewares.concat(middleware);
 }
 
-function group(endpoints, ...middleware) {
+function group(endpoints: Function, ...middleware: Function[]) {
   endpoints(middleware);
 }
 
@@ -205,7 +206,7 @@ function group(endpoints, ...middleware) {
  * Exporting the data
  */
 
-module.exports = {
+const router = {
   get,
   post,
   put,
@@ -216,4 +217,6 @@ module.exports = {
   routes,
   use,
   group
-};
+}
+
+export default router;

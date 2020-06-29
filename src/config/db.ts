@@ -1,4 +1,4 @@
-const environment = require('./environments');
+import environment from './environments';
 
 const db = {
   development: {
@@ -12,4 +12,4 @@ const db = {
   }
 }
 
-module.exports = db[environment.getEnv()];
+export default db[environment.getEnv()];
