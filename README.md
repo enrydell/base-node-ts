@@ -16,5 +16,3 @@ Ver como ficarão os one-to-many, many-to-many e one-to-one. Rever um pouco o m�
 Falta terminar a documentação do database e fazer a do controllers_loader.
 
 Escrever a documentação do módulo de autenticação.
-
-Ver como mudar a porta no Webpack Dev Server, ou até mesmo se é preciso poder fazer isso pelo arquivo environment
