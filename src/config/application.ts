@@ -1,4 +1,4 @@
-const expiresIn = '1d', algorithm = 'RS256';
+const expiresIn: string = '1d', algorithm: 'RS256' = 'RS256';
 
 /**
  * List here the variables that must be filtered from the logging
@@ -10,7 +10,7 @@ const filterOut = ['password'];
  * like decrypting them.
  * But, the params listed above will still be filtered out.
  */
-function manipulateParams(params) {
+function manipulateParams(params: Object) {
   return params;
 }
 
@@ -28,7 +28,7 @@ const jwtSignOptions = {
  */
 const jwtVerifyOptions = {
   expiresIn,
-  algorithm: [algorithm]
+  algorithms: [algorithm]
 }
 
 /**

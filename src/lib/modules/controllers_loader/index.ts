@@ -1,7 +1,7 @@
-import { readdirSync, lstatSync } from "fs";
+import { readdirSync, lstatSync, PathLike } from "fs";
 import { join } from "path";
 
-const capitalize = s => {
+const capitalize = (s: string) => {
   if (typeof s !== 'string') return '';
   let capitalized = '';
   s.split('_').forEach(part => {
@@ -13,7 +13,7 @@ const capitalize = s => {
 let controllers = {};
 const controllersDirectory = join(__dirname, `../../../app/controllers`);
 
-function loadDirectory(controllersDirectory, parent = {}) {
+function loadDirectory(controllersDirectory: any, parent: Object = {}) {
   const files = readdirSync(controllersDirectory);
   files.forEach((file, index) => {
     if(lstatSync(`${controllersDirectory}/${file}`).isDirectory()) {

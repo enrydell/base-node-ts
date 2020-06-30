@@ -1,6 +1,6 @@
 import environment from './environments';
 
-const db = {
+const db: Object = {
   development: {
     url: 'mongodb://localhost:27017'
   },

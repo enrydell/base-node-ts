@@ -1,4 +1,4 @@
-const { Model, Schema } = require('@base/database');
+import { Model, Schema } from '@base/database';
 
 const PhoneSchema = Schema({
   phone: String,
@@ -16,4 +16,4 @@ const PhoneSchema = Schema({
   // ]
 });
 
-module.exports = Model('Phone', PhoneSchema);
+export default Model('Phone', PhoneSchema);

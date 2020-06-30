@@ -4,12 +4,14 @@
   "description": "A pure NodeJS base with some plugins/something like that I built",
   "main": "./build/src/app.js",
   "scripts": {
-    "start": "webpack",
-    "dev": "webpack-dev-server",
+    "start": "node -r ts-node/register/transpile-only -r tsconfig-paths/register build/src/app",
+    "build": "tsc --pretty",
+    "dev": "tsnd --respawn --transpileOnly --rs -r tsconfig-paths/register src/app.ts",
+    "console": "tsnd --transpileOnly --exit-child -r tsconfig-paths/register src/console.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "console": "node --experimental-repl-await src/console",
     "lint": "eslint 'src/**/*.{js,ts,tsx}' --quiet --fix",
-    "lintFile": "eslint --fix"
+    "lintFile": "eslint --fix",
+    "tsc": "tsc --help"
   },
   "repository": {
     "type": "git",
@@ -29,16 +31,21 @@
     "module-alias": "^2.2.2",
     "mongodb": "^3.5.5",
     "nodemailer": "^6.4.10",
-    "redis": "^3.0.2"
+    "redis": "^3.0.2",
+    "ts-node": "^8.10.2",
+    "tsconfig-paths": "^3.9.0"
   },
   "devDependencies": {
+    "@types/bcrypt": "^3.0.0",
+    "@types/email-templates": "^7.0.1",
+    "@types/jsonwebtoken": "^8.5.0",
+    "@types/mongodb": "^3.5.25",
     "@types/node": "^14.0.14",
+    "@types/nodemailer": "^6.4.0",
+    "@types/redis": "^2.8.22",
     "eslint": "^6.8.0",
     "nodemon": "^2.0.2",
-    "ts-loader": "^7.0.5",
-    "typescript": "^3.9.5",
-    "webpack": "^4.43.0",
-    "webpack-cli": "^3.3.12",
-    "webpack-dev-server": "^3.11.0"
+    "ts-node-dev": "^1.0.0-pre.49",
+    "typescript": "^3.9.5"
   }
 }

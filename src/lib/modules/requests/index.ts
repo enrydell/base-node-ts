@@ -56,7 +56,9 @@ const post = (url: string, body: Object, options = {
   });
 };
 
-export {
+const requests: Object = {
   get,
   post
-};
+}
+
+export default requests;

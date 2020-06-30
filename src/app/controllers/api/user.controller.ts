@@ -1,23 +1,23 @@
-const requests = require('@base/requests');
-const { stringToISOStringDate } = require('@base/helpers');
-const User = require('../../models/user');
-const Address = require('../../models/address');
-const Phone = require('../../models/phone');
-const mailer = require('@helpers/mailers/application.mailer');
+import requests from '@base/requests';
+import { stringToISOStringDate } from '@base/helpers';
+import User from '../../models/user';
+// import Address from '../../models/address';
+// import Phone from '../../models/phone';
+import mailer from '@helpers/mailers/application.mailer';
 
-module.exports = {
+export default {
 
-  profile(req, res) {
+  profile(req: any, res: any) {
     res.json(req.currentUser.map());
   },
 
-  index(req, res) {
-    User.all().then(users => {
+  index(req: any, res: any) {
+    User.all().then((users: Object[]) => {
       res.json(User.mapUsers(users));
     });
   },
 
-  async getUser(req, res) {
+  async getUser(req: any, res: any) {
     const user = await User.where({ id: req.urlParams.id });
     if (user.length > 0) {
       res.json(await user[0].map());
@@ -26,7 +26,7 @@ module.exports = {
     }
   },
 
-  async new(req, res) {
+  async new(req: any, res: any) {
     const u = new User(req.params);
     // const u = (await User.where({ id: '5e8ca2358d0aa50a560aa399' }))[0];
     // const address = new Address({
@@ -61,7 +61,7 @@ module.exports = {
     // }
   },
 
-  async update(req, res) {
+  async update(req: any, res: any) {
     const u = await User.where({ id: req.urlParams.id });
     if (u.length > 0) {
       try {
@@ -75,7 +75,7 @@ module.exports = {
     }
   },
         
-  async delete(req, res) {
+  async delete(req: any, res: any) {
     const u = await User.where({ id: req.urlParams.id });
     if (u.length > 0) {
       try {
@@ -89,11 +89,11 @@ module.exports = {
     }
   },
 
-  deleteAll(req, res) {
-    User.all().then(users => User.deleteAll(users).then(_ => res.json()));
+  deleteAll(req: any, res: any) {
+    User.all().then((users: any) => User.deleteAll(users).then(() => res.json()));
   },
         
-  getHello(req, res) {
+  getHello(req: any, res: any) {
     requests.get('http://localhost:3000/api/usuarios');
     requests.get('http://localhost:3000/api/usuarios');
     requests.get('http://localhost:3000/api/usuarios');

@@ -1,19 +1,19 @@
-import nodemailer from 'nodemailer';
-import Email from 'email-templates';
+import * as nodemailer from 'nodemailer';
+import * as Email from 'email-templates';
 import { join } from 'path';
 import application from '@config/application';
 import { isObjectEmpty } from '../helpers';
 
 function send(
-  data,
-  config = {}
+  data: Object,
+  config: Object = {}
 ) {
   return new Promise((resolve, reject) => {
     /**
      * Creates the Nodemailer's Transporter configuration object
      */
-    const transporterConfig = Object.assign({}, application.mailerConfig);
-    if (!isObjectEmpty) for (const key of config) {
+    const transporterConfig: Object = Object.assign({}, application.mailerConfig);
+    if (!isObjectEmpty) for (const key in config) {
       transporterConfig[key] = config[key];
     }
 
@@ -82,6 +82,8 @@ function send(
   });
 }
 
-export {
+const mailer: Object = {
   send
-}
+};
+
+export default mailer;

@@ -1,52 +1,52 @@
 import logs from "../logs";
 import { randomBytes } from 'crypto';
-import bcrypt from 'bcrypt';
+import * as bcrypt from 'bcrypt';
 
 /**
  * Some functions to extend objects funcionalities
  * and vairous tasks
  */
 
-function isObjectEmpty(object) {
+function isObjectEmpty(object: Object) {
   for (const key in object) {
     if (object.hasOwnProperty(key)) return false;
   }
   return true;
 };
 
-function stringToISOStringDate(date) {
+function stringToISOStringDate(date: string) {
   let [ dia, mes, ano ] = date.split('/');
   return `${ano}-${mes}-${dia}`;
 }
 
-function header(header, content) {
-  this.setHeader(header, content);
-  return this;
-}
+// function header(header: string, content: string) {
+//   this.setHeader(header, content);
+//   return this;
+// }
 
-function status(httpCode) {
-  this.statusCode = httpCode;
-  return this;
-};
+// function status(httpCode) {
+//   this.statusCode = httpCode;
+//   return this;
+// };
 
-function json(body = {}) {
-  const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
-  const bodyString = JSON.stringify(chunk);
-  this.header('Content-Type', 'application/json');
-  this.header('authorization', this.req.headers['authorization'] || null);
-  this.end(bodyString);
-  if (this.statusCode >= 400) {
-    logs.error(this, isObjectEmpty(body) ? { message: 'Not Found' } : body);
-  }
-  logs.finishedProcessing(this);
-  return this;
-};
+// function json(body = {}) {
+//   const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
+//   const bodyString = JSON.stringify(chunk);
+//   this.header('Content-Type', 'application/json');
+//   this.header('authorization', this.req.headers['authorization'] || null);
+//   this.end(bodyString);
+//   if (this.statusCode >= 400) {
+//     logs.error(this, isObjectEmpty(body) ? { message: 'Not Found' } : body);
+//   }
+//   logs.finishedProcessing(this);
+//   return this;
+// };
 
-async function hash(value) {
+async function hash(value: string) {
   return await bcrypt.hash(value, 8);
 }
 
-async function isValid(plainText, hash) {
+async function isValid(plainText: string, hash: string) {
   return await bcrypt.compare(plainText, hash);
 }
 
@@ -70,9 +70,6 @@ function UUID(){
  */
 
 export {
-  status,
-  json,
-  header,
   hash,
   generateToken,
   isObjectEmpty,

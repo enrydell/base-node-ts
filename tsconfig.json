@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
-    "lib": [ "es2015" ],
     "strict": true,
     "sourceMap": true,
     "moduleResolution": "node",
@@ -9,13 +8,14 @@
       "@base/*": ["src/lib/modules/*"],
       "@config/*": ["src/config/*"],
       "@app/*": ["src/app/*"],
-      "@helpers/*": ["src/helpers/*"],
+      "@helpers/*": ["src/helpers/*"]
     },
-    "outDir": "./dist/",
+    "outDir": "./build/",
     "noImplicitAny": true,
-    "module": "es6",
-    "target": "es5",
+    "module": "commonjs",
+    "target": "es2018",
     "jsx": "react",
-    "allowJs": true
+    "allowJs": true,
+    "resolveJsonModule": true
   }
 }

@@ -3,7 +3,7 @@ import { StringDecoder } from "string_decoder";
 import router from "../router";
 import logs from "../logs";
 import auth from '../auth';
-import { status, json, header, isObjectEmpty, UUID } from "../helpers";
+import { isObjectEmpty, UUID } from "../helpers";
 import environment from '@config/environments';
 import application from '@config/application';
 import { Request, Response } from '../typings';
@@ -12,36 +12,36 @@ const prevLogFunction = console.log;
 
 function customizeConsoleLogging() {
   // Create local variable which is bound to the log function of console.
-  var olog = prevLogFunction.bind(this);  
+  // var olog = prevLogFunction.bind(this);  
   
   // Override the log method (proxy the log method).  
   // This is the code which captures the console.log.  
   // All console.log will be passing through this log function
-  console.log = function() {
+  console.log = function(this: Request) {
     // Loop through all arguments to console.log
     for(var i = 0; i < arguments.length; i++){   
       if(this.data) {
         if(typeof(arguments[i]) == 'string' && (arguments[i].includes(this.data.id) || arguments[i].includes('MongoDB'))) {
-          olog(arguments[i]);
+          prevLogFunction(arguments[i]);
         } else {
           if(environment.getEnv() == 'development') {
-            olog(logs.logWarningDatesMessages(new Date()), `[${this.data.id}]`, arguments[i]);
+            prevLogFunction(logs.logWarningDatesMessages(new Date()), `[${this.data.id}]`, arguments[i]);
           } else {
-            olog(`[${this.data.id}]`, arguments[i]);
+            prevLogFunction(`[${this.data.id}]`, arguments[i]);
           }
         }
       } else {
-        olog(arguments[i]);
+        prevLogFunction(arguments[i]);
       }
     }
   };
 }
 
-export default function(req: Request, res: Response) {   
+export default function(req: any, res: any) {   
   res.req = req;
   req.res = res;
 
-  req.login = function(user, callback) {
+  req.login = function(user: any, callback: Function) {
     try {
       auth.signIn(user, this);
       callback(false);
@@ -54,11 +54,11 @@ export default function(req: Request, res: Response) {
     auth.logOut(this);
   }
 
-  req.verify = function(token) {
+  req.verify = function(token: string) {
     return auth.verify(token);
   }
 
-  req.retrieveUserID = function(callback) {
+  req.retrieveUserID = function(callback: Function) {
     auth.retrieveUserID.bind(req)(callback);
   }
    
@@ -92,14 +92,33 @@ export default function(req: Request, res: Response) {
   // Get the Payload - Body -, if there's any
   const paramsDecoder = new StringDecoder('utf-8');
   let paramsAsString = '';
-  req.on('data', data => {
+  req.on('data', (data: any) => {
     if (method != 'GET') paramsAsString += paramsDecoder.write(data);
   });
 
   // Add some helper functions to the Response object
-  res['status'] = status;
-  res['json'] = json;
-  res['header'] = header;
+  res['status'] = function(httpCode: number) {
+    this.statusCode = httpCode;
+    return this;
+  };
+
+  res['json'] = function(body = {}) {
+    const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
+    const bodyString = JSON.stringify(chunk);
+    this.header('Content-Type', 'application/json');
+    this.header('authorization', this.req.headers['authorization'] || null);
+    this.end(bodyString);
+    if (this.statusCode >= 400) {
+      logs.error(this, isObjectEmpty(body) ? { message: 'Not Found' } : body);
+    }
+    logs.finishedProcessing(this);
+    return this;
+  };
+  
+  res['header'] = function(header: string, content: string) {
+    this.setHeader(header, content);
+    return this;
+  };
 
   // When the request is fully received
   req.on('end', () => {
@@ -134,7 +153,7 @@ export default function(req: Request, res: Response) {
     res.header('x-request-id', id);
 
     // Build the Data object to send to the controller
-    const data = {
+    const data: Object = {
       id,
       date,
       protocol,

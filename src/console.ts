@@ -1,18 +1,20 @@
-require('module-alias/register');
-const repl = require('repl');
-const database = require('@base/database');
-const fileSystem = require('fs');
-const path = require('path');
-const db = require('@config/db');
+// require('module-alias/register');
+import * as repl from 'repl';
+import * as database from '@base/database';
+// import * as database from '../src/lib/modules/database';
+import * as fileSystem from 'fs';
+import * as path from 'path';
+import db from '@config/db';
+// import db from '../src/config/db';
 
 async function startConsole() {
   /**
      * This code will automatically load all models placed in app/models folder
      * and all controller placed inside app/controllers
      */
-  const models = [];
+  const models: Object[] = [];
   const modelsDirectory = path.join(__dirname, 'app/models');
-  const capitalize = (s) => {
+  const capitalize = (s: string) => {
     if (typeof s !== 'string') return '';
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
@@ -30,7 +32,7 @@ async function startConsole() {
   })
 
   const historyFile = path.join(__dirname, 'lib/.console_history');
-  let history;
+  let history: any;
 
   if(fileSystem.existsSync(historyFile)) {
     const { birthtime } = fileSystem.statSync(historyFile);
@@ -54,19 +56,22 @@ async function startConsole() {
     console.log('.editor to enter Editor mode. Useful to treat the console more like an IDE');
     console.log();
     
-    const replServer = repl.start({
+    const replServer: any = repl.start({
       prompt: 'DBConsole > ',
     });
 
     if(history) history.toString()
     .split('\n')
     .reverse()
-    .filter(line => line.trim())
-    .map(line => replServer.history.push(line));
+    .filter((line: string) => line.trim())
+    .map((line: string) => replServer.history.push(line));
 
     
     models.forEach(model => {
-      replServer.context[`${model.model}`] = require(model.path);
+      // replServer.context[`${model.model}`] = require(model.path);
+      import(model.path).then(importedModel => {
+        replServer.context[`${model.model}`] = importedModel.default;
+      })
     });
 
     function endConsole() {

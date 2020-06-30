@@ -1,10 +1,11 @@
 import environment from '@config/environments';
 import application from '@config/application';
-import fs from 'fs';
-import path from 'path';
-const loggingDir = path.join(__dirname, '../../../.logs');
-const loggingFile = `${loggingDir}/${environment.getEnv()}.log`;
+import * as fs from 'fs';
+import * as path from 'path';
+import { Request, Response } from "../typings";
 
+const loggingDir = path.join(__dirname, '../../../../.logs');
+const loggingFile = `${loggingDir}/${environment.getEnv()}.log`;
 
 /**
  * Some append log functions to files
@@ -26,10 +27,10 @@ if(fs.existsSync(loggingFile)) {
   }
 }
 
-function logToFile(string) {
+function logToFile(s: string) {
   fs.open(loggingFile, 'a', function(err, file) {
     if(!err && file) {
-      fs.appendFile(file, `${string}\n`, function(err) {
+      fs.appendFile(file, `${s}\n`, function(err) {
         if(!err) {
           fs.close(file, function(err) {
             if(err) {
@@ -77,8 +78,8 @@ const colors = {
   BgWhite: "\x1b[47m"
 };
 
-function filterSensibleValues(json) {
-  const newJson = {};
+function filterSensibleValues(json: Object) {
+  const newJson: Object = {};
   for (const key in json) {
     if (application.filterOut.filter(filteredAttr => filteredAttr == key).length > 0) {
       newJson[key] = "[FILTERED]";
@@ -101,43 +102,43 @@ function filterSensibleValues(json) {
  * Some logging functions to make the system ready to log each part of the process
  */
 const logs = {
-  logWarningDatesMessages: function(date) {
+  logWarningDatesMessages: function(date: Date) {
     return `[${date.toDateString()} ${date.toTimeString()}]`
   },
-  dbConnected: _ => {
+  dbConnected: () => {
     const date = new Date();
     console.log(`${colors.FgGreen}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Server:${colors.Reset} Connected to the Database`);
     logToFile(`${logs.logWarningDatesMessages(date)} Server: Connected to the Database`);
   },
-  serverStarted: env => {
+  serverStarted: (env: Object) => {
     const date = new Date();
     console.log(`${colors.FgGreen}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Server:${colors.Reset} Server is UP, port: ${env.port}, mode: ${env.getEnv().toUpperCase()}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Server: Server is UP, port: ${env.port}, mode: ${env.getEnv().toUpperCase()}`);
   },
-  entryRequest: req => {
+  entryRequest: (req: Request) => {
     console.log();
     console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(req.date) : ''} Router Started:${colors.Reset}${colors.FgWhite} [${req.id}] Started ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(req.date)} Router Started: [${req.id}] ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}`);
   },
-  processingByControler: req => {
+  processingByControler: (req: Request) => {
     if (req.controllerChosen.name) {
       const date = new Date();
       console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Processing by ${colors.Bright}${req.controllerChosen.name}()${colors.Reset}`);
       logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Processing by ${req.controllerChosen.name}()`);
     }
   },
-  displayParameters: req => {
+  displayParameters: (req: Request) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Parameters: ${JSON.stringify(filterSensibleValues(req.params))}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Parameters => ${JSON.stringify(filterSensibleValues(req.params))}`);
   },
-  controllerNotFound: req => {
+  controllerNotFound: (req: Request) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] The controller you were requesting was not found${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] The controller you were requesting was not found`);
   },
   
-  finishedProcessing: res => {
+  finishedProcessing: (res: Response) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Ended:${colors.Reset} ${colors.FgWhite}[${res.req.id}] Completed ${res.req.protocol} ${res.req.method} "/${res.req.path}" with ${res.statusCode} ${res.statusMessage} in ${date.getMilliseconds() - res.req.date.getMilliseconds()}ms${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Ended: [${res.req.id}] Completed ${res.req.protocol} ${res.req.method} "/${res.req.path}" with ${res.statusCode} ${res.statusMessage} in ${date.getMilliseconds() - res.req.date.getMilliseconds()}ms`);
@@ -153,17 +154,17 @@ const logs = {
   //   console.log();
   // },
 
-  error: (res, body) => {
+  error: (res: Response, body: Object) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${res.getHeader('x-request-id')}] Error raised: ${body.message}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${res.getHeader('x-request-id')}] Error raised: ${body.message}`);
   },
-  mongdodb: (action) => {
+  mongdodb: (action: string) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} ${colors.FgWhite}${action}${colors.Reset}`);
     logToFile(`${logs.logWarningDatesMessages(date)} MongoDB: ${action}`);
   },
-  dbIndexes: indexes => {
+  dbIndexes: (indexes: Object | Array<Object>) => {
     const date = new Date();
     console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} Creating indexes ${JSON.stringify(indexes)}`);
     logToFile(`${logs.logWarningDatesMessages(date)} MongoDB: Creating indexes ${JSON.stringify(indexes)}`);

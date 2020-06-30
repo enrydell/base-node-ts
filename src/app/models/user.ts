@@ -1,5 +1,5 @@
-const { Schema, Model } = require('@base/database');
-const Address = require('./address');
+import { Schema, Model } from '@base/database';
+// const Address = require('./address');
 
 const UserSchema = Schema({
   name: String,
@@ -26,7 +26,7 @@ const UserSchema = Schema({
   },
   password: {
     type: String,
-    validation: async function(value) {
+    validation: async function(value: string) {
       if(value.length < 8) return { message: 'Senha precisa ter no mínimo 8 caracteres' };
     }
   },
@@ -48,7 +48,7 @@ const UserSchema = Schema({
   // ]
 });
 
-UserSchema.beforeSave(function() {
+UserSchema.beforeSave(function(this: Object) {
   return new Promise(resolve => {
     this.cpfPlain = this.cpf.replace(/-|\.*/g, '');
     resolve();
@@ -56,7 +56,7 @@ UserSchema.beforeSave(function() {
 });
 
 UserSchema.prototype.map = function() {
-  user = {
+  const user = {
     id: this.id,
     name: this.name,
     cpf: this.cpf,
@@ -65,15 +65,16 @@ UserSchema.prototype.map = function() {
     income: this.income,
     active: this.active,
     email: this.email,
-    address: this.addressId ? Address.findById(this.addressId) : {},
+    address: {},
+    // address: this.addressId ? Address.findById(this.addressId) : {},
     phones: []
   }
   return user;
 }
 
-UserSchema.static.mapUsers = function(array) { 
+UserSchema.static.mapUsers = function(array: Object[]) { 
   // return Promise.all(array.map(item => item.map()));
   return array.map(item => item.map());
 }
 
-module.exports = Model('User', UserSchema);
+export default Model('User', UserSchema);

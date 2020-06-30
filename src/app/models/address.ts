@@ -1,4 +1,4 @@
-const { Model, Schema } = require('@base/database');
+import { Model, Schema } from '@base/database';
 
 const AddressSchema = Schema({
   street: String,
@@ -10,4 +10,4 @@ const AddressSchema = Schema({
   // ]
 });
 
-module.exports = Model('Address', AddressSchema);
+export default Model('Address', AddressSchema);
