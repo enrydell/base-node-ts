@@ -23,13 +23,13 @@ const get = (url: string, options = {
           return resolve(JSON.parse(body));
         } else {
           return reject(JSON.parse(body));
-        };
+        }
       });
     }).on('error', err => {
       return reject(err);
     });
   });
-};
+}
 
 const post = (url: string, body: Object, options = {
   protocol: url.split('//')[0],
@@ -54,7 +54,7 @@ const post = (url: string, body: Object, options = {
     req.write(JSON.stringify(body));
     req.end();
   });
-};
+}
 
 const requests: Object = {
   get,

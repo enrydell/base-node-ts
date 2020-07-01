@@ -12,35 +12,12 @@ function isObjectEmpty(object: Object) {
     if (object.hasOwnProperty(key)) return false;
   }
   return true;
-};
+}
 
 function stringToISOStringDate(date: string) {
   let [ dia, mes, ano ] = date.split('/');
   return `${ano}-${mes}-${dia}`;
 }
-
-// function header(header: string, content: string) {
-//   this.setHeader(header, content);
-//   return this;
-// }
-
-// function status(httpCode) {
-//   this.statusCode = httpCode;
-//   return this;
-// };
-
-// function json(body = {}) {
-//   const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
-//   const bodyString = JSON.stringify(chunk);
-//   this.header('Content-Type', 'application/json');
-//   this.header('authorization', this.req.headers['authorization'] || null);
-//   this.end(bodyString);
-//   if (this.statusCode >= 400) {
-//     logs.error(this, isObjectEmpty(body) ? { message: 'Not Found' } : body);
-//   }
-//   logs.finishedProcessing(this);
-//   return this;
-// };
 
 async function hash(value: string) {
   return await bcrypt.hash(value, 8);

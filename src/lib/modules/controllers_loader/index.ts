@@ -8,9 +8,9 @@ const capitalize = (s: string) => {
     capitalized += part.charAt(0).toUpperCase() + part.slice(1)
   })
   return capitalized;
-};
+}
 
-let controllers = {};
+let controllers: Object = {};
 const controllersDirectory = join(__dirname, `../../../app/controllers`);
 
 function loadDirectory(controllersDirectory: any, parent: Object = {}) {
@@ -23,7 +23,7 @@ function loadDirectory(controllersDirectory: any, parent: Object = {}) {
       } else {
         loadDirectory(join(controllersDirectory, `/${file}`), parent);
       }
-    } else parent[file.replace(/[$\.]js/, '').split(/\./g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file.replace(/[$\.]js/, '')}`;
+    } else parent[file.replace(/[$\.]ts|[$\.]js/, '').split(/\./g).map(partOfName => capitalize(partOfName)).join('')] = `${controllersDirectory}/${file.replace(/[$\.]ts|[$\.]js/, '')}`;
   });
   return parent;
 }
@@ -31,4 +31,4 @@ function loadDirectory(controllersDirectory: any, parent: Object = {}) {
 export default function loadControllers() {
   controllers = loadDirectory(controllersDirectory);
   return controllers;
-};
+}

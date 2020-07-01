@@ -12,3 +12,386 @@
 [Tue Jun 30 2020 19:19:05 GMT-0300 (Brasilia Standard Time)] Router Working: [c8d6928a-7f8e-4f1d-abc9-3d73a64f4613] Processing by profile()
 [Tue Jun 30 2020 19:19:05 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
 [Tue Jun 30 2020 19:19:06 GMT-0300 (Brasilia Standard Time)] Router Ended: [c8d6928a-7f8e-4f1d-abc9-3d73a64f4613] Completed HTTP GET "/api/perfil" with 200 OK in -939ms
+[Tue Jun 30 2020 19:25:50 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Tue Jun 30 2020 19:25:50 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Tue Jun 30 2020 19:25:50 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:06:21 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:06:21 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:06:21 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:06:36 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:06:36 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:06:36 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:07:05 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:07:05 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:07:05 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:07:22 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:07:22 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:07:22 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:12:52 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:12:53 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:12:53 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:15:21 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:15:21 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:15:21 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:15:41 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:15:41 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:15:41 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:22:34 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:22:34 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:22:34 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:22:54 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:22:54 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:22:54 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:23:15 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:23:16 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:23:16 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:23:22 GMT-0300 (Brasilia Standard Time)] Router Started: [4b4a0e98-7f75-4b51-88f0-0e974b45bcff] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 13:23:22 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:23:22 GMT-0300 (Brasilia Standard Time)] Router Working: [4b4a0e98-7f75-4b51-88f0-0e974b45bcff] Processing by undefined()
+[Wed Jul 01 2020 13:23:22 GMT-0300 (Brasilia Standard Time)] Router Working: [4b4a0e98-7f75-4b51-88f0-0e974b45bcff] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 13:23:55 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:23:55 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:23:55 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:23:57 GMT-0300 (Brasilia Standard Time)] Router Started: [53d953b2-3aee-4380-9bd1-7d246a337bae] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 13:23:57 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:23:57 GMT-0300 (Brasilia Standard Time)] Router Working: [53d953b2-3aee-4380-9bd1-7d246a337bae] Processing by undefined()
+[Wed Jul 01 2020 13:23:57 GMT-0300 (Brasilia Standard Time)] Router Working: [53d953b2-3aee-4380-9bd1-7d246a337bae] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 13:25:12 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:25:12 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:25:12 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:25:14 GMT-0300 (Brasilia Standard Time)] Router Started: [2419c0f0-c4ed-41b0-aa5a-bdb424decba7] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 13:25:14 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:25:14 GMT-0300 (Brasilia Standard Time)] Router Working: [2419c0f0-c4ed-41b0-aa5a-bdb424decba7] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 13:25:14 GMT-0300 (Brasilia Standard Time)] Router Working: [2419c0f0-c4ed-41b0-aa5a-bdb424decba7] Processing by undefined()
+[Wed Jul 01 2020 13:25:14 GMT-0300 (Brasilia Standard Time)] Router Working: [2419c0f0-c4ed-41b0-aa5a-bdb424decba7] Error raised: Action not found
+[Wed Jul 01 2020 13:25:14 GMT-0300 (Brasilia Standard Time)] Router Ended: [2419c0f0-c4ed-41b0-aa5a-bdb424decba7] Completed HTTP POST "/api/auth" with 404 Not Found in 21ms
+[Wed Jul 01 2020 13:25:30 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:25:30 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:25:30 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:26:17 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:26:18 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:26:18 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:26:22 GMT-0300 (Brasilia Standard Time)] Router Started: [d8ccf37c-580c-4fe0-9974-d42d77a0a96d] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 13:26:22 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:26:22 GMT-0300 (Brasilia Standard Time)] Router Working: [d8ccf37c-580c-4fe0-9974-d42d77a0a96d] Processing by undefined()
+[Wed Jul 01 2020 13:26:22 GMT-0300 (Brasilia Standard Time)] Router Working: [d8ccf37c-580c-4fe0-9974-d42d77a0a96d] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 13:26:22 GMT-0300 (Brasilia Standard Time)] MongoDB: ANY OF User [{"cpf":"35365429800"},{"cpfPlain":"35365429800"}]
+[Wed Jul 01 2020 13:26:22 GMT-0300 (Brasilia Standard Time)] Router Ended: [d8ccf37c-580c-4fe0-9974-d42d77a0a96d] Completed HTTP POST "/api/auth" with 200 OK in 140ms
+[Wed Jul 01 2020 13:26:50 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:26:50 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:26:50 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:26:54 GMT-0300 (Brasilia Standard Time)] Router Started: [7c6b1c94-7434-406a-95de-36f0e7d0688d] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 13:26:54 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:26:54 GMT-0300 (Brasilia Standard Time)] Router Working: [7c6b1c94-7434-406a-95de-36f0e7d0688d] Processing by undefined()
+[Wed Jul 01 2020 13:26:54 GMT-0300 (Brasilia Standard Time)] Router Working: [7c6b1c94-7434-406a-95de-36f0e7d0688d] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 13:26:54 GMT-0300 (Brasilia Standard Time)] MongoDB: ANY OF User [{"cpf":"35365429800"},{"cpfPlain":"35365429800"}]
+[Wed Jul 01 2020 13:26:54 GMT-0300 (Brasilia Standard Time)] Router Ended: [7c6b1c94-7434-406a-95de-36f0e7d0688d] Completed HTTP POST "/api/auth" with 200 OK in 39ms
+[Wed Jul 01 2020 13:27:14 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:27:14 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:27:14 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:27:18 GMT-0300 (Brasilia Standard Time)] Router Started: [ba023c77-1a09-4aa5-a1b1-a5f9e183daad] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 13:27:18 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:27:18 GMT-0300 (Brasilia Standard Time)] Router Working: [ba023c77-1a09-4aa5-a1b1-a5f9e183daad] Processing by AuthController.login()
+[Wed Jul 01 2020 13:27:18 GMT-0300 (Brasilia Standard Time)] Router Working: [ba023c77-1a09-4aa5-a1b1-a5f9e183daad] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 13:27:18 GMT-0300 (Brasilia Standard Time)] MongoDB: ANY OF User [{"cpf":"35365429800"},{"cpfPlain":"35365429800"}]
+[Wed Jul 01 2020 13:27:18 GMT-0300 (Brasilia Standard Time)] Router Ended: [ba023c77-1a09-4aa5-a1b1-a5f9e183daad] Completed HTTP POST "/api/auth" with 200 OK in 39ms
+[Wed Jul 01 2020 13:27:26 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:27:26 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:27:26 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:27:33 GMT-0300 (Brasilia Standard Time)] Router Started: [35ff8d57-98c2-4547-927d-587fb5cbd319] HTTP POST "/api/oi" for localhost at Wed Jul 01 2020 13:27:33 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:27:33 GMT-0300 (Brasilia Standard Time)] Router Working: [35ff8d57-98c2-4547-927d-587fb5cbd319] The controller you were requesting was not found
+[Wed Jul 01 2020 13:27:33 GMT-0300 (Brasilia Standard Time)] Router Working: [35ff8d57-98c2-4547-927d-587fb5cbd319] Error raised: POST /api/oi Not Found
+[Wed Jul 01 2020 13:27:33 GMT-0300 (Brasilia Standard Time)] Router Ended: [35ff8d57-98c2-4547-927d-587fb5cbd319] Completed HTTP POST "/api/oi" with 404 Not Found in 5ms
+[Wed Jul 01 2020 13:28:32 GMT-0300 (Brasilia Standard Time)] Router Ended: [40d988bb-5b5b-44d6-98c6-cfa20d0b38fc] Completed HTTP GET "/api/oi" with 200 OK in 1ms
+[Wed Jul 01 2020 13:28:32 GMT-0300 (Brasilia Standard Time)] Router Started: [40d988bb-5b5b-44d6-98c6-cfa20d0b38fc] HTTP GET "/api/oi" for localhost at Wed Jul 01 2020 13:28:32 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:28:43 GMT-0300 (Brasilia Standard Time)] Router Started: [62160d76-1f77-4921-b847-a1340b3f90b3] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 13:28:43 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:28:43 GMT-0300 (Brasilia Standard Time)] Router Working: [62160d76-1f77-4921-b847-a1340b3f90b3] Processing by AuthController.login()
+[Wed Jul 01 2020 13:28:43 GMT-0300 (Brasilia Standard Time)] Router Working: [62160d76-1f77-4921-b847-a1340b3f90b3] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 13:28:43 GMT-0300 (Brasilia Standard Time)] MongoDB: ANY OF User [{"cpf":"35365429800"},{"cpfPlain":"35365429800"}]
+[Wed Jul 01 2020 13:28:43 GMT-0300 (Brasilia Standard Time)] Router Ended: [62160d76-1f77-4921-b847-a1340b3f90b3] Completed HTTP POST "/api/auth" with 200 OK in 104ms
+[Wed Jul 01 2020 13:29:01 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:29:01 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:29:01 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:29:12 GMT-0300 (Brasilia Standard Time)] Router Started: [d1fb13e0-179e-4aeb-bd5f-7fbdb543a159] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 13:29:12 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:29:12 GMT-0300 (Brasilia Standard Time)] Router Working: [d1fb13e0-179e-4aeb-bd5f-7fbdb543a159] Processing by UserController.profile()
+[Wed Jul 01 2020 13:29:13 GMT-0300 (Brasilia Standard Time)] Router Working: [d1fb13e0-179e-4aeb-bd5f-7fbdb543a159] Error raised: Internal Error
+[Wed Jul 01 2020 13:29:13 GMT-0300 (Brasilia Standard Time)] Router Ended: [d1fb13e0-179e-4aeb-bd5f-7fbdb543a159] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in 860ms
+[Wed Jul 01 2020 13:31:04 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:31:04 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:31:04 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 13:31:07 GMT-0300 (Brasilia Standard Time)] Router Started: [5ac42b93-0498-42e5-80e0-299c85e309ff] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 13:31:07 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 13:31:07 GMT-0300 (Brasilia Standard Time)] Router Working: [5ac42b93-0498-42e5-80e0-299c85e309ff] Processing by UserController.profile()
+[Wed Jul 01 2020 13:31:08 GMT-0300 (Brasilia Standard Time)] Router Ended: [5ac42b93-0498-42e5-80e0-299c85e309ff] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in 310ms
+[Wed Jul 01 2020 13:31:08 GMT-0300 (Brasilia Standard Time)] Router Working: [5ac42b93-0498-42e5-80e0-299c85e309ff] Error raised: Internal Error
+[Wed Jul 01 2020 13:31:21 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 13:31:21 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 13:31:21 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:22:33 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:22:33 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:22:33 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:23:01 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:23:01 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:23:01 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:23:22 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:23:22 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:23:22 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:23:31 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:23:31 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:23:31 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:23:50 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:23:50 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:23:50 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:24:06 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:24:06 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:24:06 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:24:23 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:24:23 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:24:23 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:24:31 GMT-0300 (Brasilia Standard Time)] Router Started: [f0a76185-27e7-48ef-a079-9b9eced0a1b5] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:24:31 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:24:31 GMT-0300 (Brasilia Standard Time)] Router Working: [f0a76185-27e7-48ef-a079-9b9eced0a1b5] Processing by User.profile()
+[Wed Jul 01 2020 18:24:33 GMT-0300 (Brasilia Standard Time)] Router Working: [f0a76185-27e7-48ef-a079-9b9eced0a1b5] Error raised: Internal Error
+[Wed Jul 01 2020 18:24:33 GMT-0300 (Brasilia Standard Time)] Router Ended: [f0a76185-27e7-48ef-a079-9b9eced0a1b5] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in 80ms
+[Wed Jul 01 2020 18:24:51 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:24:51 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:24:51 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:24:54 GMT-0300 (Brasilia Standard Time)] Router Started: [0c5d9659-d43f-4ee5-b058-bdd5bfe8ac0d] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:24:54 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:24:54 GMT-0300 (Brasilia Standard Time)] Router Working: [0c5d9659-d43f-4ee5-b058-bdd5bfe8ac0d] Processing by User.profile()
+[Wed Jul 01 2020 18:24:56 GMT-0300 (Brasilia Standard Time)] Router Working: [0c5d9659-d43f-4ee5-b058-bdd5bfe8ac0d] Error raised: Internal Error
+[Wed Jul 01 2020 18:24:56 GMT-0300 (Brasilia Standard Time)] Router Ended: [0c5d9659-d43f-4ee5-b058-bdd5bfe8ac0d] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in -514ms
+[Wed Jul 01 2020 18:25:19 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:25:19 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:25:19 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:30:49 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:30:49 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:30:49 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:30:54 GMT-0300 (Brasilia Standard Time)] Router Started: [a901131f-5fe3-4e47-8673-962919c604b9] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:30:54 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:30:54 GMT-0300 (Brasilia Standard Time)] Router Working: [a901131f-5fe3-4e47-8673-962919c604b9] Processing by User.profile()
+[Wed Jul 01 2020 18:30:56 GMT-0300 (Brasilia Standard Time)] Router Working: [a901131f-5fe3-4e47-8673-962919c604b9] Error raised: Internal Error
+[Wed Jul 01 2020 18:30:56 GMT-0300 (Brasilia Standard Time)] Router Ended: [a901131f-5fe3-4e47-8673-962919c604b9] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in -324ms
+[Wed Jul 01 2020 18:31:26 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:31:26 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:31:26 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:31:29 GMT-0300 (Brasilia Standard Time)] Router Started: [fcc9fcfc-e040-412a-8833-8ad0c22c7c87] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:31:29 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:31:29 GMT-0300 (Brasilia Standard Time)] Router Working: [fcc9fcfc-e040-412a-8833-8ad0c22c7c87] Processing by User.profile()
+[Wed Jul 01 2020 18:31:31 GMT-0300 (Brasilia Standard Time)] Router Working: [fcc9fcfc-e040-412a-8833-8ad0c22c7c87] Error raised: Internal Error
+[Wed Jul 01 2020 18:31:31 GMT-0300 (Brasilia Standard Time)] Router Ended: [fcc9fcfc-e040-412a-8833-8ad0c22c7c87] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in -420ms
+[Wed Jul 01 2020 18:31:57 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:31:57 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:31:57 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:32:02 GMT-0300 (Brasilia Standard Time)] Router Started: [41f8882f-66e3-4a3a-9f73-f88d0dd369f3] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:32:02 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:32:02 GMT-0300 (Brasilia Standard Time)] Router Working: [41f8882f-66e3-4a3a-9f73-f88d0dd369f3] Processing by User.profile()
+[Wed Jul 01 2020 18:32:27 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:32:27 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:32:27 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:32:30 GMT-0300 (Brasilia Standard Time)] Router Started: [b88801bf-4da2-4d67-a949-9ed7ccbacb13] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:32:30 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:32:30 GMT-0300 (Brasilia Standard Time)] Router Working: [b88801bf-4da2-4d67-a949-9ed7ccbacb13] Processing by User.profile()
+[Wed Jul 01 2020 18:32:39 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:32:40 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:32:40 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:32:47 GMT-0300 (Brasilia Standard Time)] Router Started: [550e4baa-cc58-4c28-8f0b-3a56d605caeb] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:32:47 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:32:47 GMT-0300 (Brasilia Standard Time)] Router Working: [550e4baa-cc58-4c28-8f0b-3a56d605caeb] Processing by User.profile()
+[Wed Jul 01 2020 18:32:50 GMT-0300 (Brasilia Standard Time)] Router Working: [550e4baa-cc58-4c28-8f0b-3a56d605caeb] Error raised: Internal Error
+[Wed Jul 01 2020 18:32:50 GMT-0300 (Brasilia Standard Time)] Router Ended: [550e4baa-cc58-4c28-8f0b-3a56d605caeb] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in -618ms
+[Wed Jul 01 2020 18:33:33 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:33:33 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:33:33 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:33:36 GMT-0300 (Brasilia Standard Time)] Router Started: [320421a1-9000-4767-ab93-a1d3978e14cd] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:33:36 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:33:36 GMT-0300 (Brasilia Standard Time)] Router Working: [320421a1-9000-4767-ab93-a1d3978e14cd] Processing by User.profile()
+[Wed Jul 01 2020 18:33:38 GMT-0300 (Brasilia Standard Time)] Router Working: [320421a1-9000-4767-ab93-a1d3978e14cd] Error raised: Internal Error
+[Wed Jul 01 2020 18:33:38 GMT-0300 (Brasilia Standard Time)] Router Ended: [320421a1-9000-4767-ab93-a1d3978e14cd] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in 209ms
+[Wed Jul 01 2020 18:34:21 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:34:21 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:34:21 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:34:24 GMT-0300 (Brasilia Standard Time)] Router Started: [2a83ca03-b3e2-4d8c-b6a6-e27fba1730d0] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:34:24 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:34:24 GMT-0300 (Brasilia Standard Time)] Router Working: [2a83ca03-b3e2-4d8c-b6a6-e27fba1730d0] Processing by User.profile()
+[Wed Jul 01 2020 18:34:26 GMT-0300 (Brasilia Standard Time)] Router Working: [2a83ca03-b3e2-4d8c-b6a6-e27fba1730d0] Error raised: Internal Error
+[Wed Jul 01 2020 18:34:26 GMT-0300 (Brasilia Standard Time)] Router Ended: [2a83ca03-b3e2-4d8c-b6a6-e27fba1730d0] Completed HTTP GET "/api/perfil" with 500 Internal Server Error in -322ms
+[Wed Jul 01 2020 18:40:52 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:40:52 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:40:52 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:41:40 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:41:41 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:41:41 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:41:50 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:41:50 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:41:50 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:42:01 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:42:01 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:42:01 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:42:55 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:42:55 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:42:55 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:43:00 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:43:00 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:43:00 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:43:19 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:43:19 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:43:19 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:43:22 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:43:22 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:43:22 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:43:43 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:43:43 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:43:43 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:45:10 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:45:10 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:45:10 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"Address":["id"],"Phone":["id"],"User":["id"]}
+[Wed Jul 01 2020 18:45:17 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:45:17 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:45:17 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"Address":["id"],"Phone":["id"],"User":["id"]}
+[Wed Jul 01 2020 18:45:59 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:45:59 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:45:59 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:46:08 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:46:08 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:46:08 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:47:24 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:47:25 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:47:25 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:47:35 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:47:35 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:47:35 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:48:53 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:48:53 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:48:53 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:49:47 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:49:47 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:49:47 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:50:02 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:50:02 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:50:02 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:50:46 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:50:46 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:50:46 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:50:49 GMT-0300 (Brasilia Standard Time)] Router Started: [b3594483-cfef-4eed-8923-38acbca0ea8a] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:50:49 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:50:49 GMT-0300 (Brasilia Standard Time)] Router Working: [b3594483-cfef-4eed-8923-38acbca0ea8a] Processing by User.profile()
+[Wed Jul 01 2020 18:51:07 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:51:07 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:51:07 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:51:10 GMT-0300 (Brasilia Standard Time)] Router Started: [f8703243-5fdd-4941-8cdd-ec50738e907d] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:51:10 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:51:10 GMT-0300 (Brasilia Standard Time)] Router Working: [f8703243-5fdd-4941-8cdd-ec50738e907d] Processing by User.profile()
+[Wed Jul 01 2020 18:51:12 GMT-0300 (Brasilia Standard Time)] Router Working: [f8703243-5fdd-4941-8cdd-ec50738e907d] Error raised: Por favor, faça o login
+[Wed Jul 01 2020 18:51:12 GMT-0300 (Brasilia Standard Time)] Router Ended: [f8703243-5fdd-4941-8cdd-ec50738e907d] Completed HTTP GET "/api/perfil" with 401 Unauthorized in -466ms
+[Wed Jul 01 2020 18:51:27 GMT-0300 (Brasilia Standard Time)] Router Working: [cb3495b0-ddcc-4dfe-b8e0-5a2900e501bb] Processing by User.profile()
+[Wed Jul 01 2020 18:51:27 GMT-0300 (Brasilia Standard Time)] Router Started: [cb3495b0-ddcc-4dfe-b8e0-5a2900e501bb] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:51:27 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:51:27 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 18:51:27 GMT-0300 (Brasilia Standard Time)] Router Ended: [cb3495b0-ddcc-4dfe-b8e0-5a2900e501bb] Completed HTTP GET "/api/perfil" with 200 OK in 142ms
+[Wed Jul 01 2020 18:51:54 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:51:54 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:51:54 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:52:40 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:52:40 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:52:40 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:52:49 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:52:49 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:52:49 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:52:55 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:52:55 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:52:55 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:53:11 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:53:11 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:53:11 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:53:30 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:53:30 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:53:30 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:53:34 GMT-0300 (Brasilia Standard Time)] Router Started: [6b8524e1-dfce-4641-b6a7-7dfab8db472d] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:53:34 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:53:34 GMT-0300 (Brasilia Standard Time)] Router Working: [6b8524e1-dfce-4641-b6a7-7dfab8db472d] Processing by User.profile()
+[Wed Jul 01 2020 18:53:36 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 18:53:36 GMT-0300 (Brasilia Standard Time)] Router Ended: [6b8524e1-dfce-4641-b6a7-7dfab8db472d] Completed HTTP GET "/api/perfil" with 200 OK in -178ms
+[Wed Jul 01 2020 18:55:39 GMT-0300 (Brasilia Standard Time)] Router Working: [11cb7697-e45a-4e14-8de3-d14c2628bf5c] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 18:55:39 GMT-0300 (Brasilia Standard Time)] Router Working: [11cb7697-e45a-4e14-8de3-d14c2628bf5c] Processing by Auth.login()
+[Wed Jul 01 2020 18:55:39 GMT-0300 (Brasilia Standard Time)] Router Started: [11cb7697-e45a-4e14-8de3-d14c2628bf5c] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 18:55:39 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:55:39 GMT-0300 (Brasilia Standard Time)] MongoDB: ANY OF User [{"cpf":"35365429800"},{"cpfPlain":"35365429800"}]
+[Wed Jul 01 2020 18:55:39 GMT-0300 (Brasilia Standard Time)] Router Ended: [11cb7697-e45a-4e14-8de3-d14c2628bf5c] Completed HTTP POST "/api/auth" with 200 OK in 134ms
+[Wed Jul 01 2020 18:55:54 GMT-0300 (Brasilia Standard Time)] Router Started: [7da3fc26-5e09-4942-ab03-2d2472e9fc72] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:55:54 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:55:54 GMT-0300 (Brasilia Standard Time)] Router Working: [7da3fc26-5e09-4942-ab03-2d2472e9fc72] Processing by User.profile()
+[Wed Jul 01 2020 18:55:54 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 18:55:54 GMT-0300 (Brasilia Standard Time)] Router Ended: [7da3fc26-5e09-4942-ab03-2d2472e9fc72] Completed HTTP GET "/api/perfil" with 200 OK in 10ms
+[Wed Jul 01 2020 18:55:57 GMT-0300 (Brasilia Standard Time)] Router Started: [9ac80eaa-8f44-43fc-b671-b0b3f32bbc1f] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:55:57 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:55:57 GMT-0300 (Brasilia Standard Time)] Router Working: [9ac80eaa-8f44-43fc-b671-b0b3f32bbc1f] Processing by User.profile()
+[Wed Jul 01 2020 18:55:57 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 18:55:57 GMT-0300 (Brasilia Standard Time)] Router Ended: [9ac80eaa-8f44-43fc-b671-b0b3f32bbc1f] Completed HTTP GET "/api/perfil" with 200 OK in 8ms
+[Wed Jul 01 2020 18:55:58 GMT-0300 (Brasilia Standard Time)] Router Started: [ac94fbf5-c16c-430e-aa59-770a3a05fc37] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:55:58 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:55:58 GMT-0300 (Brasilia Standard Time)] Router Working: [ac94fbf5-c16c-430e-aa59-770a3a05fc37] Processing by User.profile()
+[Wed Jul 01 2020 18:55:58 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 18:55:58 GMT-0300 (Brasilia Standard Time)] Router Ended: [ac94fbf5-c16c-430e-aa59-770a3a05fc37] Completed HTTP GET "/api/perfil" with 200 OK in 7ms
+[Wed Jul 01 2020 18:56:10 GMT-0300 (Brasilia Standard Time)] Router Started: [8af2e93f-f860-4c95-bd29-b86051332a98] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:56:10 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:56:10 GMT-0300 (Brasilia Standard Time)] Router Working: [8af2e93f-f860-4c95-bd29-b86051332a98] Processing by User.profile()
+[Wed Jul 01 2020 18:56:10 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 18:56:10 GMT-0300 (Brasilia Standard Time)] Router Ended: [8af2e93f-f860-4c95-bd29-b86051332a98] Completed HTTP GET "/api/perfil" with 200 OK in 20ms
+[Wed Jul 01 2020 18:56:26 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:56:26 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:56:26 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:56:59 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:56:59 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:56:59 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:58:40 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:58:40 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:58:40 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 18:58:43 GMT-0300 (Brasilia Standard Time)] Router Started: [184d350f-d26b-4528-abee-f509bb692a02] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 18:58:43 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 18:58:45 GMT-0300 (Brasilia Standard Time)] Router Ended: [184d350f-d26b-4528-abee-f509bb692a02] Completed HTTP GET "/api/perfil" with 401 Unauthorized in -146ms
+[Wed Jul 01 2020 18:58:45 GMT-0300 (Brasilia Standard Time)] Router Working: [184d350f-d26b-4528-abee-f509bb692a02] Error raised: Por favor, faça o login
+[Wed Jul 01 2020 18:58:43 GMT-0300 (Brasilia Standard Time)] Router Working: [184d350f-d26b-4528-abee-f509bb692a02] Processing by User.profile()
+[Wed Jul 01 2020 18:59:14 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 18:59:14 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 18:59:14 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:00:10 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:00:10 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:00:10 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:00:18 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:00:18 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:00:18 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:00:23 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:00:23 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:00:23 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:00:45 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:00:45 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:00:45 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:00:49 GMT-0300 (Brasilia Standard Time)] Router Started: [c84cde32-d75b-4bfd-b603-6c3ec882dc7f] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 19:00:49 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 19:00:49 GMT-0300 (Brasilia Standard Time)] Router Working: [c84cde32-d75b-4bfd-b603-6c3ec882dc7f] Processing by User.profile()
+[Wed Jul 01 2020 19:00:51 GMT-0300 (Brasilia Standard Time)] Router Working: [c84cde32-d75b-4bfd-b603-6c3ec882dc7f] Error raised: Por favor, faça o login
+[Wed Jul 01 2020 19:00:51 GMT-0300 (Brasilia Standard Time)] Router Ended: [c84cde32-d75b-4bfd-b603-6c3ec882dc7f] Completed HTTP GET "/api/perfil" with 401 Unauthorized in -178ms
+[Wed Jul 01 2020 19:01:02 GMT-0300 (Brasilia Standard Time)] Router Started: [94956a39-6b30-4634-a85a-6f29a5b4ea2f] HTTP POST "/api/auth" for localhost at Wed Jul 01 2020 19:01:02 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 19:01:02 GMT-0300 (Brasilia Standard Time)] Router Working: [94956a39-6b30-4634-a85a-6f29a5b4ea2f] Processing by Auth.login()
+[Wed Jul 01 2020 19:01:02 GMT-0300 (Brasilia Standard Time)] Router Working: [94956a39-6b30-4634-a85a-6f29a5b4ea2f] Parameters => {"cpf":"35365429800","password":"[FILTERED]"}
+[Wed Jul 01 2020 19:01:02 GMT-0300 (Brasilia Standard Time)] MongoDB: ANY OF User [{"cpf":"35365429800"},{"cpfPlain":"35365429800"}]
+[Wed Jul 01 2020 19:01:02 GMT-0300 (Brasilia Standard Time)] Router Ended: [94956a39-6b30-4634-a85a-6f29a5b4ea2f] Completed HTTP POST "/api/auth" with 200 OK in 86ms
+[Wed Jul 01 2020 19:01:08 GMT-0300 (Brasilia Standard Time)] Router Started: [f22e7f06-28a3-464a-9d27-9f3983212149] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 19:01:08 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 19:01:08 GMT-0300 (Brasilia Standard Time)] Router Working: [f22e7f06-28a3-464a-9d27-9f3983212149] Processing by User.profile()
+[Wed Jul 01 2020 19:01:08 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 19:01:08 GMT-0300 (Brasilia Standard Time)] Router Ended: [f22e7f06-28a3-464a-9d27-9f3983212149] Completed HTTP GET "/api/perfil" with 200 OK in 13ms
+[Wed Jul 01 2020 19:01:14 GMT-0300 (Brasilia Standard Time)] Router Started: [f7086cc6-c40f-4d46-8d18-107d6ec4793c] HTTP GET "/api/perfil" for localhost at Wed Jul 01 2020 19:01:14 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 19:01:14 GMT-0300 (Brasilia Standard Time)] Router Working: [f7086cc6-c40f-4d46-8d18-107d6ec4793c] Processing by User.profile()
+[Wed Jul 01 2020 19:01:14 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND ONE User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 19:01:14 GMT-0300 (Brasilia Standard Time)] Router Ended: [f7086cc6-c40f-4d46-8d18-107d6ec4793c] Completed HTTP GET "/api/perfil" with 200 OK in 62ms
+[Wed Jul 01 2020 19:01:26 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:01:26 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:01:26 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:02:48 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:02:48 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:02:48 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:02:52 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:02:52 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:02:52 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:02:54 GMT-0300 (Brasilia Standard Time)] Router Started: [ef9d4a24-851e-4642-9fae-425690c9510e] HTTP GET "/api/usuarios/5ef64a9d5de6871902a908f3" for localhost at Wed Jul 01 2020 19:02:54 GMT-0300 (Brasilia Standard Time)
+[Wed Jul 01 2020 19:02:54 GMT-0300 (Brasilia Standard Time)] Router Working: [ef9d4a24-851e-4642-9fae-425690c9510e] Processing by User.getUser()
+[Wed Jul 01 2020 19:02:56 GMT-0300 (Brasilia Standard Time)] MongoDB: FIND User {"id":"5ef64a9d5de6871902a908f3"}
+[Wed Jul 01 2020 19:02:56 GMT-0300 (Brasilia Standard Time)] Router Ended: [ef9d4a24-851e-4642-9fae-425690c9510e] Completed HTTP GET "/api/usuarios/5ef64a9d5de6871902a908f3" with 200 OK in -65ms
+[Wed Jul 01 2020 19:05:14 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:05:14 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:05:14 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:06:23 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:06:23 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:06:23 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:07:37 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:07:37 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:07:37 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:07:46 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:07:46 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:07:46 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:08:27 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:08:27 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:08:27 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:08:46 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:08:46 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:08:46 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:09:31 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:09:31 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:09:31 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}
+[Wed Jul 01 2020 19:09:38 GMT-0300 (Brasilia Standard Time)] Server: Server is UP, port: 3000, mode: DEVELOPMENT
+[Wed Jul 01 2020 19:09:38 GMT-0300 (Brasilia Standard Time)] Server: Connected to the Database
+[Wed Jul 01 2020 19:09:38 GMT-0300 (Brasilia Standard Time)] MongoDB: Creating indexes {"User":["id"],"Address":["id"],"Phone":["id"]}

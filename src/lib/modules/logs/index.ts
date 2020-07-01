@@ -76,7 +76,7 @@ const colors = {
   BgMagenta: "\x1b[45m",
   BgCyan: "\x1b[46m",
   BgWhite: "\x1b[47m"
-};
+}
 
 function filterSensibleValues(json: Object) {
   const newJson: Object = {};
@@ -89,10 +89,10 @@ function filterSensibleValues(json: Object) {
       } else {
         newJson[key] = json[key];
       }
-    };
-  };
+    }
+  }
   return newJson;
-};
+}
 
 // const logWarningDatesMessages = function(date) {
 //   return `[${date.toDateString()} ${date.toTimeString()}]`
@@ -121,10 +121,17 @@ const logs = {
     logToFile(`${logs.logWarningDatesMessages(req.date)} Router Started: [${req.id}] ${req.protocol} ${req.method} "/${req.path}" for ${req.origin} at ${req.date}`);
   },
   processingByControler: (req: Request) => {
+    let controller;
     if (req.controllerChosen.name) {
+      controller = req.controllerChosen.name;
+    } else if (typeof(req.controllerChosen) == 'string') {
+      controller = req.controllerChosen;
+    }
+
+    if (controller) {
       const date = new Date();
-      console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Processing by ${colors.Bright}${req.controllerChosen.name}()${colors.Reset}`);
-      logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Processing by ${req.controllerChosen.name}()`);
+      console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} Router Working:${colors.Reset} ${colors.FgWhite}[${req.id}] Processing by controller ${colors.Bright}${controller}()${colors.Reset}`);
+      logToFile(`${logs.logWarningDatesMessages(date)} Router Working: [${req.id}] Processing by ${controller}()`);
     }
   },
   displayParameters: (req: Request) => {
@@ -169,7 +176,7 @@ const logs = {
     console.log(`${colors.FgYellow}${environment.getEnv() == 'development' ? logs.logWarningDatesMessages(date) : ''} MongoDB:${colors.Reset} Creating indexes ${JSON.stringify(indexes)}`);
     logToFile(`${logs.logWarningDatesMessages(date)} MongoDB: Creating indexes ${JSON.stringify(indexes)}`);
   }
-};
+}
 
 /**
  * Exporting the data

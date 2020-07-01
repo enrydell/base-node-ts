@@ -84,6 +84,6 @@ function send(
 
 const mailer: Object = {
   send
-};
+}
 
 export default mailer;

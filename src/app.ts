@@ -1,5 +1,3 @@
-// require('module-alias/register');
-
 import '@app/routes/api';
 import '@app/routes/web';
 

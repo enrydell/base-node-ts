@@ -34,7 +34,7 @@ function customizeConsoleLogging() {
         prevLogFunction(arguments[i]);
       }
     }
-  };
+  }
 }
 
 export default function(req: any, res: any) {   
@@ -100,7 +100,7 @@ export default function(req: any, res: any) {
   res['status'] = function(httpCode: number) {
     this.statusCode = httpCode;
     return this;
-  };
+  }
 
   res['json'] = function(body = {}) {
     const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
@@ -113,12 +113,12 @@ export default function(req: any, res: any) {
     }
     logs.finishedProcessing(this);
     return this;
-  };
+  }
   
   res['header'] = function(header: string, content: string) {
     this.setHeader(header, content);
     return this;
-  };
+  }
 
   // When the request is fully received
   req.on('end', () => {
@@ -130,12 +130,12 @@ export default function(req: any, res: any) {
       params = JSON.parse(paramsAsString);
     } else {
       params = {};
-    };
+    }
 
     // Attach the query to the params object
     for (const entry in query) {
       params[entry] = query[entry];
-    };
+    }
 
     /**
      *  Check if there's any _method param to update the
@@ -161,7 +161,7 @@ export default function(req: any, res: any) {
       origin,
       path,
       ip
-    };
+    }
 
     // Add the parsed infos of the request to the request
     req.data = data;
@@ -201,4 +201,4 @@ export default function(req: any, res: any) {
     // if (result && !(result instanceof ServerResponse)) res.status(result.status || 200).json(result.response);
     // logs.finishedProcessing(res);
   });
-};
+}

@@ -1147,10 +1147,10 @@ function Model(modelName: string, schema: Object) {
   indexes[modelName].push('id');
 
   return loadedClasses[modelName];
-};
+}
 
 export {
   connect,
   Schema,
   Model
-};
+}

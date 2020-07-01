@@ -1,11 +1,8 @@
-// require('module-alias/register');
 import * as repl from 'repl';
 import * as database from '@base/database';
-// import * as database from '../src/lib/modules/database';
 import * as fileSystem from 'fs';
 import * as path from 'path';
 import db from '@config/db';
-// import db from '../src/config/db';
 
 async function startConsole() {
   /**
@@ -68,7 +65,6 @@ async function startConsole() {
 
     
     models.forEach(model => {
-      // replServer.context[`${model.model}`] = require(model.path);
       import(model.path).then(importedModel => {
         replServer.context[`${model.model}`] = importedModel.default;
       })
