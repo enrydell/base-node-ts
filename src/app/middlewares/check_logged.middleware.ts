@@ -1,6 +1,7 @@
-import User from '../models/user';
+import { Request, Response } from '@base/classes';
+import User from '@app/models/user';
 
-export default function(req: any, res: any, next: Function) {
+export default function(req: Request, res: Response, next: Function) {
   req.retrieveUserID((err: any, id: string, done: Function) => {
     if(!err) {
       User.findById(id)

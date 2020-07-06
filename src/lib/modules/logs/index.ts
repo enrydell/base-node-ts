@@ -2,7 +2,7 @@ import environment from '@config/environments';
 import application from '@config/application';
 import * as fs from 'fs';
 import * as path from 'path';
-import { Request, Response } from "../typings";
+import { Request, Response } from "../classes";
 
 const loggingDir = path.join(__dirname, '../../../../.logs');
 const loggingFile = `${loggingDir}/${environment.getEnv()}.log`;
@@ -122,7 +122,7 @@ const logs = {
   },
   processingByControler: (req: Request) => {
     let controller;
-    if (req.controllerChosen.name) {
+    if (typeof(req.controllerChosen) == 'function') {
       controller = req.controllerChosen.name;
     } else if (typeof(req.controllerChosen) == 'string') {
       controller = req.controllerChosen;

@@ -1,4 +1,4 @@
-import requests from '@base/requests';
+// import requests from '@base/requests';
 import { stringToISOStringDate } from '@base/helpers';
 import User from '../../models/user';
 // import Address from '../../models/address';
@@ -94,22 +94,22 @@ export default {
   },
         
   getHello(req: any, res: any) {
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
-    requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
+    Requests.get('http://localhost:3000/api/usuarios');
     return {
       status: 200,
       response: {}
@@ -119,22 +119,22 @@ export default {
 
   // async getHello(req, res) {
   //   await Promise.all([
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
-  //     requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
+  //     Requests.get('http://localhost:3000/api/usuarios'),  
   //   ]).then(_ => res.json());
   // },
 };

@@ -2,7 +2,6 @@ import * as nodemailer from 'nodemailer';
 import * as Email from 'email-templates';
 import { join } from 'path';
 import application from '@config/application';
-import { isObjectEmpty } from '../helpers';
 
 function send(
   data: Object,
@@ -13,7 +12,7 @@ function send(
      * Creates the Nodemailer's Transporter configuration object
      */
     const transporterConfig: Object = Object.assign({}, application.mailerConfig);
-    if (!isObjectEmpty) for (const key in config) {
+    if (!Helper.isObjectEmpty(config)) for (const key in config) {
       transporterConfig[key] = config[key];
     }
 

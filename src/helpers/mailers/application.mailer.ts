@@ -1,7 +1,5 @@
-import mailer from '@base/mailer';
-
 function signup(user: Object) {
-  mailer.send({
+  Mailer.send({
     to: user.email,
     subject: 'Cadastro efetuado!',
     html: 'signup',

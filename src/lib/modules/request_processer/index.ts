@@ -1,12 +1,9 @@
 import { parse } from "url";
 import { StringDecoder } from "string_decoder";
-import router from "../router";
 import logs from "../logs";
-import auth from '../auth';
-import { isObjectEmpty, UUID } from "../helpers";
 import environment from '@config/environments';
 import application from '@config/application';
-import { Request, Response } from '../typings';
+import { Request, Response } from '../classes';
 
 const prevLogFunction = console.log;
 
@@ -43,7 +40,7 @@ export default function(req: any, res: any) {
 
   req.login = function(user: any, callback: Function) {
     try {
-      auth.signIn(user, this);
+      Auth.signIn(user, this);
       callback(false);
     } catch(e) {
       callback(e);
@@ -51,15 +48,15 @@ export default function(req: any, res: any) {
   }
 
   req.logout = function() {
-    auth.logOut(this);
+    Auth.logOut(this);
   }
 
   req.verify = function(token: string) {
-    return auth.verify(token);
+    return Auth.verify(token);
   }
 
   req.retrieveUserID = function(callback: Function) {
-    auth.retrieveUserID.bind(req)(callback);
+    Auth.retrieveUserID.bind(req)(callback);
   }
    
   // Get when the request was recieved
@@ -103,13 +100,13 @@ export default function(req: any, res: any) {
   }
 
   res['json'] = function(body = {}) {
-    const chunk = this.statusCode == 404 && isObjectEmpty(body) ? { message: 'Not Found' } : body
+    const chunk = this.statusCode == 404 && Helper.isObjectEmpty(body) ? { message: 'Not Found' } : body
     const bodyString = JSON.stringify(chunk);
     this.header('Content-Type', 'application/json');
     this.header('authorization', this.req.headers['authorization'] || null);
     this.end(bodyString);
     if (this.statusCode >= 400) {
-      logs.error(this, isObjectEmpty(body) ? { message: 'Not Found' } : body);
+      logs.error(this, Helper.isObjectEmpty(body) ? { message: 'Not Found' } : body);
     }
     logs.finishedProcessing(this);
     return this;
@@ -148,7 +145,7 @@ export default function(req: any, res: any) {
     delete params['_method'];
 
     // Generate request ID
-    let id = UUID();
+    let id = Helper.UUID();
     req.headers['x-request-id'] = id;
     res.header('x-request-id', id);
 
@@ -181,8 +178,8 @@ export default function(req: any, res: any) {
     req.params = params;
 
     // Get the right controller
-    const controllerExists = router.routeExists(`${method}:/${path}`, req);
-    const chosenRoute = router.getRoute(`${method}:/${path}`, req);
+    const controllerExists = Router.routeExists(`${method}:/${path}`, req);
+    const chosenRoute = Router.getRoute(`${method}:/${path}`, req);
     const controllerChosen = chosenRoute.controllerChosen;
 
     // Append controller
@@ -195,7 +192,7 @@ export default function(req: any, res: any) {
 
     // Logs the processing and run the route
     controllerExists ? logs.processingByControler(req) : logs.controllerNotFound(req);
-    if (controllerExists && !isObjectEmpty(req.params)) logs.displayParameters(req);
+    if (controllerExists && !Helper.isObjectEmpty(req.params)) logs.displayParameters(req);
     chosenRoute.routingFunction(req, res);
     // const result = chosenRoute.routingFunction(req, res);
     // if (result && !(result instanceof ServerResponse)) res.status(result.status || 200).json(result.response);

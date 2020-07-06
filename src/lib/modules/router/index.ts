@@ -1,4 +1,4 @@
-import { Request, Response } from '../typings';
+import { Request, Response } from '../classes';
 
 import loadControllers from "../controllers_loader";
 import loadMiddlewares from "../middlewares_loader";

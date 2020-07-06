@@ -4,6 +4,8 @@ import * as fileSystem from 'fs';
 import * as path from 'path';
 import db from '@config/db';
 
+import '@base/globals';
+
 async function startConsole() {
   /**
      * This code will automatically load all models placed in app/models folder

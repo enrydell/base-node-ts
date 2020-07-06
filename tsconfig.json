@@ -2,7 +2,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "strict": true,
-    "sourceMap": true,
+    "sourceMap": false,
     "moduleResolution": "node",
     "paths": {
       "@base/*": ["src/lib/modules/*"],

@@ -3,7 +3,6 @@ import * as packageJson from '../../../../package.json';
 import { readdirSync } from "fs";
 import { join } from "path";
 import logs from '../logs';
-import { isObjectEmpty, stringToISOStringDate, hash, isValid } from '../helpers';
 
 let db: Db,
     dbName: string,
@@ -370,9 +369,9 @@ const mongoStaticsMethods: Object = {
         if (loadedClasses[this.class].schema.modelSchema[attribute]) {
           if (!(object[attribute] instanceof Date)) {
             if (typeof(loadedClasses[object.class].schema.modelSchema[attribute]) == 'object') {
-              if (new loadedClasses[object.class].schema.modelSchema[attribute].type() instanceof Date) object[attribute] = new Date(stringToISOStringDate(object[attribute]));
+              if (new loadedClasses[object.class].schema.modelSchema[attribute].type() instanceof Date) object[attribute] = new Date(Helper.stringToISOStringDate(object[attribute]));
             } else {
-              if (new loadedClasses[object.class].schema.modelSchema[attribute]() instanceof Date) object[attribute] = new Date(stringToISOStringDate(object[attribute]));
+              if (new loadedClasses[object.class].schema.modelSchema[attribute]() instanceof Date) object[attribute] = new Date(Helper.stringToISOStringDate(object[attribute]));
             }
           }
         }
@@ -576,7 +575,7 @@ const mongoStaticsMethods: Object = {
             else parsedObject[key] = object[key];
           }
         }
-        if (!isObjectEmpty(parsedObject)) {
+        if (!Helper.isObjectEmpty(parsedObject)) {
           parsedExpression.push(parsedObject);
         }
       }
@@ -634,9 +633,9 @@ const mongoObjectMethods: Object = {
           if (loadedClasses[this.class].schema.modelSchema[attribute]) {
             if (!(updated[attribute] instanceof Date)) {
               if (typeof(loadedClasses[this.class].schema.modelSchema[attribute]) == 'object') {
-                if (new loadedClasses[this.class].schema.modelSchema[attribute].type() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
+                if (new loadedClasses[this.class].schema.modelSchema[attribute].type() instanceof Date) updated[attribute] = new Date(Helper.stringToISOStringDate(updated[attribute]));
               } else {
-                if (new loadedClasses[this.class].schema.modelSchema[attribute]() instanceof Date) updated[attribute] = new Date(stringToISOStringDate(updated[attribute]));
+                if (new loadedClasses[this.class].schema.modelSchema[attribute]() instanceof Date) updated[attribute] = new Date(Helper.stringToISOStringDate(updated[attribute]));
               }
             }
           }
@@ -730,7 +729,7 @@ const mongoObjectMethods: Object = {
 //           this[attribute] = model[attribute]();
 //         } else if(typeof(model[attribute]) == 'object') {
 //           if (new model[attribute].type() instanceof Date) {
-//             this[attribute] = model[attribute].default ? new model[attribute].type(stringToISOStringDate(model[attribute].default)) : model[attribute].type();
+//             this[attribute] = model[attribute].default ? new model[attribute].type(Helper.stringToISOStringDate(model[attribute].default)) : model[attribute].type();
 //           } else {
 //             this[attribute] = model[attribute].default ? model[attribute].default : model[attribute].type();
 //           }
@@ -980,7 +979,7 @@ function Schema(schema: Object) {
 
   if(Object.keys(properties).filter(key => key == 'password').length > 0) beforeSave(function(this: Object) {
     return new Promise(async (resolve, reject) => {
-      this.password = await hash(this.password).catch(err => reject(err));
+      this.password = await Helper.hash(this.password).catch((err: any) => reject(err));
       resolve();
     });
   });
@@ -1011,7 +1010,7 @@ function Model(modelName: string, schema: Object) {
           this[attribute] = modelStructure[attribute]();
         } else if(typeof(modelStructure[attribute]) == 'object') {
           if (new modelStructure[attribute].type() instanceof Date) {
-            this[attribute] = modelStructure[attribute].default ? new modelStructure[attribute].type(stringToISOStringDate(modelStructure[attribute].default)) : modelStructure[attribute].type();
+            this[attribute] = modelStructure[attribute].default ? new modelStructure[attribute].type(Helper.stringToISOStringDate(modelStructure[attribute].default)) : modelStructure[attribute].type();
           } else {
             this[attribute] = modelStructure[attribute].default ? modelStructure[attribute].default : modelStructure[attribute].type();
           }
@@ -1077,7 +1076,7 @@ function Model(modelName: string, schema: Object) {
       configurable: false,
       writable: false,
       value: async (password: string) => {
-        return await isValid(password, this.password);
+        return await Helper.isValid(password, this.password);
       }
     });
 

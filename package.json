@@ -5,13 +5,14 @@
   "main": "./build/src/app.js",
   "scripts": {
     "start": "node -r ts-node/register/transpile-only -r tsconfig-paths/register build/src/app",
-    "build": "tsc --pretty",
-    "dev": "tsnd --respawn --transpileOnly --rs -r tsconfig-paths/register src/app.ts",
-    "console": "tsnd --transpileOnly --exit-child -r tsconfig-paths/register src/console.ts",
+    "start:dev": "tsnd --respawn --transpileOnly --rs -r tsconfig-paths/register src/app",
+    "build": "rm -rf build && tsc --pretty",
+    "console": "node -r ts-node/register/transpile-only -r tsconfig-paths/register build/src/console",
+    "console:dev": "tsnd --transpileOnly --exit-child -r tsconfig-paths/register src/console",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint 'src/**/*.{js,ts,tsx}' --quiet --fix",
     "lintFile": "eslint --fix",
-    "tsc": "tsc --help"
+    "tsc": "tsc"
   },
   "repository": {
     "type": "git",

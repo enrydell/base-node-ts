@@ -1,7 +1,8 @@
-import User from '../../models/user';
+import User from '@app/models/user';
+import { Request, Response } from '@base/classes';
 
 export default {
-  login(req: any, res: any) {
+  login(req: Request, res: Response) {
     User.anyOf({cpf: req.params.cpf}, {cpfPlain: req.params.cpf}).then((users: any[]) => {
       if(users.length > 0) {
         const user = users[0];
@@ -24,7 +25,7 @@ export default {
     })
   },
 
-  logout(req: any, res: any) {
+  logout(req: Request, res: Response) {
     req.logout();
     return res.json({ message: 'Successfully logged out' });
   }

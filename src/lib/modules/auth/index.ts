@@ -2,7 +2,7 @@ import secrets from '@config/secrets';
 import * as jwt from 'jsonwebtoken';
 import application from '@config/application';
 import { createClient } from 'redis';
-import { Request } from "../typings";
+import { Request } from "../classes";
 
 const redis = createClient();
 
