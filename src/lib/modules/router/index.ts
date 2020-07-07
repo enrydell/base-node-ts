@@ -7,7 +7,7 @@ const loadedControllers: Object = loadControllers();
 const loadedMiddlewares: Object = loadMiddlewares();
 
 const routes: Object = {};
-const middlewares: string[] = [];
+let middlewares: string[] = [];
 
 /**
  * HTTP Methods accepted
@@ -189,12 +189,16 @@ get('notFound', (req: Request, res: Response) => {
 /**
  * Functions to manipulate the middlewares pipeline
  */
-function use(...middleware: string[]) {
-  middlewares.concat(middleware);
+
+function use(...middlewareList: string[]) {
+  middlewares = middlewares.concat(middlewareList);
 }
 
-function group(endpoints: Function, ...middlewares: string[]) {
-  endpoints(middlewares);
+function group(endpoints: Function, ...middlewareList: string[]) {
+  const prevLastIndex = middlewares.length - 1;
+  middlewares = middlewares.concat(middlewareList);
+  endpoints();
+  middlewares.splice(prevLastIndex + 1, middlewareList.length);
 }
 
 /**
